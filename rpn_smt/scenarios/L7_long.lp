@@ -1,0 +1,11 @@
+ptarc(pa,t1,a).
+ptarc(pa,t1,b).
+tparcb(t1,pb,a,b).
+ptarc(pb,t2,b).
+ptarc(pb,t2,c).
+tparcb(t2,pb,b,c).
+holds(pa,a,0).
+holds(pa,b,0).
+holds(pb,c,0).
+time(0..6).
+history(0..6).
