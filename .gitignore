@@ -1,9 +1,4 @@
-benchmarks/
-output*/
-results*/
-temp/
-logs/
-*.smt2
-*ground.lp
 __pycache__/
-.DS_Store
+*.pyc
+.venv-z3/
+logs/
