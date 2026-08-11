@@ -402,9 +402,13 @@ def build_index(rpn, horizon=None, semantics="noncausal"):
 
     # lastP(target,...) is statically false unless target is the stay place
     # (source), the reversing transition's input/output place for the root,
-    # or a claimant transition's output place for the root. Only those targets
-    # get variables; lastp_ref substitutes false elsewhere.
+    # a claimant transition's output place for the root, or the place the root
+    # occupied in the initial marking. Only those targets get variables;
+    # lastp_ref substitutes false elsewhere.
     last_place_keys = set()
+    initial_places = defaultdict(set)
+    for p0, q0 in rpn.initial_token_memberships:
+        initial_places[q0].add(p0)
     for source_place, root, t, ts in rpn.oc_component_set:
         target_places = {
             source_place,
@@ -412,6 +416,12 @@ def build_index(rpn, horizon=None, semantics="noncausal"):
             rpn.out_place.get((t, root)),
         }
         target_places.update(rpn.claimant_output_places.get((root, t), ()))
+        # Definition 6: when lastT(C,H) = bottom, lastP is the place where C
+        # resided in the INITIAL marking. That place is in general none of the
+        # above, so without it the variable is never allocated and
+        # last_place_after_reverse_expr substitutes "false" - the token has no
+        # destination anywhere and a legal path comes back UNSAT.
+        target_places.update(initial_places.get(root, ()))
         for target_place in target_places:
             if target_place is not None:
                 last_place_keys.add((target_place, source_place, root, t, ts))
@@ -845,6 +855,8 @@ def lastp_valid(rpn, target_place, source_place, root, rev_t):
         or rpn.in_place.get((rev_t, root)) == target_place
         or rpn.out_place.get((rev_t, root)) == target_place
         or target_place in rpn.claimant_output_places.get((root, rev_t), ())
+        # the lastT = bottom target: where the root sat in the initial marking
+        or (target_place, root) in rpn.initial_token_memberships
     )
 
 
