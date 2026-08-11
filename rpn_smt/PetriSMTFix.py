@@ -330,6 +330,7 @@ def _fi(T, k):        return f"fires_{T}_{k}"
 def _rc(T, k):        return f"revC_{T}_{k}"
 def _ro(T, k):        return f"revOC_{T}_{k}"
 def _hist(T, k):      return f"hist_{T}_{k}"
+def _live(T, j, k):   return f"live_{T}_{j}_{k}"
 def _cv(P, Q1, Q2, k):
     a, b = _canon(Q1, Q2); return f"conn_{P}_{a}_{b}_{k}"
 def _sc(Q1, Q2, k):
@@ -502,6 +503,17 @@ def emit_smt(rpn, H, mode, out):
         for T in transitions:
             for k in range(H + 1):
                 app(f"(declare-const {_hist(T,k)} Int)")
+        app("")
+
+    # live occurrence variables (noncausal): live_T_j_k = the firing of T at
+    # step j is still unreversed at time k. Mirrors the ASP transHistory
+    # multiset: fires adds an entry (rule 190/120 + 197), reversesOC pops only
+    # the maximal entry (rules 129-136 in nonCausalCycles.lp).
+    if is_noncausal:
+        for T in transitions:
+            for j in range(H):
+                for k in range(j + 1, H + 1):
+                    app(f"(declare-const {_live(T,j,k)} Bool)")
         app("")
 
     # ── connectivity variables (forward Cond3 + bond travel) ─────────────────
@@ -968,6 +980,26 @@ def emit_smt(rpn, H, mode, out):
 
         # ── OC reversal effects ───────────────────────────────────────────────
         if is_noncausal:
+            # Hoisting: repeated sub-formulas (lastTrans, not_lastPlace, …) are
+            # emitted ONCE per step as a named (define-fun … () Bool …) and then
+            # referenced by name everywhere. Without this, each formula is
+            # re-inlined verbatim into every del_bond/add_bond term of every
+            # bond, multiplying (#terms per bond) × (formula size) and producing
+            # multi-GB output on dense bond graphs. Pure hoisting — the defined
+            # name is by construction equivalent to the formula it replaces, so
+            # the encoded semantics are unchanged.
+            _step_defs = {}
+            def memo_def(name, formula):
+                if formula in ("true", "false") or formula.startswith(("fires_", "revOC_", "revC_")):
+                    return formula          # constants/atoms: no point defining
+                prev = _step_defs.get(name)
+                if prev is None:
+                    app(f"(define-fun {name} () Bool {formula})")
+                    _step_defs[name] = formula
+                else:
+                    assert prev == formula, f"memo_def collision for {name}"
+                return name
+
             # break_type_expr: OR of revOC for T that creates this bond type
             def break_type_expr(Q1, Q2):
                 Qa, Qb = _canon(Q1, Q2)
@@ -1009,7 +1041,7 @@ def emit_smt(rpn, H, mode, out):
                     return "false"
                 sc = (f"(or {' '.join(sc_parts)})"
                       if len(sc_parts) > 1 else sc_parts[0])
-                return f"(and {hb} {sc})"
+                return memo_def(f"ase_{Qa}_{Qb}_{k}", f"(and {hb} {sc})")
 
             # sc_comp for Q1 reaching Qr (using sc vars or inline for Q1==Qr)
             def in_sc_comp(Q1, Qr):
@@ -1053,25 +1085,21 @@ def emit_smt(rpn, H, mode, out):
                         if Q2 == Q or Q2 not in T_out:
                             continue
                         Qa, Qb = _canon(Q, Q2)
-                        if not any((bQ1, bQ2) == (Qa, Qb)
-                                   for bP, bQ1, bQ2 in all_bonds):
-                            continue
-                        # FIX: connectivity through bond (Qa,Qb) must exclude the
-                        # bond if the current reversal breaks it (use still-connected,
-                        # not raw conn). Otherwise the history comparison reaches
-                        # across a bond that this reversal severs.
-                        bte = break_type_expr(Qa, Qb)
-                        def _ba(expr):
-                            return expr if bte == "false" else f"(and {expr} (not {bte}))"
-                        cv = conn_at_k.get((P_out2, Qa, Qb), "false")
-                        if cv == "false":
-                            for P_any, (A, B) in sorted(relevant_conn):
-                                if (A, B) == (Qa, Qb):
-                                    cv2 = conn_at_k.get((P_any, A, B), "false")
-                                    if cv2 != "false":
-                                        cv_parts.append(_ba(cv2))
-                        else:
-                            cv_parts.append(_ba(cv))
+                        # ASP usesCommon propagates Q~Q2 via `connected`, which is RAW
+                        # (holdsbonds closure, lines 169-170 of forwardCycles) AND
+                        # TRANSITIVE — "connected at SOME place" — not a single direct
+                        # bond. Look up the transitive connectivity variable directly:
+                        # it is the raw connected/2 ASP uses, and is False at runtime
+                        # when no bond path exists. The earlier direct-bond gate (and
+                        # the break-aware wrapper) dropped indirect competitors — e.g.
+                        # t6, which outputs a13 with a13~a3 via an indirect path, so the
+                        # reverser wrongly looked like a3's lastTrans and the cascade
+                        # mis-fired. Mirrors the already-validated not_lastPlace_expr.
+                        for P_any, (A, B) in sorted(relevant_conn):
+                            if (A, B) == (Qa, Qb):
+                                cv2 = conn_at_k.get((P_any, A, B), "false")
+                                if cv2 != "false":
+                                    cv_parts.append(cv2)
                     if cv_parts:
                         conn_any = (f"(or {' '.join(cv_parts)})"
                                     if len(cv_parts) > 1 else cv_parts[0])
@@ -1083,23 +1111,33 @@ def emit_smt(rpn, H, mode, out):
                     return "true"
                 return f"(and {' '.join(parts)})" if len(parts) > 1 else parts[0]
 
-            # del(P,Q) OC: Q has no sc-bonds at P AND some T reverses with Q
-            # When there are no bonds for Q at P, no_sc_at_P is vacuously true.
-            for P, Q in all_holds:
-                uses_Q = [_ro(T, k) for T in sorted(prod.get(Q, set()))]
-                if not uses_Q:
+            # del(P,Q) OC: Q leaves a transition's OWN output place when that
+            # transition reverses AND is lastTrans(Q). A token must only be removed
+            # by the transition responsible for its current position — not by every
+            # producer of Q everywhere Q happens to be (which deletes tokens that a
+            # later transition relocated).
+            # Faithful to ASP rule:
+            #   del(P,Q,TS) :- holds(P,Q,TS), not stillConnected(P,Q,_,TS),
+            #                  reversalUsesToken(T,Q,TS).
+            #   reversalUsesToken(T,Q,TS) :- tokenOutArc(T,_,Q), reversesOC(T,TS).
+            # Q leaves ANY place P where it is no longer still-connected, as soon as
+            # SOME transition that outputs Q reverses (not only T's own output place,
+            # not gated by lastTrans). The holds(P,Q,k) factor is applied by the frame.
+            for (P, Q) in sorted(set(all_holds)):
+                ruses = [_ro(T, k) for T in sorted(prod.get(Q, set()))
+                         if T not in rpn.irreversible]
+                if not ruses:
                     continue
-                uQ_expr = (f"(or {' '.join(uses_Q)})" if len(uses_Q) > 1 else uses_Q[0])
-                # no_sc_at_P: all bonds at P involving Q are absent or broken
-                no_sc = [f"(or (not {_hb(P,bQ1,bQ2,k)}) {break_type_expr(bQ1,bQ2)})"
+                ruse_expr = ruses[0] if len(ruses) == 1 else f"(or {' '.join(ruses)})"
+                # not stillConnected(P,Q,_) at step k: AND over bonds (P,Q,Q') of (not sc_at)
+                notsc = [f"(not {sc_at_k[(P, bQ1, bQ2)]})"
                          for bP, bQ1, bQ2 in all_bonds
-                         if bP == P and (bQ1 == Q or bQ2 == Q)]
-                if not no_sc:
-                    # vacuously true: no bonds at P → Q is definitely not sc-bonded at P
-                    del_pq[(P, Q)].append(uQ_expr)
+                         if bP == P and (bQ1 == Q or bQ2 == Q) and (P, bQ1, bQ2) in sc_at_k]
+                if notsc:
+                    notsc_expr = notsc[0] if len(notsc) == 1 else f"(and {' '.join(notsc)})"
+                    del_pq[(P, Q)].append(f"(and {notsc_expr} {ruse_expr})")
                 else:
-                    no_sc_expr = (f"(and {' '.join(no_sc)})" if len(no_sc) > 1 else no_sc[0])
-                    del_pq[(P, Q)].append(f"(and {no_sc_expr} {uQ_expr})")
+                    del_pq[(P, Q)].append(ruse_expr)
 
             # For each T that outputs Q (possible lastTrans): add/del/bond effects
             for T in transitions:
@@ -1109,7 +1147,7 @@ def emit_smt(rpn, H, mode, out):
                 trigger_base = ro  # revOC_T
 
                 for Q in sorted({Q for P, Q in rpn.tokenOutArc[T]}):
-                    lt = lastTrans_expr(T, Q)
+                    lt = memo_def(f"lt_{T}_{Q}_{k}", lastTrans_expr(T, Q))
                     trigger = f"(and {trigger_base} {lt})" if lt != "true" else trigger_base
 
                     # add(P_in, Q): T reverses, T is lastTrans, Q not sc-anywhere
@@ -1122,6 +1160,7 @@ def emit_smt(rpn, H, mode, out):
                     else:
                         no_sc_a_expr = (f"(and {' '.join(no_sc_anyw)})"
                                         if len(no_sc_anyw) > 1 else no_sc_anyw[0])
+                        no_sc_a_expr = memo_def(f"nosc_{Q}_{k}", no_sc_a_expr)
 
                     # tokenInArc(P_in, T, Q)
                     for P_in, T2, QQ in rpn.ptarc:
@@ -1247,19 +1286,25 @@ def emit_smt(rpn, H, mode, out):
                             if Q2 == Q_orphan or Q2 not in T_rev_out:
                                 continue
                             Qa2, Qb2 = _canon(Q_orphan, Q2)
-                            if not any((bQ1, bQ2) == (Qa2, Qb2)
-                                       for bP, bQ1, bQ2 in all_bonds):
-                                continue
-                            # FIX: the connecting bond (Qa2,Qb2) must still be intact
-                            # AFTER this reversal. If T_rev breaks it, the indirect
-                            # competitor is across a severed bond and must not count.
-                            bte2 = break_type_expr(Qa2, Qb2)
+                            # ASP usesCommon propagates Q_orphan~Q2 via `connected`,
+                            # which is RAW (holdsbonds closure) AND TRANSITIVE — not a
+                            # single direct bond. In a linear chain a-b-c-d, reversing
+                            # the middle bond makes the latest producer (e.g. t3, which
+                            # outputs c) a competitor of the orphan a even though there
+                            # is no direct a-c bond: a~c holds via a-b-c. The earlier
+                            # direct-bond gate hid that path and dropped t3 as a
+                            # competitor, so `a` wrongly kept a lastPlace and the orphan
+                            # addBond never fired. The connectivity variable for the
+                            # (possibly indirect) pair already exists in relevant_conn
+                            # whenever Q2 is a bond endpoint, so look it up directly: it
+                            # is the raw transitive connected/2 we need, and it is False
+                            # at runtime when no bond path exists (so no spurious block
+                            # in xchain/star topologies).
                             for P_any, (A, B) in sorted(relevant_conn):
                                 if (A, B) == (Qa2, Qb2):
                                     cv2 = conn_at_k.get((P_any, A, B), "false")
                                     if cv2 != "false":
-                                        cv_list.append(cv2 if bte2 == "false"
-                                                       else f"(and {cv2} (not {bte2}))")
+                                        cv_list.append(cv2)
                         if cv_list:
                             conn_any = (f"(or {' '.join(cv_list)})"
                                         if len(cv_list) > 1 else cv_list[0])
@@ -1300,8 +1345,10 @@ def emit_smt(rpn, H, mode, out):
                         continue
                     break_fires = (f"(or {' '.join(bp)})"
                                    if len(bp) > 1 else bp[0])
+                    break_fires = memo_def(f"bfires_{Q_orp}_{k}", break_fires)
                     # not_lastPlace
-                    nlp = not_lastPlace_expr(Q_orp, T_orp)
+                    nlp = memo_def(f"nlp_{Q_orp}_{T_orp}_{k}",
+                                   not_lastPlace_expr(Q_orp, T_orp))
                     if nlp == "false":
                         continue
                     # no_sc_anywhere
@@ -1309,8 +1356,9 @@ def emit_smt(rpn, H, mode, out):
                            for bP, bQ1, bQ2 in all_bonds
                            if bQ1 == Q_orp or bQ2 == Q_orp]
                     nsa_expr = ("true" if not nsa else
-                                (f"(and {' '.join(nsa)})"
-                                 if len(nsa) > 1 else nsa[0]))
+                                memo_def(f"nosc_{Q_orp}_{k}",
+                                         (f"(and {' '.join(nsa)})"
+                                          if len(nsa) > 1 else nsa[0])))
                     # Collect P_in for T_orp, Q_orp
                     for P_in_o, T2_o, QQ_o in rpn.ptarc:
                         if T2_o == T_orp and QQ_o == Q_orp and (P_in_o, Q_orp) in set(all_holds):
@@ -1341,6 +1389,44 @@ def emit_smt(rpn, H, mode, out):
                     # Output places for Q_orp (tokenOutArc(T_orp,To,Q_orp))
                     out_places_orp = {P2 for P2, Q2 in rpn.tokenOutArc.get(T_orp, set())
                                       if Q2 == Q_orp}
+
+                    # SEED-EXISTENCE: the ASP primary orphan rule
+                    #   addBond(To,Q_orp,Q2) :- breakBond(_,Q_orp,_), not lastPlace(Q_orp),
+                    #       not lastPlace(Q2), holdsbonds(_,Q_orp,Q2), stillConnected.
+                    # fires only if Q_orp has SOME still-connected partner Q2 that is
+                    # itself not-lastPlace. Once any such seed fires, Q_orp becomes an
+                    # added-bond endpoint and the CASCADE rule
+                    #   addBond(To,Q2,Q3) :- addBond(To,_,Q2), holdsbonds(_,Q2,Q3), stillConn
+                    # (which has NO lastPlace gate) pulls in Q_orp's ENTIRE still-connected
+                    # component. So the lastPlace check belongs on the seed existence
+                    # (once per Q_orp), NOT on every component bond. The old per-bond
+                    # extra_nlp gate wrongly blocked cascade-reached bonds whose far
+                    # endpoint happened to have a lastPlace (e.g. a13 in randomPN_41),
+                    # making the bond drop instead of travel.
+                    seed_parts = []
+                    _bond_types = {_canon(b1, b2) for bP3, b1, b2 in all_bonds}
+                    for Q2s in sorted(set(tokens) - {Q_orp}):
+                        if _canon(Q_orp, Q2s) not in _bond_types:
+                            continue
+                        ase_s = any_sc_bond_expr(Q_orp, Q2s)
+                        if ase_s == "false":
+                            continue
+                        nlp_s = memo_def(f"nlp_{Q2s}_{T_orp}_{k}",
+                                         not_lastPlace_expr(Q2s, T_orp))
+                        if nlp_s == "false":
+                            continue
+                        seed_parts.append(ase_s if nlp_s == "true"
+                                          else f"(and {ase_s} {nlp_s})")
+                    if not seed_parts:
+                        seed_exists = "false"
+                    elif len(seed_parts) == 1:
+                        seed_exists = seed_parts[0]
+                    else:
+                        seed_exists = memo_def(f"seed_{Q_orp}_{T_orp}_{k}",
+                                               f"(or {' '.join(seed_parts)})")
+                    add_trigger = (bond_orphan_trigger if seed_exists == "true"
+                                   else f"(and {bond_orphan_trigger} {seed_exists})")
+
                     for P_to in sorted(out_places_orp):
                         for bP, bQ1, bQ2 in all_bonds:
                             sc_qa = in_sc_comp(Q_orp, bQ1)
@@ -1349,39 +1435,24 @@ def emit_smt(rpn, H, mode, out):
                                 continue
                             sc_cond = ("true" if sc_qa == "true" or sc_qb == "true"
                                        else f"(or {sc_qa} {sc_qb})")
-                            # ASP orphan addBond: for the PRIMARY case (Q_orp IS one
-                            # of the bond endpoints), both Q1 and Q2 must have no
-                            # lastPlace.  For the CASCADE case (Q_orp is neither
-                            # endpoint but is sc-connected transitively) the cascade
-                            # rule in clingo does not check lastPlace, so no extra
-                            # condition is needed.
-                            #
-                            # PRIMARY: bQ1==Q_orp → need not lastPlace(_,bQ2)
-                            #          bQ2==Q_orp → need not lastPlace(_,bQ1)
-                            extra_nlp = "true"
-                            if bQ1 == Q_orp:
-                                extra_nlp = not_lastPlace_expr(bQ2, T_orp)
-                            elif bQ2 == Q_orp:
-                                extra_nlp = not_lastPlace_expr(bQ1, T_orp)
                             # del bond from source (does not require both-orphan)
                             if sc_cond == "true":
                                 del_bond[(bP, bQ1, bQ2)].append(bond_orphan_trigger)
                             else:
                                 del_bond[(bP, bQ1, bQ2)].append(
                                     f"(and {bond_orphan_trigger} {sc_cond})")
-                            # add bond to destination
-                            if extra_nlp == "false":
-                                continue  # other endpoint has a lastPlace, skip
+                            # add bond to destination — full still-connected component
+                            # of Q_orp travels, gated only by seed-existence (above).
+                            if add_trigger == "false":
+                                continue
                             dest_key = (P_to,) + _canon(bQ1, bQ2)
                             if dest_key not in all_bonds_set_f:
                                 continue
                             ase = any_sc_bond_expr(bQ1, bQ2)
                             if ase == "false":
                                 continue
-                            full_trigger = (bond_orphan_trigger if extra_nlp == "true"
-                                            else f"(and {bond_orphan_trigger} {extra_nlp})")
-                            term = (f"(and {full_trigger} {ase})" if sc_cond == "true"
-                                    else f"(and {full_trigger} {ase} {sc_cond})")
+                            term = (f"(and {add_trigger} {ase})" if sc_cond == "true"
+                                    else f"(and {add_trigger} {ase} {sc_cond})")
                             add_bond[(P_to, bQ1, bQ2)].append(term)
 
         # ── holdsbonds update ─────────────────────────────────────────────────
@@ -1436,9 +1507,34 @@ def emit_smt(rpn, H, mode, out):
                 app(f"(assert (= {_hist(T,k+1)} "
                     f"(ite {_fi(T,k)} {k+1} (ite {_rc(T,k)} 0 {_hist(T,k)}))))")
         if is_noncausal:
+            # transHistory multiset, faithful to nonCausalCycles.lp:
+            #   fires(T,k)      -> new occurrence (T,k) becomes live at k+1
+            #   reversesOC(T,k) -> pop ONLY the maximal (latest) live occurrence
+            #                      (rules 129-132 keep H<max; rule 134 empties
+            #                      only when a single entry existed)
+            # hist_T_k is defined as (latest live firing step)+1, or 0 if none.
+            # Live ASP entry values at a fixed step are pairwise distinct and
+            # ordered like the firing steps of their occurrences, so all >0
+            # tests and cross-transition comparisons on hist are preserved.
             for T in transitions:
-                app(f"(assert (= {_hist(T,k+1)} "
-                    f"(ite {_fi(T,k)} {k+1} (ite {_ro(T,k)} 0 {_hist(T,k)}))))")
+                # occurrence created at this step
+                app(f"(assert (= {_live(T,k,k+1)} {_fi(T,k)}))")
+                # older occurrences: persist unless revOC pops them as topmost
+                for j in range(k):
+                    newer = [f"(not {_live(T,j2,k)})" for j2 in range(j + 1, k)]
+                    if newer:
+                        is_top = (f"(and {' '.join(newer)})"
+                                  if len(newer) > 1 else newer[0])
+                        popped = f"(and {_ro(T,k)} {is_top})"
+                    else:
+                        popped = _ro(T, k)
+                    app(f"(assert (= {_live(T,j,k+1)} "
+                        f"(and {_live(T,j,k)} (not {popped}))))")
+                # hist_T_(k+1) = (max live j)+1, else 0
+                expr = "0"
+                for j in range(k + 1):
+                    expr = f"(ite {_live(T,j,k+1)} {j+1} {expr})"
+                app(f"(assert (= {_hist(T,k+1)} {expr}))")
 
         app("")
 

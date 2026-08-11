@@ -134,7 +134,7 @@ delBond(PT,Q1,Q2,TS) :- fires(T,TS),
 
 addBond(TP,Q1,Q2,TS) :- fires(T,TS),
                         tparcb(T,TP,Q,_; T,TP,_,Q),
-                        ptarcb(PT,T,Q,_; T,TP,_,Q),     % token Q is transferred
+                        ptarcb(PT,T,Q,_; PT,T,_,Q),     % token Q is transferred
                         connected(PT,Q1,Q,TS),          % that is connected to a token Q1
                         holdsbonds(PT,Q1,Q2,TS),        % which has its own bond
                         Q1!=Q2,
@@ -142,7 +142,7 @@ addBond(TP,Q1,Q2,TS) :- fires(T,TS),
 
 delBond(PT,Q1,Q2,TS) :- fires(T,TS),
                         tparcb(T,TP,Q,_; T,TP,_,Q),
-                        ptarcb(PT,T,Q,_; T,TP,_,Q),     % token Q is transferred
+                        ptarcb(PT,T,Q,_; PT,T,_,Q),     % token Q is transferred
                         connected(PT,Q1,Q,TS),          % that is connected to a token Q1
                         holdsbonds(PT,Q1,Q2,TS),        % which has its own bond
                         Q1!=Q2,

@@ -13,6 +13,7 @@ notwellformed :- tparc(T,P1,Q),tparcb(T,P2,_,Q),P1!=P2.
 notwellformed :- ptarc(_,T,Q), not tparc(T,_,Q), not tparcb(T,_,Q,_), not tparcb(T,_,_,Q).
 notwellformed :- tparc(T,_,Q), not ptarc(_,T,Q).
 
+
 wellformed :- not notwellformed.
 
 :- not wellformed.

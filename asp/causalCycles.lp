@@ -1,4 +1,6 @@
 
+#const avoid_immediate_reverse=1.
+
 #include "general_rules.lp".
 #include "forwardCycles_include.lp".
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -85,6 +87,24 @@ addBond(PT,Q1,Q2,TS) :- reversesC(T,TS),
                         not breakBond(TP,Q1,Q2,TS),
                         connected(TP,Q,Q2,TS).
 
+addBond(PT,Q1,Q2,TS) :- reversesC(T,TS),
+                        ptarcb(PT,T,Q,_; PT,T,_,Q),
+                        tparcb(T,TP,Q,_; T,TP,_,Q),
+                        holdsbonds(TP,Q1,Q2,TS),
+                        not breakBond(TP,Q1,Q2,TS),
+                        connected(TP,Q,Q1,TS),
+                        Q1!=Q2,
+                        time(TS).
+
+addBond(PT,Q1,Q2,TS) :- reversesC(T,TS),
+                        ptarcb(PT,T,Q,_; PT,T,_,Q),
+                        tparcb(T,TP,Q,_; T,TP,_,Q),
+                        holdsbonds(TP,Q1,Q2,TS),
+                        not breakBond(TP,Q1,Q2,TS),
+                        connected(TP,Q,Q2,TS),
+                        Q1!=Q2,
+                        time(TS).
+
 %delBond(TP,Q1,Q2,TS) :- delBond(TP,Q2,Q1,TS).
 
 delBond(TP,Q1,Q2,TS) :- reversesC(T,TS),
@@ -99,6 +119,22 @@ delBond(TP,Q1,Q2,TS) :- reversesC(T,TS),
                         ptarc(PT,T,Q),tparc(T,TP,Q),
                         holdsbonds(TP,Q1,Q2,TS),
                         connected(TP,Q,Q2,TS).
+
+delBond(TP,Q1,Q2,TS) :- reversesC(T,TS),
+                        ptarcb(PT,T,Q,_; PT,T,_,Q),
+                        tparcb(T,TP,Q,_; T,TP,_,Q),
+                        holdsbonds(TP,Q1,Q2,TS),
+                        connected(TP,Q,Q1,TS),
+                        Q1!=Q2,
+                        time(TS).
+
+delBond(TP,Q1,Q2,TS) :- reversesC(T,TS),
+                        ptarcb(PT,T,Q,_; PT,T,_,Q),
+                        tparcb(T,TP,Q,_; T,TP,_,Q),
+                        holdsbonds(TP,Q1,Q2,TS),
+                        connected(TP,Q,Q2,TS),
+                        Q1!=Q2,
+                        time(TS).
 
 delBond(TP,Q1,Q2,TS) :- breakBond(TP,Q1,Q2,TS),
                         place(TP),
@@ -149,10 +185,14 @@ firing(Q,TS) :- Q1=#count{T:fires(T,TS)},Q2=#count{T1:reversesC(T1,TS)},Q=Q1+Q2,
 :-firing(Q,TS), Q=0, enabled(T,TS),time(TS).
 :-firing(Q,TS), Q=0, enabledC(T,TS),time(TS).
 
-%:- fires(T, TS), reversesC(T, TS+1), enabledC(T2,TS), T2!=T.
-%:- fires(T, TS), reversesC(T, TS+1), enabled(T2,TS), T2!=T.
-%:- reversesOC(T, TS), fires(T, TS+1), enabled(T2,TS), T2!=T.
-%:- reversesOC(T, TS), fires(T, TS+1), enabledC(T2,TS), T2!=T.
+% Escape guard is evaluated at TS+1 (the step of the forbidden second action),
+% not TS: the intervening action changes the marking, so an alternative that
+% existed at TS may be gone by TS+1. Checking at TS+1 guarantees the constraint
+% only forbids the no-op when another move genuinely remains, never the last one.
+:- avoid_immediate_reverse=1, fires(T, TS), reversesC(T, TS+1), enabledC(T2,TS+1), T2!=T.
+:- avoid_immediate_reverse=1, fires(T, TS), reversesC(T, TS+1), enabled(T2,TS+1), T2!=T.
+:- avoid_immediate_reverse=1, reversesC(T, TS), fires(T, TS+1), enabled(T2,TS+1), T2!=T.
+:- avoid_immediate_reverse=1, reversesC(T, TS), fires(T, TS+1), enabledC(T2,TS+1), T2!=T.
 
 #heuristic fires(T,TS). [10@1,true]
 #heuristic reversesC(T,TS). [-5@1,true]

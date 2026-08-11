@@ -1,0 +1,251 @@
+#include "general_rules.lp".
+#include "forwardCycles_include.lp".
+
+#const avoid_immediate_reverse=1.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%																	%
+%						OUT OF CAUSAL RULES							%
+%																	%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%ENABLED TRANSITIONS
+enabledOC(T,TS) :- transHistory(T,H,TS), H>0,
+                   not irreversible(T),
+                   time(TS).
+
+{reversesOC(T,TS)} :- enabledOC(T,TS), trans(T).
+
+
+
+breakBond(P,Q1,Q2,TS) :- breakBond(P,Q2,Q1,TS).
+breakBond(P,Q1,Q2,TS) :- holdsbonds(P,Q1,Q2,TS),
+                         reversesOC(T,TS),
+                         tparcb(T,_,Q1,Q2).
+
+
+
+reversalUsesToken(T,Q,TS) :- tokenOutArc(T,_,Q), reversesOC(T,TS), time(TS).
+%reversalUsesToken(T,Q1,TS) :- reversalUsesToken(T,Q,TS), connected(_,Q,Q1,TS), time(TS).
+
+
+usesCommon(T,Q,TS) :- reversalUsesToken(T2,Q,TS),T!=T2,
+                      tokenOutArc(T,_,Q), T!=T2,
+                      transHistory(T,H,TS), H>0.
+
+usesCommon(T,Q1,TS) :- usesCommon(T,Q,TS), connected(_,Q,Q1,TS).
+
+lastTrans(T,Q,TS) :- H1=#max{H:usesCommon(T1,Q,TS), transHistory(T1,H,TS)},
+                    transHistory(T,H1,TS), H1>0,
+                    token(Q), time(TS).
+
+% the reversing transition is the one the one with the highest history
+lastTrans(T, Q, TS) :- reversalUsesToken(T, Q, TS),
+                       transHistory(T, H, TS), H > 0,
+                       tokenOutArc(T, _, Q), token(Q), time(TS),
+                       H > #max{HH : usesCommon(T1,Q,TS), transHistory(T1,HH,TS) ; 0 : token(Q)}.
+
+lastPlace(P,Q,TS) :- lastTrans(T,Q,TS), tokenOutArc(T,P,Q).
+% AFTER
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Relocation of released tokens: lastP under the POST-reversal history H'
+%
+% Definition 6 (Philippou & Psara; restated in the PNSE'26 paper):
+%   lastT(C,H) = the transition t with post(t) inter C /= {} and H(t) /= {} whose
+%                history is maximal; undefined (bottom) if no such t exists.
+%   lastP(C,H) = the place where lastT(C,H) placed C, or, if lastT(C,H) = bottom,
+%                THE PLACE IN THE INITIAL MARKING WHERE C RESIDED.
+%
+% Definition 7 evaluates lastP against H', the history AFTER the reversed
+% transition's own entry has been removed.  So the reversing transition is never
+% its own lastT: the destination is the previous claimant's output place, and when
+% no claimant with a non-empty history remains, the token goes back to where it
+% started.
+%
+% The initial-marking branch was previously missing.  The old rule sent the token
+% to tokenInArc(P,T,Q) - the place the reversing transition had taken it from -
+% which coincides with lastP only while the previous claimant still has history.
+% Once that claimant had itself been reversed, the token was relocated to a place
+% no live transition justified, so paths were accepted that the semantics forbid.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+initialPlace(P,Q) :- holds(P,Q,0).
+
+% usesCommon/3 already ranges only over transitions other than the reversing one
+% and with positive history, so it is exactly the lastT candidate set under H'.
+hasClaimant(Q,TS) :- usesCommon(_,Q,TS).
+
+maxClaimHistory(Q,H,TS) :- H = #max{ HH : usesCommon(T1,Q,TS), transHistory(T1,HH,TS) },
+                           reversalUsesToken(_,Q,TS),
+                           H > 0, token(Q), time(TS).
+
+% lastT defined: destination is that transition's output place for Q
+lastPlaceOC(P,Q,TS) :- maxClaimHistory(Q,H,TS),
+                       usesCommon(T1,Q,TS), transHistory(T1,H,TS),
+                       tokenOutArc(T1,P,Q).
+
+% lastT = bottom: no claimant with non-empty history remains, so Q returns to its
+% place in the initial marking
+lastPlaceOC(P,Q,TS) :- reversalUsesToken(_,Q,TS),
+                       not hasClaimant(Q,TS),
+                       initialPlace(P,Q),
+                       token(Q), time(TS).
+
+del(P,Q,TS) :- holds(P,Q,TS),
+               not stillConnected(P,Q,_,TS),
+               reversalUsesToken(T,Q,TS).
+
+add(P,Q,TS) :- reversalUsesToken(_,Q,TS),
+               lastPlaceOC(P,Q,TS),
+               not stillConnected(_,Q,_,TS),
+               token(Q), time(TS).
+
+% SUPERSEDED by the add/lastPlaceOC pair above - kept commented for diffing against
+% the pre-fix encoding.  This is the rule that omitted the lastT = bottom branch.
+% add(P,Q,TS) :- reversesOC(T,TS),
+%                lastTrans(T,Q,TS),
+%                not stillConnected(_,Q,_,TS),
+%                tokenInArc(P,T,Q).
+
+%% AFTER
+delBond(From,Q1,Q2,TS) :- breakBond(From,Q1,Q2,TS).
+
+% All three add/3 rules that used to live here are now subsumed by the single
+% add + lastPlaceOC pair above, which implements lastP from Definition 6 directly.
+% They are kept commented so the pre-fix behaviour can be diffed rule by rule.
+%
+% (a) orphan tokens: a token freed by a broken bond with no surviving claimant.
+%     This is the lastT = bottom case, so the destination is the initial-marking
+%     place, NOT tokenInArc.  lastPlaceOC's second branch covers it.
+% add(P,Q,TS):- breakBond(_,Q,_,TS),
+%               not lastPlace(_,Q,TS),
+%               reversesOC(T,TS),
+%               not stillConnected(_,Q,_,TS),
+%               tokenInArc(P,T,Q),
+%               token(Q), time(TS).
+%
+% (b) token conservation when a later unreversed transition is the claimant.
+%     This is the lastT defined case; lastPlaceOC's first branch covers it.
+% add(P,Q,TS) :- reversalUsesToken(Trev,Q,TS),
+%                lastTrans(Tlast,Q,TS),
+%                not reversesOC(Tlast,TS),
+%                lastPlace(P,Q,TS),
+%                not stillConnected(_,Q,_,TS),
+%                token(Q), time(TS).
+%
+% (c) the bond-gated variant of (b); breakBond(_,Q,_,TS) implies
+%     reversalUsesToken(_,Q,TS), so this was already subsumed by (b).
+% add(P,Q,TS) :- breakBond(_,Q,_,TS),
+%                lastTrans(Tlast,Q,TS),
+%                not reversesOC(Tlast,TS),
+%                lastPlace(P,Q,TS),
+%                not stillConnected(_,Q,_,TS),
+%                reversesOC(_,TS),
+%                token(Q), time(TS).
+
+% orphan bonds: bonds that travel with orphan tokens
+delBond(From, Q1, Q2, TS) :- breakBond(_, Q1, _, TS),
+                              not lastPlace(_, Q1, TS),
+                              not lastPlace(_, Q2, TS),
+                              holdsbonds(From, Q1, Q2, TS),
+                              stillConnected(From, Q1, Q2, TS),
+                              time(TS).
+
+addBond(To, Q1, Q2, TS) :- breakBond(_, Q1, _, TS),
+                            not lastPlace(_, Q1, TS),
+                            not lastPlace(_, Q2, TS),
+                            holdsbonds(From, Q1, Q2, TS),
+                            stillConnected(From, Q1, Q2, TS),
+                            reversesOC(T, TS),
+                            tokenOutArc(T, To, Q1),
+                            time(TS).
+
+delBond(From, Q1, Q2, TS) :- lastTrans(T, Q1, TS),
+                               reversesOC(T, TS),
+                               holdsbonds(From, Q1, Q2, TS).
+
+addBond(To, Q1, Q2, TS) :- lastTrans(T, Q1, TS),
+                             reversesOC(T, TS),
+                             tokenInArc(To, T, Q1),
+                             holdsbonds(_, Q1, Q2, TS),
+                             stillConnected(_, Q1, Q2, TS).
+addBond(To, Q2, Q3, TS) :- addBond(To, _, Q2, TS),
+                             holdsbonds(_, Q2, Q3, TS),
+                             stillConnected(_, Q2, Q3, TS),
+                             reversesOC(_, TS).
+
+delBond(From, Q2, Q3, TS) :- addBond(_, _, Q2, TS),
+                             holdsbonds(From, Q2, Q3, TS),
+                             reversesOC(_, TS).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%																	%
+%							UPDATE RULES							%
+%																	%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+stillConnected(P,Q1,Q2,TS) :-   holdsbonds(P,Q1,Q2,TS),
+                                not breakBond(P,Q1,Q2,TS),
+                                time(TS).
+
+stillConnected(P,Q1,Q2,TS) :-   holdsbonds(P,Q1,Q3,TS),
+                                not breakBond(P,Q1,Q3,TS),
+                                stillConnected(P,Q3,Q2,TS),
+                                Q1!=Q2, Q2!=Q3, Q1!=Q3,
+                                time(TS).
+
+transHistory(T1,H1+1,TS+1) :- H1=#max{H:transHistory(T,H,TS),history(H),trans(T)},
+                              fires(T1,TS), time(TS), trans(T1),
+                              history(H1), history(H1+1).
+
+transHistory(T,H,TS+1) :- transHistory(T,H,TS),
+                          not fires(T,TS),
+                          not reversesOC(T,TS),
+                          time(TS).
+
+transHistory(T,H,TS+1) :- transHistory(T,H,TS),
+                          reversesOC(T,TS), H1!=0,
+                          H1=#max{HH:transHistory(T,HH,TS), history(HH)},
+                          H<H1,history(H1), history(H), time(TS).
+
+transHistory(T,0,TS+1) :- not cycle(T,TS),
+                          reversesOC(T,TS),
+                          time(TS).
+
+cycle(T,TS) :- transHistory(T,H1,TS), transHistory(T,H2,TS), H1!=H2, history(H1), history(H2), time(TS).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%																	%
+%							DEADLOCK RULES							%
+%																	%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+firing(Q,TS) :- Q1=#count{T:fires(T,TS)},
+                Q2=#count{T1:reversesOC(T1,TS)},
+                Q=Q1+Q2,
+                time(TS).
+
+:- firing(Q,TS), Q>1,time(TS).
+:- firing(Q,TS), Q=0, enabled(T,TS),time(TS).
+:- firing(Q,TS), Q=0, enabledOC(T,TS),time(TS).
+
+% Escape guard is evaluated at TS+1 (the step of the forbidden second action),
+% not TS: the intervening action changes the marking, so an alternative that
+% existed at TS may be gone by TS+1. Checking at TS+1 guarantees the constraint
+% only forbids the no-op when another move genuinely remains, never the last one.
+:- avoid_immediate_reverse=1, fires(T, TS), reversesOC(T, TS+1), enabledOC(T2,TS+1), T2!=T.
+:- avoid_immediate_reverse=1, fires(T, TS), reversesOC(T, TS+1), enabled(T2,TS+1), T2!=T.
+:- avoid_immediate_reverse=1, reversesOC(T, TS), fires(T, TS+1), enabled(T2,TS+1), T2!=T.
+:- avoid_immediate_reverse=1, reversesOC(T, TS), fires(T, TS+1), enabledOC(T2,TS+1), T2!=T.
+
+#heuristic fires(T,TS). [10@1,true]
+#heuristic reversesOC(T,TS). [-5@1,true]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%																	%
+%				i			PRINT RULES								%
+%																	%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
