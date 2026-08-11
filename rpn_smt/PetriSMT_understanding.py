@@ -933,21 +933,41 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         # 56, 65, 92) send the component to its tokenInArc input place - the
         # initial marking is never consulted. lastK = 0 (no claimant) is the
         # degenerate instance of the same comparison.
-        # KNOWN DEFECT, do not "fix" without a validated expression for the
-        # bottom branch.  Definition 6 says lastT(C,H') = bottom when no
-        # transition with a non-empty history has C in its post-set, and then
-        # lastP(C,H') is the place where C sat in the INITIAL marking.  lastK = 0
-        # is exactly that case, and folding it into reversing_wins below sends the
-        # component to in_place[(rev_t, root)] instead.  The ASP encoding had the
-        # same defect (confirmed against the reference semantics, where it caused
-        # token loss) and it is fixed there via relocTarget/2.
+        # Definition 6: lastT(C,H') = bottom when no transition with a non-empty
+        # history has C in its post-set, and then lastP(C,H') is the place where C
+        # sat in the INITIAL marking.  lastK = 0 is exactly that case, so it must
+        # not be folded into reversing_wins, which sends the component to
+        # in_place[(rev_t, root)] - correct only when the reversing transition was
+        # the first ever to move the component.  The ASP encoding carried the same
+        # defect and it caused token loss; fixed there via relocTarget/3.
+        # KNOWN DEFECT - see the recipe below before attempting this again.
         #
-        # An attempt to wire in the dead helpers initp/3 and
-        # initial_component_subset_place_expr/6 for this branch tripled the
-        # disagreement count (8 -> 21, SMT rejecting 15 legal ASP paths).  Those
-        # helpers have never been exercised, so their expressions are unvalidated;
-        # the bottom branch needs to be derived and tested against
-        # validation/rpn_reference.py before being enabled.
+        # Definition 6: lastT(C,H') = bottom when no transition with a non-empty
+        # history has C in its post-set, and then lastP(C,H') is the place where C
+        # sat in the INITIAL marking.  lastK = 0 is exactly that case, and folding it
+        # into reversing_wins sends the component to in_place[(rev_t, root)] instead
+        # - correct only when the reversing transition was the first ever to move the
+        # component.  The ASP encoding carried the same defect; it caused token loss
+        # and is fixed there via relocTarget/3.
+        #
+        # Two attempts on 2026-08-11, both reverted (h10 disagreements 8 -> 21, then
+        # 8 -> 20).  What was learned, in order:
+        #
+        #   1. init_case needs h(source_place, root, ts).  Without it the subset test
+        #      initial_component_subset_place_expr is a conjunction of NEGATED
+        #      memberships, so an absent root satisfies it at EVERY target place.
+        #   2. Adding the bottom branch DOES work on the targeted defect: SMT's
+        #      illegal paths fell 5 -> 2.  The regression is over-strictness, 18 of 20.
+        #   3. The remaining cause is almost certainly stay_case.  It is defined as
+        #      not reversing_wins AND not orphan_home AND not orphan_bond_out AND
+        #      not claimed_free.  Excluding lk = 0 from reversing_wins makes
+        #      stay_case TRUE at source_place while init_case is true at the initial
+        #      place - two lastP targets asserted at once, contradictory assertions,
+        #      SMT refuses everything nearby.
+        #
+        # Next attempt: exclude the no-claimant case from stay_case as well, so the
+        # branches stay mutually exclusive - the same discipline that made the ASP
+        # fix work (one relocation target per token, never several).
         reversing_wins = smt_or([
             smt_and([
                 max_live_key_expr(rpn, reverse_t, kt, ts),
@@ -996,6 +1016,40 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
             for partner in sorted(rpn.bond_partners.get(root, ()))
             if _canon(root, partner) not in rpn.post_bonds[reverse_t]
         ])
+
+        # ---- Definition 6 bottom branch: lastT = bottom -> the INITIAL place ----
+        #
+        # lastK = 0 means no transition with a non-empty history has the component
+        # in its post-set, i.e. lastT(C,H') = bottom, and Definition 6 then puts the
+        # component where it sat in M0 - not at in_place[(rev_t, root)], which is
+        # where reversing_wins sends it.
+        #
+        # Three guards, each earned from a failed attempt:
+        #   h(source_place, root, ts)  - the component must exist.  Otherwise
+        #     initial_component_subset_place_expr, a conjunction of NEGATED
+        #     memberships, is vacuously true at every target place.
+        #   not broken_incident        - bonded relocation stays entirely on the
+        #     existing path, mirroring the `not inAnyBond` scoping that made the ASP
+        #     fix work.  It also makes this branch exclusive with orphan_home,
+        #     claimed_free and out_case, all of which require broken_incident.
+        #   exclusivity                - reversing_wins and stay_case below are both
+        #     narrowed by not bottom_applies.  Asserting two lastP targets for one
+        #     component is what turned SMT over-strict on the previous attempt
+        #     (h10 disagreements 8 -> 20, 18 of them "SMT too strict").
+        bottom_applies = smt_and([
+            f"(= {lk} 0)",
+            h(source_place, root, ts),
+            smt_not(broken_incident),
+        ])
+        reversing_wins = smt_and([smt_not(bottom_applies), reversing_wins])
+        init_case = smt_and([
+            bottom_applies,
+            initial_component_subset_place_expr(
+                rpn, target_place, source_place, root, ts,
+                tuple(sorted(rpn.post_bonds[reverse_t])),
+            ),
+        ])
+
         orphan_home = smt_and([
             smt_not(reversing_wins),
             smt_not(winner_hosts_root),
@@ -1070,6 +1124,7 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         # lastPlace. Other claimed bonded components stay where they are.
         if target_place == source_place:
             stay_case = smt_and([
+                smt_not(bottom_applies),
                 smt_not(reversing_wins),
                 smt_not(orphan_home),
                 smt_not(orphan_bond_out),
@@ -1078,7 +1133,7 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         else:
             stay_case = "false"
 
-        rhs = smt_or([home_case, stay_case, out_case, claimed_free_to_target])
+        rhs = smt_or([home_case, stay_case, out_case, claimed_free_to_target, init_case])
         lines.append(
             f"(assert (= {lastp(target_place, source_place, root, reverse_t, ts)} {rhs}))"
         )
