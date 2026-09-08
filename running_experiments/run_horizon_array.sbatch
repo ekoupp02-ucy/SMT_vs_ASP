@@ -5,12 +5,14 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --chdir=/home/ekoupp02/PhD/PhD-RPN-ASP
-#SBATCH --output=/home/ekoupp02/PhD/PhD-RPN-ASP/logs/hzn-%x-%A_%a.out
-#SBATCH --error=/home/ekoupp02/PhD/PhD-RPN-ASP/logs/hzn-%x-%A_%a.err
+#SBATCH --chdir=/home/ekoupp02/PhD/SMT_vs_ASP
+#SBATCH --output=/home/ekoupp02/PhD/SMT_vs_ASP/logs/hzn-%x-%A_%a.out
+#SBATCH --error=/home/ekoupp02/PhD/SMT_vs_ASP/logs/hzn-%x-%A_%a.err
+#SBATCH --mail-type=FAIL
+#SBATCH --mail-user=ekoupp02@ucy.ac.cy
 
 set -euo pipefail
-mkdir -p /home/ekoupp02/PhD/PhD-RPN-ASP/logs
+mkdir -p /home/ekoupp02/PhD/SMT_vs_ASP/logs
 
 # potassco env first in PATH (no conda activate). clingo AND z3 must live here.
 # For SMT runs: install z3 once into this env  ->  pip install z3-solver

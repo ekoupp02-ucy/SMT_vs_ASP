@@ -1,90 +1,75 @@
-# SMT vs ASP: Comparing Solvers for Petri Net Reachability
+# Bounded reachability for Reversing Petri Nets: ASP and SMT
 
-This project compares two declarative approaches to bounded reachability
-checking in Petri nets:
+Two independent encodings of Reversing Petri Nets with bonds, and the experiments
+that compare them on bounded reachability.
 
-- **SMT-based encoding** using Z3 (Python API)
-- **ASP-based encoding** using clingo (Python API), based on
-  Anwar, Baral, Inoue (TPLP 2013)
+The semantics is that of Philippou and Psara, *Reversible Computation in Petri
+Nets*, JLAMP 124 (2022) 100718: forward execution, causal reversal, and
+out-of-causal-order reversal. Each is encoded twice, once in ASP for clingo and
+once in SMT-LIB for z3, and both are run on the same nets, the same reachability
+targets and the same horizons.
 
-Both encoders use **interleaving firing semantics** (at most one
-transition fires per step) so that comparisons are like-for-like.
+**Reviewing the encodings: start with [`REVIEW.md`](REVIEW.md).** It names the six
+files that are live, says what to ignore and why, points at where each definition
+from the paper is implemented, and shows how to run a single instance by hand.
 
-## Project structure
+**What the experiments claim: [`PAPER_CLAIMS.md`](PAPER_CLAIMS.md).** Each claim,
+the evidence behind it, the figure that carries it, and what is still open.
 
-SMT_vs_ASP/
-├── README.md
-├── asp/
-│   └── ordinary_pn.lp        # ASP encoder (Anwar/Baral/Inoue style)
-├── src/
-│   ├── core/
-│   │   ├── petri_net.py      # PetriNet data structure
-│   │   └── bmc_encoder.py    # SMT BMC encoder (Z3)
-│   ├── io/
-│   │   └── asp_writer.py     # PetriNet -> ASP facts
-│   └── examples/
-│       ├── example_net.py    # Simple 3-place chain
-│       └── test_nets.py      # Branching, weighted, deadlock nets
-├── scripts/
-│   ├── run_example.py        # Run SMT encoder on simple net
-│   ├── run_asp_example.py    # Run ASP via subprocess (legacy)
-│   ├── run_asp_inprocess.py  # Run ASP via Python API
-│   ├── benchmark.py          # Naive benchmark (subprocess; biased)
-│   └── benchmark_fair.py     # Fair benchmark (both in-process)
-├── tests/
-│   ├── run_tests.py          # Validate SMT encoder
-│   └── run_cross_validation.py  # SMT vs ASP agreement check
-└── docs/
-└── SMT_ENCODER.md        # How the SMT encoder works
+## Layout
 
-## Requirements
+| path | what it holds |
+|---|---|
+| `asp/` | the three ASP encodings and their shared includes |
+| `rpn_smt/` | the SMT encoder |
+| `RandomPetriNetsGenerator/` | generates the benchmark nets |
+| `ProduceReachabilities/` | generates a reachability target per net |
+| `running_experiments/` | the campaign runner and its SLURM wrappers |
+| `validation/` | correctness checks and analysis, described below |
+| `scripts/`, `slurm/` | figure generation and job scripts |
+| `attic/` | superseded encodings, kept only for reproducing older results |
 
-- Python ≥ 3.10
-- Z3: `pip install z3-solver`
-- clingo: `pip install clingo` (Python API) + clingo binary (≥ 5.8)
+Benchmarks and results are not in the repository: `benchmarks/` alone is 2 GB and
+both are reproducible from the generator and the runners. The measured CSVs ship
+as a paper artifact instead.
 
-## How to run
+## How the encodings are checked
 
-All commands run from the project root.
+Two independent methods, both by proof rather than by inspecting samples.
 
-**Validate the SMT encoder on test nets:**
+**Token uniqueness** asks the solver whether *any* run reaching the target can
+place one token in two places at once. UNSAT proves the invariant for that
+instance. Over 2,000 instances: 1,893 proved, 107 inconclusive on budget, zero
+violations. Sampling models, by comparison, found 24 of the 52 cases proving
+found.
+
+**Cross-validation** forces each encoding's witness path into the other and
+re-solves. Over 4,678 instances: 3,134 agree, 1,544 inconclusive, zero
+disagreements. The inconclusive cases are reported by cause rather than folded
+into a percentage, because a solver timeout is not a disagreement: in those the
+two encodings were never actually compared.
+
+Entry points: `validation/check_token_uniqueness.py`,
+`validation/crossvalidate_encodings.py`, `validation/crossval_report.py`,
+`validation/recheck_instance.py`.
+
+## Reproducing a single instance
+
 ```bash
-python3 -m tests.run_tests
+# ASP
+clingo --models=1 -c avoid_immediate_reverse=0 \
+    <net.lp> asp/nonCausalCycles.lp <reachability.lp>
+
+# SMT
+python3 rpn_smt/PetriSMT_understanding.py \
+    <net.lp> <reachability.lp> asp/general_rules.lp --mode noncausal > f.smt2
+z3 -st f.smt2
 ```
 
-**Cross-validate SMT and ASP (should all AGREE):**
-```bash
-python3 -m tests.run_cross_validation
-```
+`avoid_immediate_reverse=0` relaxes a constraint the SMT encoding does not
+implement, so that both admit the same set of executions when compared.
 
-**Fair timing comparison:**
-```bash
-python3 -m scripts.benchmark_fair
-```
+## Acknowledgement
 
-## Status
-
-- [x] Phase 1: SMT BMC encoder for ordinary PNs (validated)
-- [x] Phase 2: ASP encoder + cross-validation + fair benchmark
-- [ ] Phase 2 (cont.): scale up with larger benchmark instances
-- [ ] Phase 3: extend to Coloured Petri Nets (with unfolding)
-- [ ] Phase 3 (cont.): native CPN encoding (research question)
-- [ ] Phase 4: full benchmarking + workshop paper
-
-## Open methodological questions
-
-See `docs/COMPARISON_NOTES.md` (to be written).
-
-- Should we add SMPT as a third comparison point (engineered SMT tool)?
-- Should benchmark instances come from MCC, our own generator, or both?
-- For CPN: unfolded SMT (like SMPT) vs native SMT — is native feasible?
-
-## References
-
-- Anwar, Baral, Inoue. *Encoding Petri Nets in Answer Set Programming
-  for Simulation Based Reasoning.* TPLP 13 (2013).
-  arXiv: 1306.3542.
-- Amat, Dal Zilio et al. *SMPT: a Symbolic Model-checker for Petri Nets.*
-  https://github.com/nicolasAmat/SMPT
-- Demopoulos, Kouppari, Philippou, Psara (2026). *ASP encoding of
-  Reversing Petri Nets.* PNSE 2026.
+Computational resources were provided by the High Performance Computing facility
+of the University of Cyprus (UCY HPC).

@@ -35,13 +35,14 @@ echo "horizon: ${HORIZON}   per-cell: ${PER_CELL}"
 echo "out:     ${OUT_DIR}"
 echo "========================================"
 
-python validation/verify_status.py run \
+python validation/verify_status.py \
     --benchmarks benchmarks \
+    --timeout 300 \
+    --out "${OUT_DIR}" \
+    run \
     ${MODES} \
     --horizon "${HORIZON}" \
-    --per-cell "${PER_CELL}" \
-    --timeout 300 \
-    --out "${OUT_DIR}"
+    --per-cell "${PER_CELL}"
 
 # After the whole array finishes:
 #   python validation/verify_status.py summarize --out results/status_audit/h10

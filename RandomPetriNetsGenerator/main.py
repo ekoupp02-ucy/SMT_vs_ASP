@@ -1,36 +1,25 @@
-# Add conda environment bin to PATH
 import os
 import sys
-import shutil
-from datetime import datetime
-
-#from RandomPetriNetsGenerator.modules import _functions as _f
+import re
+from pathlib import Path
+from shutil import which
 
 from RandomPetriNetsGenerator.modules import _rules
 from . import visualise_2, load_config
-import re
-
-import platform
-
-import inspect
-print("generateRandPN signature:", inspect.signature(_rules.generateRandPN))
-
-RESULTS = "RESULTS_full"
-# Detect environment
-if "arcadia" in platform.node() or "ucy.ac.cy" in platform.node():
-    clingo_Path = "/home/students/cs/2015/ekoupp02/clingo/clingo"
-    conda_bin = "/opt/clingo/bin"
-else:
-    clingo_Path = "/Users/eleftheriakouppari/.conda/envs/MULTITOKEN_OPTIMISATIONS/bin/clingo"
-    conda_bin = "/Users/eleftheriakouppari/.conda/envs/MULTITOKEN_OPTIMISATIONS/bin"
-
-if not os.path.exists(clingo_Path):
-    clingo_Path = "/usr/bin/clingo"
-
-os.environ['PATH'] = conda_bin + ':' + os.environ.get('PATH', '')
 
 
-def generate_instance(params, new_filename, rules, parameter):
+RESULTS_DIR = os.environ.get("RESULTS_DIR", os.environ.get("RESULTS", "RESULTS_full"))
+GENERATOR_ROOT = Path(os.environ.get("GENERATOR_ROOT", "RandomPetriNetsGenerator"))
+
+conda_bin = os.environ.get("CONDA_BIN", "").strip()
+if conda_bin:
+    os.environ["PATH"] = conda_bin + os.pathsep + os.environ.get("PATH", "")
+
+if os.environ.get("CLINGO_BIN") is None and which("clingo"):
+    os.environ["CLINGO_BIN"] = which("clingo")
+
+
+def generate_instance(params, output_filename, rules, parameter_name):
     _rules.generateRandPN(
         params["places_to_stop"],
         params["graph_degree"],
@@ -41,7 +30,7 @@ def generate_instance(params, new_filename, rules, parameter):
         params["token_types"],
         params["extra_tokens"],
         params["max_bond_arcs"],
-        new_filename,
+        output_filename,
         rules
     )
 
@@ -74,68 +63,64 @@ def generate_types(n):
     return [f"a{i}" for i in range(n)]
 
 
-def main(experiments, values, rules, param, parameter_range, bonds, no_instances):
-    print("PATH:", os.environ.get('PATH'))
-    cwd = os.getcwd()
+def main(experiment_name, values, rules, parameter_name, parameter_values, include_bonds, instance_count):
+    print("PATH:", os.environ.get("PATH"))
+    project_root = Path.cwd()
 
     orig_config = load_config()
 
     for value in values:
-        category = experiments
+        category = experiment_name
 
-        print(f"\n▶️ Working on: {param}")
+        print(f"\n▶️ Working on: {parameter_name}")
 
         for rule in rules:
-            if bonds:
-                base_path = os.path.join("RandomPetriNetsGenerator", RESULTS, category, value, rule,
-                                         "bonds")
-            else:
-                base_path = os.path.join("RandomPetriNetsGenerator", RESULTS, category, value, rule,
-                                         "no_bonds")
+            bond_folder = "bonds" if include_bonds else "no_bonds"
+            base_path = GENERATOR_ROOT / RESULTS_DIR / category / value / rule / bond_folder
 
-            for i in parameter_range:
+            for i in parameter_values:
                 print(f"\n🔧 Parameter i = {i}")
 
-                directory = os.path.join(cwd, base_path, f"{param}_{i}")
+                directory = project_root / base_path / f"{parameter_name}_{i}"
                 print(directory)
-                csv_name = f"{param}_{i}_output.csv"
-                output_csv = os.path.join(directory, csv_name)
+                csv_name = f"{parameter_name}_{i}_output.csv"
+                output_csv = directory / csv_name
 
-                if os.path.exists(output_csv):
+                if output_csv.exists():
                     print(f"⚠️ Skipping parameter {i}; results already exist at {output_csv}")
                     continue
 
-                os.makedirs(directory, exist_ok=True)
-                log_file = os.path.join(directory, "log.txt")
+                directory.mkdir(parents=True, exist_ok=True)
+                log_file = directory / "log.txt"
                 print(f"📁 Directory: {directory}")
                 print(f"📄 Log file: {log_file}")
 
-                with open(log_file, 'w') as f:
+                with open(log_file, "w") as f:
                     original_stdout = sys.stdout
 
-                    for j in range(no_instances):
+                    for j in range(instance_count):
                         config = orig_config.copy()
                         params = config.copy()
-                        params["add_bonds"] = bonds
-                        params[experiments] = value
+                        params["add_bonds"] = include_bonds
+                        params[experiment_name] = value
 
-                        new_filename = os.path.join(directory,
-                                                    f"{config['path'].split('.')[0]}_{j}.{config['path'].split('.')[1]}")
+                        path_stem, path_ext = config["path"].rsplit(".", 1)
+                        new_filename = directory / f"{path_stem}_{j}.{path_ext}"
                         sys.stdout = original_stdout
-                        print(f"\n[{j + 1}/{no_instances}] Generating: {new_filename}")
+                        print(f"\n[{j + 1}/{instance_count}] Generating: {new_filename}")
 
                         sys.stdout = f
                         print("Filename:", new_filename)
 
                         # FIXED: Handle token_types parameter properly
-                        if param == "token_types":
-                            params[param] = generate_types(i)
-                        elif param == "number_of_tokens":
+                        if parameter_name == "token_types":
+                            params[parameter_name] = generate_types(i)
+                        elif parameter_name == "number_of_tokens":
                             # Generate types based on i
                             params["token_types"] = generate_types(i)
                             params["extra_tokens"] = max(0, i // 2)  # Half as extras
                         else:
-                            params[param] = i
+                            params[parameter_name] = i
                         print(params["add_bonds"])
                         print(params["max_bond_arcs"])
 
@@ -148,14 +133,14 @@ def main(experiments, values, rules, param, parameter_range, bonds, no_instances
 
                         params_to_use = params.copy()
 
-                        generate_instance(params_to_use, new_filename, rule, param)
+                        generate_instance(params_to_use, str(new_filename), rule, parameter_name)
 
                         # HARD PROOF
                         import glob
-                        if not os.path.exists(new_filename):
+                        if not new_filename.exists():
                             print("❌ expected LP not found:", new_filename)
                             print("Files in directory:", os.listdir(directory)[:50])
-                            print("LPs under directory:", glob.glob(os.path.join(directory, "*.lp")))
+                            print("LPs under directory:", glob.glob(str(directory / "*.lp")))
                         else:
                             print("✅ created:", new_filename)
                         sys.stdout = original_stdout
@@ -169,7 +154,9 @@ def main(experiments, values, rules, param, parameter_range, bonds, no_instances
                 print(directory)
 
 
-def main_visualise_all(root=f"RandomPetriNetsGenerator/{RESULTS}"):
+def main_visualise_all(root=None):
+    if root is None:
+        root = str(GENERATOR_ROOT / RESULTS_DIR)
     root = os.path.abspath(root)
     print(f"🔎 Visualising all .lp under: {root}")
 

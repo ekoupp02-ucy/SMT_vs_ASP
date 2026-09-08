@@ -1,53 +1,119 @@
 import random
 import math
 from shutil import which
+import os
+import re
+
+
+TOKEN_ATOM = re.compile(r"holds\(([^,]+),([^,]+),0\)\.")
+BOND_ATOM = re.compile(r"holdsbonds\(([^,]+),([^,]+),([^,]+),0\)\.")
+
+
+def find_clingo():
+    configured = os.environ.get("CLINGO_BIN", "").strip()
+    if configured:
+        return configured
+    found = which("clingo")
+    if found:
+        return found
+    raise FileNotFoundError("Could not find clingo. Set CLINGO_BIN or add clingo to PATH.")
+
+
+def find_wellformed_lp():
+    configured = os.environ.get("WELLFORMED_LP", "").strip()
+    if configured:
+        return configured
+
+    candidates = [
+        os.path.join(os.getcwd(), "asp", "wellformed.lp"),
+        os.path.join(os.getcwd(), "ASP_ENCODINGS", "SIMPLIFIED", "wellformed.lp"),
+        os.path.join(os.getcwd(), "ASP_ENCODINGS", "wellformed.lp"),
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lp_files_run", "wellformed.lp"),
+    ]
+    for candidate in candidates:
+        if os.path.exists(candidate):
+            return candidate
+    return ""
+
+
+class InvalidInitialMarkingError(Exception):
+    """Raised when a generated net admits no legal initial marking that
+    satisfies all initially-required bonds (overlapping bond components
+    needed at different places). Caught by the generator's retry loop."""
+
+
+def validate_initial_marking(filename):
+    free_tokens = {}
+    bonds = []
+
+    with open(filename, "r") as f:
+        for raw in f:
+            line = raw.strip()
+            token_match = TOKEN_ATOM.fullmatch(line)
+            if token_match:
+                place, token = token_match.group(1), token_match.group(2)
+                free_tokens.setdefault(token, set()).add(place)
+                continue
+
+            bond_match = BOND_ATOM.fullmatch(line)
+            if bond_match:
+                place, left, right = bond_match.group(1), bond_match.group(2), bond_match.group(3)
+                bonds.append((place, left, right))
+
+    errors = []
+    for token, places in free_tokens.items():
+        if len(places) > 1:
+            errors.append(f"token {token} is free in multiple places: {sorted(places)}")
+
+    # places where each token appears in a bond
+    bond_places = {}
+    for bond_place, left, right in bonds:
+        for token in (left, right):
+            bond_places.setdefault(token, set()).add(bond_place)
+
+    # a token may be bonded at ONE place only
+    for token, places in bond_places.items():
+        if len(places) > 1:
+            errors.append(f"token {token} is bonded in multiple places: {sorted(places)}")
+
+    # a token may not be both free and bonded — anywhere, including the SAME
+    # place (ASP holds/3 means the token is free, so holds+holdsbonds at one
+    # place is just as illegal as at different places)
+    for token, fplaces in free_tokens.items():
+        bplaces = bond_places.get(token, set())
+        if bplaces:
+            errors.append(
+                f"token {token} is free at {sorted(fplaces)} and bonded at {sorted(bplaces)}"
+            )
+
+    if errors:
+        print("Initial marking validation failed:")
+        for error in errors[:20]:
+            print(f"  - {error}")
+        if len(errors) > 20:
+            print(f"  ... {len(errors) - 20} more")
+        return False
+    return True
 
 def check_wellformed(filename):
     import subprocess
-    import os
 
-    if "arcadia" in os.uname().nodename or "ucy.ac.cy" in os.uname().nodename:
-        clingo_Path = "/home/students/cs/2015/ekoupp02/clingo/clingo"
-    else:
-        clingo_Path = "/usr/local/bin/clingo"
-
-    if not os.path.exists(clingo_Path):
-        clingo_Path = which("clingo")
-
-    # Try to locate wellformed.lp robustly.
-    # Priority:
-    #   1) Environment variable WELLFORMED_LP
-    #   2) lp_files_run/wellformed.lp relative to current working directory
-    #   3) lp_files_run/wellformed.lp relative to this file
-    #   4) Old absolute path (kept for backward compatibility)
-    wellformed_lp = os.environ.get("WELLFORMED_LP", "").strip()
-
-    if not wellformed_lp:
-        cand = os.path.join(os.getcwd(), "ASP_ENCODINGS", "SIMPLIFIED", "wellformed.lp")
-        if os.path.exists(cand):
-            wellformed_lp = cand
-
-    if not wellformed_lp:
-        here = os.path.dirname(os.path.abspath(__file__))
-        cand = os.path.join(here, "lp_files_run", "wellformed.lp")
-        if os.path.exists(cand):
-            wellformed_lp = cand
-
-    if not wellformed_lp:
-        # Legacy path on Eleftheria's machine
-        legacy = "/Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp"
-        if os.path.exists(legacy):
-            wellformed_lp = legacy
+    try:
+        clingo_path = find_clingo()
+    except FileNotFoundError as exc:
+        print(f"⚠️  {exc}")
+        return False
+    wellformed_lp = find_wellformed_lp()
 
     if not wellformed_lp or not os.path.exists(wellformed_lp):
         print("⚠️  wellformed.lp not found. Set WELLFORMED_LP or place it under lp_files_run/.")
         return False
 
-    CLINGO_CMD = [clingo_Path, filename, wellformed_lp]
-    print("Running command:", (" ").join(CLINGO_CMD))
+    clingo_cmd = [clingo_path, filename, wellformed_lp]
+    print("Running command:", " ".join(clingo_cmd))
 
     process = subprocess.run(
-        CLINGO_CMD,
+        clingo_cmd,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True
@@ -193,15 +259,7 @@ def get_needed_tokens_and_bonds_dict(places, transitions, ptarcs, tparcs, ptarcb
 
 
 def write_lp_file(filename, places, transitions, ptarcs, tparcs, ptarcb, tparcb, types, extratokens, time):
-    """
-    Write LP file for TRUE single-token RPN.
-
-    CRITICAL: In single-token RPN, each token type exists AT MOST ONCE in the ENTIRE network!
-    - Token 'a' can be in p0 OR p3, not both!
-    - Bond (a,b) can be in p1 OR p5, not both!
-
-    This is GLOBAL uniqueness, not per-place uniqueness!
-    """
+    """Write an LP instance with globally unique initial tokens and bonds."""
     from RandomPetriNetsGenerator import load_config
 
     config = load_config()
@@ -214,27 +272,17 @@ def write_lp_file(filename, places, transitions, ptarcs, tparcs, ptarcb, tparcb,
     if config["print_token_distribution"]:
         print("\n=== Single-Token RPN (Globally Unique Tokens) ===")
 
-    # Get what each place needs
-    needed_singles, needed_bonds = get_needed_tokens_and_bonds_dict(places, transitions, ptarcs, tparcs, ptarcb, tparcb)
-
     # Parse types
     if isinstance(types, str):
         type_list = [x.strip() for x in types.split(",") if x.strip()]
     else:
         type_list = list(types)
 
-    # GLOBAL tracking - each token can be placed ONCE in the entire network!
-    global_singles_placed = {}  # token -> place_id where it's placed
-    global_bonds_placed = {}  # (a,b) -> place_id where it's placed
+    # Each token or bond can be placed at most once in the initial marking.
+    token_initial_place = {}
+    bond_initial_place = {}
 
-    # -------------------------------
-    # NEW STRATEGY (Earliest INPUT place):
-    #   - Place ALL tokens exactly once.
-    #   - Place each token at the earliest place it appears on INPUT arcs (ptarc/ptarcb).
-    #   - Do NOT place any initial bond that is creatable (appears in any OUTPUT tparcb).
-    # -------------------------------
-
-    # 1) Bonds that are creatable (appear on OUTPUT bond arcs tparcb, but not as input)
+    # Bonds that can be produced by a transition should not be present initially.
     creatable_bonds_t = set()
 
     for (t, p), bondset in tparcb.items():
@@ -245,23 +293,19 @@ def write_lp_file(filename, places, transitions, ptarcs, tparcs, ptarcb, tparcb,
     for (p, t), bondset in ptarcb.items():
         for (a, b) in bondset:
             a, b = sorted((a, b))
-            creatable_bonds_t.discard((a, b, t))  # discard is safer
-
-    #if len(creatable_bonds_t)>0:
+            creatable_bonds_t.discard((a, b, t))
 
     creatable_bonds = {(a, b) for (a, b, t) in creatable_bonds_t}
 
-    # collect ALL input bonds
+    # Initial bonds are the bonds required on input arcs and not created by transitions.
     input_bonds = set()
     for (p, t), bs in ptarcb.items():
         for (a, b) in bs:
             input_bonds.add(tuple(sorted((a, b))))
 
-    left_bonds = input_bonds - creatable_bonds
+    initial_bonds = input_bonds - creatable_bonds
 
-    #if the size of the left bonds is positive
-
-    # 2) Earliest INPUT place each token appears (only ptarcs/ptarcb)
+    # Earliest input place for each token appearing on ptarc or ptarcb.
     token_min_place = {}
 
     # ptarcs keys are (p,t)
@@ -275,38 +319,80 @@ def write_lp_file(filename, places, transitions, ptarcs, tparcs, ptarcb, tparcb,
             token_min_place[a] = min(token_min_place.get(a, p), p)
             token_min_place[b] = min(token_min_place.get(b, p), p)
 
-    # 3) Place ALL tokens exactly once
-    # If a token never appears on any INPUT arc, put it in fallback place (0)
+    # Tokens that never appear on any input arc are placed in the fallback place.
     fallback_place = 0
     for tok in type_list:
-        global_singles_placed[tok] = token_min_place.get(tok, fallback_place)
+        token_initial_place[tok] = token_min_place.get(tok, fallback_place)
 
-    # 4) Initial bonds:
-    # You said: "if a bond can be created i dont want to add them"
-    # So we add NO creatable bonds initially.
     bond_min_place = {}
     for (p, t), bs in ptarcb.items():
         for (a, b) in bs:
             bnd = tuple(sorted((a, b)))
             bond_min_place[bnd] = min(bond_min_place.get(bnd, p), p)
 
-    for bnd in left_bonds:
-        global_bonds_placed[bnd] = bond_min_place.get(bnd, 0)
+    # Initial bonds that share a token form ONE connected component and must
+    # live at ONE place — a token cannot be bonded at two places at once.
+    # Placing each bond independently at bond_min_place tore shared tokens
+    # apart (e.g. (a2,a3)@p0 and (a0,a3)@p8 put a3 in two places). Group the
+    # initial bonds into components via union-find over shared endpoints.
+    # If a component's bonds are needed at DIFFERENT places, no legal initial
+    # marking can satisfy all of them by placement alone, so the instance is
+    # REJECTED (InvalidInitialMarkingError) and the caller's retry loop
+    # regenerates the net. This keeps the immediate-enabledness profile of
+    # accepted instances honest instead of silently changing it.
+    _parent = {}
 
-    # 5) Extras:
-    # With "ALL tokens placed exactly once", extras cannot add more (global uniqueness).
-    # So extratokens is ignored in this mode.
+    def _find(x):
+        while _parent[x] != x:
+            _parent[x] = _parent[_parent[x]]
+            x = _parent[x]
+        return x
+
+    def _union(x, y):
+        _parent.setdefault(x, x)
+        _parent.setdefault(y, y)
+        rx, ry = _find(x), _find(y)
+        if rx != ry:
+            _parent[ry] = rx
+
+    for (a, b) in initial_bonds:
+        _union(a, b)
+
+    _comp_bonds = {}
+    for bnd in initial_bonds:
+        _comp_bonds.setdefault(_find(bnd[0]), []).append(bnd)
+
+    for comp_root, comp_bond_list in _comp_bonds.items():
+        needed_places = {bond_min_place.get(bnd, 0) for bnd in comp_bond_list}
+        if len(needed_places) > 1:
+            f.close()
+            raise InvalidInitialMarkingError(
+                f"initial bond component {sorted(comp_bond_list)} is required "
+                f"at multiple places {sorted(needed_places)}; a bonded token "
+                f"cluster can only start at one place — rejecting instance "
+                f"for regeneration")
+        comp_place = needed_places.pop()
+        for bnd in comp_bond_list:
+            bond_initial_place[bnd] = comp_place
+
+    # Extra tokens cannot add more token copies under global uniqueness.
 
     # Build final placement dictionaries
-    place_singles = {p: set() for p in range(len(places))}
-    place_bonds = {p: set() for p in range(len(places))}
+    free_tokens_by_place = {p: set() for p in range(len(places))}
+    bonds_by_place = {p: set() for p in range(len(places))}
 
-    for tok, place in global_singles_placed.items():
-        if isinstance(place, int):  # Not a bond placeholder
-            place_singles[place].add(tok)
+    # Tokens that are initially bonded are represented ONLY by holdsbonds;
+    # emitting holds() for them too would make them free AND bonded, which
+    # the ASP encoding then propagates into illegal states (holds persists
+    # by inertia while the bond travels elsewhere).
+    bonded_tokens = {endpoint for bond in bond_initial_place for endpoint in bond}
 
-    for bond, place in global_bonds_placed.items():
-        place_bonds[place].add(bond)
+    for tok, place in token_initial_place.items():
+        if isinstance(place, int) and tok not in bonded_tokens:
+            free_tokens_by_place[place].add(tok)
+
+    for bond, place in bond_initial_place.items():
+        bonds_by_place[place].add(bond)
 
     # WRITE ARCS
     f.write("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n")
@@ -338,12 +424,12 @@ def write_lp_file(filename, places, transitions, ptarcs, tparcs, ptarcb, tparcb,
     f.write("%       INITIAL MARKING       %\n")
     f.write("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n")
 
-    for p in sorted(place_singles.keys()):
-        for token in sorted(place_singles[p]):
+    for p in sorted(free_tokens_by_place.keys()):
+        for token in sorted(free_tokens_by_place[p]):
             f.write(f'holds(p{p},{token},0).\n')
 
-    for p in sorted(place_bonds.keys()):
-        for (a, b) in sorted(place_bonds[p]):
+    for p in sorted(bonds_by_place.keys()):
+        for (a, b) in sorted(bonds_by_place[p]):
             f.write(f'holdsbonds(p{p},{a},{b},0).\n')
 
     # Debug output
@@ -351,21 +437,21 @@ def write_lp_file(filename, places, transitions, ptarcs, tparcs, ptarcb, tparcb,
         print("\n=== Final Token Placement ===")
         for p in range(len(places)):
             items = []
-            for tok in sorted(place_singles[p]):
+            for tok in sorted(free_tokens_by_place[p]):
                 items.append(f"{tok}")
-            for (a, b) in sorted(place_bonds[p]):
+            for (a, b) in sorted(bonds_by_place[p]):
                 items.append(f"bond({a},{b})")
 
             if items:
                 print(f"p{p}: {items}")
 
         # Show which tokens were NOT placed
-        unplaced_singles = [t for t in type_list if t not in global_singles_placed]
+        unplaced_singles = [t for t in type_list if t not in token_initial_place]
         if unplaced_singles:
             print(f"\n⚠️  Unplaced tokens: {unplaced_singles}")
 
-        total_singles = sum(len(s) for s in place_singles.values())
-        total_bonds = sum(len(b) for b in place_bonds.values())
+        total_singles = sum(len(s) for s in free_tokens_by_place.values())
+        total_bonds = sum(len(b) for b in bonds_by_place.values())
         print(f"\nTotal: {total_singles} single tokens, {total_bonds} bonds")
 
     f.write("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n")

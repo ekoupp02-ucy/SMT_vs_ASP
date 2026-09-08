@@ -68,15 +68,50 @@ STATUS_RE = re.compile(r"^\s*(sat|unsat|unknown)\s*$", re.M | re.I)
 DEFAULT_CONFIGS = ["z3_default", "z3_tuned", "cvc5_default", "iterdeepen", "incremental"]
 
 
-def emit_smt2(inst: Instance, horizon: int, logic: str | None, path: Path) -> int:
-    """Build the .smt2 for one instance at a given bound. Returns byte size."""
+GOAL_LISTS = ("goal_holds", "goal_present", "goal_bonds",
+              "forbid_holds", "forbid_bonds")
+
+
+def emit_smt2(inst: Instance, horizon: int | None, logic: str | None, path: Path,
+              remap_goals: bool = False) -> int:
+    """Build the .smt2 for one instance at a given bound. Returns byte size.
+
+    Two horizon conventions meet here and disagreeing about them is why every task
+    died with "goal holdsbonds(...,11) is beyond horizon 10".
+
+    A reachability file says `time(0..10). history(0..11).` and states its goals at
+    t=11, so parse_lp sets rpn.time_horizon = 11 - the number of STATES, not the
+    number of steps.  The campaign horizon we talk about is 10.  Passing that 10
+    straight into build_index leaves the goal a state beyond the encoding.
+
+    So `horizon=None` means "use the horizon the reachability file itself declares",
+    which is what the main runner does and what every oneshot config wants.
+
+    `remap_goals` is for iterative deepening.  The goals are stored with ABSOLUTE
+    times, so solving at bound b < 11 would still assert them at t=11 and fail at
+    every bound rather than deepening.  Rewriting them to the bound's final state is
+    what makes the question "is the target reachable within b steps?" - which is the
+    question iterative deepening is supposed to ask.
+    """
     semantics = MODE_TO_SMT[inst.mode]
     rpn = parse_lp([str(inst.model), str(inst.reachability)])
+    hzn = rpn.time_horizon if horizon is None else horizon
+    if remap_goals:
+        for name in GOAL_LISTS:
+            items = getattr(rpn, name, None)
+            if items:
+                setattr(rpn, name, [t[:-1] + (hzn,) for t in items])
     try:
-        build_index(rpn, horizon=horizon, semantics=semantics)
+        build_index(rpn, horizon=hzn, semantics=semantics)
     except TypeError:  # older encoder copies take (rpn, horizon) only
-        build_index(rpn, horizon)
+        build_index(rpn, hzn)
     text = build_smt(rpn, semantics)
+    # build_smt returns a LIST of lines: the encoder was changed to stream output
+    # because "\n".join() materialised a second copy of the whole encoding, and at
+    # ~17 MB per NonCausal instance that doubled peak memory for no reason.  Accept
+    # either shape so this keeps working against older encoder copies too.
+    if not isinstance(text, str):
+        text = "\n".join(text) + "\n"
     if logic:
         text = re.sub(r"\(set-logic\s+[A-Z_0-9]+\)", f"(set-logic {logic})", text, count=1)
     path.write_text(text, encoding="utf-8")
@@ -104,11 +139,20 @@ def solve_iterdeepen(binary: str, extra: list[str], inst: Instance, horizon: int
     """Fresh solver per bound, 1..H, stop at first sat. Total time is the sum."""
     import time
 
+    # +1: a reachability file saying `time(0..10)` places its goals at t=11, so
+    # parse_lp reports time_horizon = 11 - the number of STATES, not steps.  Looping
+    # to `horizon` (10) stops one bound short of the only bound where the goal can be
+    # satisfied, and iterative deepening then reports UNSAT on instances every
+    # oneshot config solves.  That produced 64 verdict disagreements where z3,
+    # z3_tuned and cvc5 all said sat and only iterdeepen dissented.
     total = 0.0
-    for bound in range(1, horizon + 1):
+    for bound in range(1, horizon + 2):
         smt2 = tmpdir / f"{inst.name}_b{bound}.smt2"
         try:
-            emit_smt2(inst, bound, logic, smt2)
+            # remap_goals: ask "reachable within `bound` steps?", not "reachable at
+            # the file's original time?" - without it every bound below the file's
+            # horizon fails on a goal beyond the encoding, and nothing deepens.
+            emit_smt2(inst, bound, logic, smt2, remap_goals=True)
         except Exception as exc:  # noqa: BLE001
             return "ERROR", total, bound, f"emit failed: {exc}"[:200]
         remaining = int(max(1, timeout - total))
@@ -138,10 +182,10 @@ def solve_incremental(inst: Instance, horizon: int, timeout: int):
     solver.set("timeout", int(timeout * 1000))
     with tempfile.TemporaryDirectory(prefix="rpn_inc_") as tmp:
         tmpdir = Path(tmp)
-        for bound in range(1, horizon + 1):
+        for bound in range(1, horizon + 2):  # +1, same off-by-one as solve_iterdeepen
             smt2 = tmpdir / f"b{bound}.smt2"
             try:
-                emit_smt2(inst, bound, None, smt2)
+                emit_smt2(inst, bound, None, smt2, remap_goals=True)
                 formulas = z3.parse_smt2_file(str(smt2))
             except Exception as exc:  # noqa: BLE001
                 return "ERROR", time.perf_counter() - start, bound, f"parse failed: {exc}"[:200]
@@ -308,7 +352,9 @@ def main() -> int:
                                 size = ""
                             else:
                                 smt2 = tmpdir / f"{cfg['config']}_{inst.name}.smt2"
-                                size = emit_smt2(inst, horizon, cfg["logic"], smt2)
+                                # None = use the horizon the reachability file
+                                # declares, matching what the main campaign runs.
+                                size = emit_smt2(inst, None, cfg["logic"], smt2)
                                 status, secs, note = solve_oneshot(
                                     cfg["binary"], cfg["extra"], smt2, args.timeout)
                                 bound = horizon

@@ -2,3 +2,74 @@ __pycache__/
 *.pyc
 .venv-z3/
 logs/
+
+# ---------------------------------------------------------------------------
+# Generated data.  benchmarks/ alone is 2 GB and results/ is 446 MB; both are
+# reproducible from the generator and the runners, so they do not belong in the
+# repository.  For the paper, the measured CSVs ship as an artifact instead.
+# ---------------------------------------------------------------------------
+benchmarks/
+results/
+results_parallel/
+ProduceReachabilities/results_parallel/
+RESULTS_full/
+OUTPUT_full/
+OUTPUT_compare_*/
+OUTPUT_claspcfg_*/
+OUTPUT_invalid_*/
+archive_prefix_*/
+archive_8core64g_*/
+temp/
+tmp/
+output/
+incoming/
+lp_files_run/
+scenarios/
+turing_exports/
+turing_prelim_sync/
+turing_audits/
+
+# ---------------------------------------------------------------------------
+# Timestamped working copies kept while debugging the encodings.  The git
+# history is the real record of what changed and when - keeping both means two
+# sources of truth that will disagree.
+# ---------------------------------------------------------------------------
+*.bak
+*.bak_*
+*.before_*
+*.prefix_*
+*.SWAP
+*.prebond_*
+asp/_*.lp
+
+# ---------------------------------------------------------------------------
+# SMPT is Nicolas Amat's model checker, vendored here for comparison runs.  It
+# is GPL-3 and not ours to redistribute inside this tree; if the paper depends
+# on it, add it as a submodule pinned to a commit instead.
+# ---------------------------------------------------------------------------
+SMPT/
+
+# ---------------------------------------------------------------------------
+# The PNSE paper lives in its own repository - this one holds code only.
+# PAPER_BRIEF.md is an internal working note (venue strategy, reviewer risks)
+# and should not be public before submission.
+# ---------------------------------------------------------------------------
+paper/
+paper-overleaf.zip
+PAPER_BRIEF.md
+
+# ---------------------------------------------------------------------------
+# Editor and toolchain droppings
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+*.profraw
+paper-overleaf.zip
+
+# Data pulled back from the cluster for local analysis, and archives of it.
+# Reproducible from the runners; the measured CSVs ship as a paper artifact.
+pulled/
+*.tgz
+quarantine_*/
+OUTPUT_smoke/

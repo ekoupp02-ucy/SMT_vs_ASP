@@ -127,8 +127,21 @@ def check_one(inst, solver: str, args, clingo_bin: str, z3_bin: str) -> dict:
     if res.status != "SAT":
         row["verdict"] = res.status
         return row
-    if not res.path:
-        row["verdict"] = "NO_WITNESS_RETURNED"
+    if not res.path and inst.mode != "Causal":
+        # SAT with an EMPTY action path is a legitimate answer: the target already
+        # holds in the initial marking, so no transition needs to fire.  Treating it
+        # as "no witness" hides an instance that still deserves checking - the empty
+        # path is trivially legal, but the target claim is not.
+        row["path_len"] = 0
+        try:
+            rpn = ref.parse_lp([str(inst.model), str(inst.reachability)])
+            row.update(judge(rpn, []))
+            if row["verdict"] == "CONFIRMED_SAT":
+                row["verdict"] = "CONFIRMED_SAT_EMPTY_PATH"
+            elif row["verdict"] == "FALSE_SAT_TARGET_UNMET":
+                row["verdict"] = "FALSE_SAT_EMPTY_PATH_TARGET_UNMET"
+        except Exception as exc:  # noqa: BLE001
+            row["verdict"] = f"ORACLE_ERROR: {exc}"
         return row
     if inst.mode == "Causal":
         row["path_len"] = len(res.path)
@@ -236,10 +249,16 @@ def cmd_summarize(args) -> int:
             print("\n   ASP: zero false SAT -> target_met is behaving and the SMT "
                   "failures are SMT's own.")
         elif both:
-            print(f"\n   {len(both)} instances fail for BOTH encodings. Two encodings "
-                  "do not share a defect by accident: either target_met is wrong, or "
-                  "both encodings share a reading of Definition 6 that the oracle does "
-                  "not. Settle it on one instance before trusting any rate here.")
+            print(f"\n   {len(both)} instances fail for BOTH encodings -> almost certainly"
+                  " CONTAMINATED TARGETS, not solver defects.")
+            print("   ProduceReachabilities generates each target by solving the model"
+                  " with the ASP encoding under test and recording the final marking,")
+            print("   so a target encodes wherever that encoding put the tokens. Where"
+                  " the encoding's relocation disagrees with Definition 21, the target")
+            print("   names a state that is unreachable under the semantics and the"
+                  " instance is correctly UNSAT. Regenerate targets after fixing the")
+            print("   encodings; until then these rows measure benchmark contamination,"
+                  " not solver correctness.")
         smt_only = smt_bad - asp_bad
         if smt_only:
             print(f"   {len(smt_only)} instances fail for SMT only -> SMT-specific defect.")

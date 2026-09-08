@@ -16,14 +16,14 @@ def main(input_program, fullpath_solution, ASP_encoding, timeout_s=300):
             line = line.strip()
             if not line or line.startswith("%"):
                 continue
-            if line.startswith("fires(") or line.startswith("reversesC("):
+            if line.startswith("fires(") or line.startswith("reversesC(") or line.startswith("reversesOC("):
                 keep.append(line if line.endswith(".") else line + ".")
 
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".lp") as tmp:
         tmp_path = tmp.name
         for line in keep:
             tmp.write(line + "\n")
-        tmp.write(f"time(0..{target_t}).\n")
+        tmp.write(f"time(0..{end_time}).\n")
         tmp.write(f"history(0..{target_t}).\n")
 
     try:

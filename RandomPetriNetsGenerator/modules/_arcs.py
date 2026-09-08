@@ -233,6 +233,46 @@ def arcs(ptarcs, tparcs, ptarcb, tparcb, places, transitions, ty, limit):
     def _bond(a, b):
         return (a, b) if a < b else (b, a)
 
+    initial_parent = {}
+    initial_component_place = {}
+
+    def initial_find(x):
+        initial_parent.setdefault(x, x)
+        while initial_parent[x] != x:
+            initial_parent[x] = initial_parent[initial_parent[x]]
+            x = initial_parent[x]
+        return x
+
+    def compatible_initial_places(a, b, ingoing_places):
+        """Places where an initial transporter bond can be put legally.
+
+        Consumed/preserved bonds are initial bonds. If two initial bonds share a
+        token, their whole component must start at one place, so new bonds must
+        either use the existing component place or start a fresh component.
+        """
+        roots = [initial_find(a), initial_find(b)]
+        places = {
+            initial_component_place[root]
+            for root in roots
+            if root in initial_component_place
+        }
+        if len(places) > 1:
+            return []
+        if places:
+            place = next(iter(places))
+            return [place] if place in ingoing_places else []
+        return list(ingoing_places)
+
+    def register_initial_bond(a, b, place):
+        ra, rb = initial_find(a), initial_find(b)
+        if ra != rb:
+            initial_parent[rb] = ra
+            if rb in initial_component_place and ra not in initial_component_place:
+                initial_component_place[ra] = initial_component_place[rb]
+            initial_component_place.pop(rb, None)
+        root = initial_find(a)
+        initial_component_place[root] = place
+
     def tokens_on_out_arc(t, p):
         """Tokens available at output arc (t,p): singles plus endpoints of existing bonds."""
         toks = set(tparcs[c((t, p))])
@@ -290,12 +330,26 @@ def arcs(ptarcs, tparcs, ptarcb, tparcb, places, transitions, ty, limit):
         if len(all_in) < 2:
             return False
 
-        (pA, a), (pB, b) = random.sample(all_in, 2)
-        if a == b:
-            # avoid self-bonds if possible
-            others = [(pp, tok) for (pp, tok) in all_in if tok != a]
-            if others:
-                (pB, b) = random.choice(others)
+        pairs = []
+        for i, left in enumerate(all_in):
+            for right in all_in[i + 1:]:
+                pairs.append((left, right))
+        random.shuffle(pairs)
+
+        chosen = None
+        for (pA, a), (pB, b) in pairs:
+            if a == b:
+                continue
+            possible_places = compatible_initial_places(a, b, ing)
+            if not possible_places:
+                continue
+            chosen = (pA, a, pB, b, random.choice(possible_places))
+            break
+
+        if chosen is None:
+            return False
+
+        pA, a, pB, b, p_in = chosen
 
         # remove from preset singles
         if a in ptarcs[c((pA, t))]:
@@ -306,8 +360,8 @@ def arcs(ptarcs, tparcs, ptarcb, tparcb, places, transitions, ty, limit):
         bond = _bond(a, b)
 
         # add input bond
-        p_in = random.choice(ing)
         ptarcb[c((p_in, t))].append(bond)
+        register_initial_bond(a, b, p_in)
 
         # remove singles from output once each (if present)
         ok_a = remove_token_from_output_once(t, a)

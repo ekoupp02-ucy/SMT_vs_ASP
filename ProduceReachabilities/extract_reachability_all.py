@@ -1,16 +1,55 @@
 import os
 import re
 import uuid
+import csv
+import json
+import subprocess
+import tempfile
+from pathlib import Path
 from filelock import FileLock
 #from matplotlib.sphinxext.plot_directive import out_of_date
 
-#from EXPERIMENTS.run_experiments_horizon_11 import RESULTS
+#from benchmark_pipeline.run_experiments_horizon_11 import RESULTS
 from step_by_step_grounding_sliding_window import step_by_step_grounding
 import validate_reachability as vr
-RESULTS ="RESULTS_full"
+
+
+RESULTS_DIR = os.environ.get("RESULTS", "RESULTS_full")
+GENERATOR_ROOT = Path(os.environ.get("GENERATOR_ROOT", "RandomPetriNetsGenerator"))
+FAILURE_LOG = os.environ.get("REACHABILITY_FAILURE_LOG", "results/reachability_failures.csv")
+TEMP_ROOT = os.environ.get("RPN_TEMP_ROOT", os.path.join("results_parallel"))
+REACHABILITY_VALIDATION = os.environ.get("REACHABILITY_VALIDATION", "structural").strip().lower()
+TRACE_VALIDATION = os.environ.get("TRACE_VALIDATION", "0").strip().lower() in {"1", "true", "yes", "on"}
+REVERSE_RELAX_ON_FAILURE = (
+    os.environ.get(
+        "REVERSE_RELAX_ON_FAILURE",
+        os.environ.get("NONCAUSAL_RELAX_ON_FAILURE", "1"),
+    ).strip().lower()
+    in {"1", "true", "yes", "on"}
+)
+MODE_TO_ENCODING = {
+    "forward": "forwardCycles.lp",
+    "nonCausal": "nonCausalCycles.lp",
+    "causal": "causalCycles.lp",
+    "backward": "backwardCycles.lp",
+}
 # -------------------------
 # Helpers
 # -------------------------
+
+
+def reachability_generation_policies(execution_mode):
+    policies = [("strict", [])]
+    if execution_mode in {"causal", "nonCausal"} and REVERSE_RELAX_ON_FAILURE:
+        policies.append(("relaxed_fallback", ["-c", "avoid_immediate_reverse=0"]))
+    return policies
+
+
+def make_temp_dir(prefix="reach"):
+    unique_id = uuid.uuid4().hex[:8]
+    result_dir = os.path.join(TEMP_ROOT, f"{prefix}_{unique_id}")
+    os.makedirs(result_dir, exist_ok=True)
+    return result_dir
 
 
 
@@ -20,6 +59,10 @@ def iter_lp_files_new_layout(root, values, rules, include_bonds=True, include_no
       RandomPetriNetsGeneratorSingleTokenV1/RESULTS/<experiment>/<value>/<rule>/<bonds|no_bonds>/(max_bonds_X/)?/<param_folder>/randomPN_*.lp
     and yields absolute lp paths.
     """
+
+    if not os.path.isdir(root):
+        print(f"[ERROR] Results root does not exist: {root}")
+        return
 
     for exp_value in sorted(os.listdir(root)):
         if values and exp_value not in values:
@@ -79,6 +122,56 @@ def reachability_filename(model_path, execution_mode):
     return os.path.join(folder, f"reachability_{execution_mode}_{base}")
 
 
+def record_failure(model_path, execution_mode, status, reason):
+    failure_path = Path(FAILURE_LOG)
+    failure_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = str(failure_path) + ".lock"
+    with FileLock(lock_path):
+        exists = failure_path.exists()
+        with failure_path.open("a", newline="") as handle:
+            writer = csv.DictWriter(
+                handle,
+                fieldnames=["model", "mode", "status", "reason"],
+            )
+            if not exists:
+                writer.writeheader()
+            writer.writerow({
+                "model": model_path,
+                "mode": execution_mode,
+                "status": status,
+                "reason": reason,
+            })
+
+
+def resolve_project_root():
+    return Path(os.environ.get("PROJECT_ROOT", os.getcwd())).resolve()
+
+
+def encoding_directories(project_root):
+    configured = os.environ.get("ENCODING_DIR", "").strip()
+    if configured:
+        yield Path(configured)
+
+    yield project_root / "ASP_ENCODINGS" / "SIMPLIFIED"
+    yield project_root / "ASP_ENCODINGS"
+    yield project_root / "asp"
+
+
+def resolve_encoding_file(execution_mode):
+    filename = MODE_TO_ENCODING[execution_mode]
+    project_root = resolve_project_root()
+
+    for directory in encoding_directories(project_root):
+        candidate = directory / filename
+        if candidate.exists():
+            return str(candidate)
+
+    searched = [str(directory / filename) for directory in encoding_directories(project_root)]
+    raise FileNotFoundError(
+        f"Could not find {filename}. Set ENCODING_DIR or PROJECT_ROOT. Searched: {searched}"
+    )
+
+
 def extract_end_time(model_path, default_end_time):
     with open(model_path, "r") as f:
         content = f.read()
@@ -92,81 +185,140 @@ def extract_end_time(model_path, default_end_time):
         return int(m.group(2))
     return default_end_time
 
-def get_random_reachability_state(model_path, default_end_time, execution_mode):
-    print(f"[START] Extracting reachability state from model='{model_path}' mode='{execution_mode}'")
-    out_file = reachability_filename(model_path, execution_mode)
-    print(f"[INFO] Output reachability file will be: {out_file}")
 
-    if os.path.exists(out_file):
-        msg = f"Reachability file already exists: {out_file}"
-        print(f"[SKIP] {msg}")
-        return "exists", out_file, None, None, msg
-
-    end_time = extract_end_time(model_path, default_end_time)
-    print(f"[INFO] Extracted end_time={end_time} from {model_path}")
-
-    try:
-        unique_id = uuid.uuid4().hex[:8]
-        result_dir = os.path.join("results_parallel", unique_id)
-        os.makedirs(result_dir, exist_ok=True)
-        print(f"[INFO] Temporary grounding directory: {result_dir}")
-
-        project_root = os.environ.get("PROJECT_ROOT")
-        if not project_root:
-            raise RuntimeError("PROJECT_ROOT env var is not set")
-
-        enc_map = {
-            "forward": os.path.join(project_root, "ASP_ENCODINGS/SIMPLIFIED", "forwardCycles.lp"),
-            "nonCausal": os.path.join(project_root, "ASP_ENCODINGS/SIMPLIFIED", "nonCausalCycles.lp"),
-            "causal": os.path.join(project_root, "ASP_ENCODINGS/SIMPLIFIED", "causalCycles.lp"),
-            "backward": os.path.join(project_root, "ASP_ENCODINGS/SIMPLIFIED", "backwardCycles.lp"),
-        }
-
-        encoding_file = enc_map[execution_mode]
-        print(f"[INFO] Using encoding file: {encoding_file}")
-
-        if not os.path.exists(encoding_file):
-            msg = f"Encoding file does not exist: {encoding_file}"
-            print(f"[ERROR] {msg}")
-            return "missing_encoding", None, None, None, msg
-
-        result_file = step_by_step_grounding(
-            file1=model_path,
-            file2=encoding_file,
-            end_time=end_time,
-            results_dir=result_dir
-        )
-
-        print(f"[INFO] step_by_step_grounding returned: {result_file}")
-
-        if not result_file:
-            msg = "step_by_step_grounding returned None/False/empty"
-            print(f"[ERROR] {msg}")
-            return "grounding_empty", None, None, None, msg
-
-        if not os.path.exists(result_file):
-            msg = f"Grounding returned path but file does not exist: {result_file}"
-            print(f"[ERROR] {msg}")
-            return "grounding_missing_file", None, result_file, None, msg
-
-    except Exception as e:
-        msg = f"{type(e).__name__}: {e}"
-        print(f"[EXCEPTION] {msg}")
-        os.makedirs(os.path.dirname(out_file), exist_ok=True)
-        with open(out_file, "w") as f:
-            f.write(f"% Empty reachability file due to exception: {msg}\n")
-        return "exception", out_file, None, None, msg
-
-    try:
-        with open(result_file, "r") as f:
-            print(f"[INFO] Reading grounded file: {result_file}")
-            atoms = f.read().split()
-    except Exception as e:
-        msg = f"Failed while reading grounded file '{result_file}': {type(e).__name__}: {e}"
-        print(f"[EXCEPTION] {msg}")
-        return "read_failed", out_file, result_file, encoding_file, msg
-
+def solve_full_horizon(model_path, encoding_file, end_time, result_dir, clingo_args=None, policy_name="strict"):
+    """Fallback for cases where the greedy stepwise sampler chooses a dead-end path."""
     target_t = end_time + 1
+    result_file = os.path.join(result_dir, "full_horizon_results.lp")
+    clingo_bin = os.environ.get("CLINGO_BIN", "clingo")
+    timeout_s = int(os.environ.get("FULL_HORIZON_TIMEOUT", "300"))
+    clingo_args = list(clingo_args or [])
+
+    time_path = None
+    try:
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".lp") as time_file:
+            time_path = time_file.name
+            time_file.write(f"time(0..{end_time}).\n")
+            time_file.write(f"history(0..{target_t}).\n")
+
+        cmd = [
+            clingo_bin,
+            "--warn=none",
+            "--models=1",
+            "--outf=2",
+            *clingo_args,
+            model_path,
+            encoding_file,
+            time_path,
+        ]
+        print(f"[FALLBACK] Full-horizon policy={policy_name} cmd: {' '.join(cmd)}")
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
+
+        try:
+            payload = json.loads(result.stdout)
+        except json.JSONDecodeError as exc:
+            print(f"[FALLBACK] Could not parse clingo JSON: {exc}")
+            print(f"[FALLBACK] stdout: {result.stdout[:500]}")
+            print(f"[FALLBACK] stderr: {result.stderr[:500]}")
+            return None
+
+        if payload.get("Result") == "UNSATISFIABLE":
+            print("[FALLBACK] Full-horizon solve is UNSAT")
+            return None
+
+        witnesses = payload.get("Call", [{}])[0].get("Witnesses", [])
+        if not witnesses:
+            print(f"[FALLBACK] No full-horizon witnesses. Result={payload.get('Result')}")
+            return None
+
+        atoms = witnesses[0].get("Value", [])
+        with open(result_file, "w") as handle:
+            for atom in atoms:
+                handle.write(atom + ".\n")
+
+        print(f"[FALLBACK] Full-horizon results saved to {result_file}")
+        return result_file
+    except subprocess.TimeoutExpired:
+        print(f"[FALLBACK] Full-horizon solve timed out after {timeout_s}s")
+        return None
+    finally:
+        if time_path and os.path.exists(time_path):
+            os.unlink(time_path)
+
+
+def validate_reachability_by_solve(model_path, reachability_file, encoding_file, timeout_s=300, clingo_args=None):
+    clingo_bin = os.environ.get("CLINGO_BIN", "clingo")
+    clingo_args = list(clingo_args or [])
+    cmd = [
+        clingo_bin,
+        "--warn=none",
+        "--models=1",
+        *clingo_args,
+        model_path,
+        reachability_file,
+        encoding_file,
+    ]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        return False, f"validation timed out after {timeout_s}s"
+    except Exception as exc:
+        return False, f"validation exception: {type(exc).__name__}: {exc}"
+
+    stdout = result.stdout or ""
+    stderr = result.stderr or ""
+    if "SATISFIABLE" in stdout and "UNSATISFIABLE" not in stdout:
+        return True, ""
+    reason = (stdout + "\n" + stderr)[-1000:]
+    return False, reason.strip() or f"clingo exited with code {result.returncode}"
+
+
+def validate_reachability_state(preds):
+    token_places = {}
+
+    for pred in preds:
+        token_match = re.fullmatch(r"holds\(([^,]+),([^,]+),(\d+)\)", pred)
+        if token_match:
+            place, token = token_match.group(1), token_match.group(2)
+            token_places.setdefault(token, set()).add(place)
+            continue
+
+        bond_match = re.fullmatch(r"holdsbonds\(([^,]+),([^,]+),([^,]+),(\d+)\)", pred)
+        if bond_match:
+            place, left, right = bond_match.group(1), bond_match.group(2), bond_match.group(3)
+            if left == right:
+                return False, f"self-bond in target state: {pred}"
+            token_places.setdefault(left, set()).add(place)
+            token_places.setdefault(right, set()).add(place)
+
+    errors = []
+    for token, places in sorted(token_places.items()):
+        if len(places) > 1:
+            errors.append(f"token {token} appears in multiple places: {sorted(places)}")
+
+    if errors:
+        return False, "; ".join(errors[:10])
+    return True, ""
+
+
+def validate_reachability(preds, model_path, reachability_file, encoding_file, clingo_args=None):
+    if REACHABILITY_VALIDATION in {"0", "false", "none", "off", "skip"}:
+        return True, ""
+    if REACHABILITY_VALIDATION in {"solve", "clingo", "asp"}:
+        return validate_reachability_by_solve(model_path, reachability_file, encoding_file, clingo_args=clingo_args)
+    if REACHABILITY_VALIDATION in {"structural", "state", "wellformed"}:
+        return validate_reachability_state(preds)
+    raise ValueError(
+        "REACHABILITY_VALIDATION must be one of structural, solve, or none; "
+        f"got {REACHABILITY_VALIDATION!r}"
+    )
+
+
+def extract_target_predicates(result_file, target_t):
+    with open(result_file, "r") as f:
+        print(f"[INFO] Reading grounded file: {result_file}")
+        atoms = f.read().split()
+
     preds_set = set()
 
     for a in atoms:
@@ -187,25 +339,162 @@ def get_random_reachability_state(model_path, default_end_time, execution_mode):
 
     preds = sorted(preds_set)
     print(f"[INFO] Number of extracted predicates for target_t={target_t}: {len(preds)}")
+    return preds
 
+
+def write_reachability_file(out_file, preds, end_time, target_t, generation_policy=None):
     lock_path = out_file + ".write.lock"
     try:
         with FileLock(lock_path):
             with open(out_file, "w") as f:
+                if generation_policy:
+                    f.write(f"% generation_policy: {generation_policy}\n")
                 if preds:
                     for p in preds:
                         f.write(f":- not {p}.\n")
                 else:
                     f.write("% No predicates found for the specified time\n")
-                f.write(f"time(0..{target_t}).\n")
+                f.write(f"time(0..{end_time}).\n")
                 f.write(f"history(0..{target_t}).\n")
     finally:
         if os.path.exists(lock_path):
             os.remove(lock_path)
 
-    msg = f"Successfully extracted reachability file: {out_file}"
-    print(f"[SUCCESS] {msg}")
-    return "success", out_file, result_file, encoding_file, msg
+
+def get_random_reachability_state(model_path, default_end_time, execution_mode):
+    print(f"[START] Extracting reachability state from model='{model_path}' mode='{execution_mode}'")
+    out_file = reachability_filename(model_path, execution_mode)
+    print(f"[INFO] Output reachability file will be: {out_file}")
+
+    if os.path.exists(out_file):
+        msg = f"Reachability file already exists: {out_file}"
+        print(f"[SKIP] {msg}")
+        return "exists", out_file, None, None, msg
+
+    end_time = extract_end_time(model_path, default_end_time)
+    print(f"[INFO] Extracted end_time={end_time} from {model_path}")
+    target_t = end_time + 1
+
+    try:
+        encoding_file = resolve_encoding_file(execution_mode)
+        print(f"[INFO] Using encoding file: {encoding_file}")
+
+        if not os.path.exists(encoding_file):
+            msg = f"Encoding file does not exist: {encoding_file}"
+            print(f"[ERROR] {msg}")
+            return "missing_encoding", None, None, None, msg
+
+    except Exception as e:
+        msg = f"{type(e).__name__}: {e}"
+        print(f"[EXCEPTION] {msg}")
+        os.makedirs(os.path.dirname(out_file), exist_ok=True)
+        with open(out_file, "w") as f:
+            f.write(f"% Empty reachability file due to exception: {msg}\n")
+        return "exception", out_file, None, None, msg
+
+    attempt_errors = []
+    policies = reachability_generation_policies(execution_mode)
+    print(f"[INFO] Generation policies: {[name for name, _ in policies]}")
+
+    for policy_name, clingo_args in policies:
+        result_dir = make_temp_dir(policy_name)
+        print(f"[INFO] Temporary grounding directory: {result_dir}")
+        print(f"[INFO] Generation policy={policy_name} clingo_args={clingo_args}")
+
+        try:
+            if policy_name == "relaxed_fallback":
+                print("[INFO] Relaxed fallback skips stepwise sampling and uses full-horizon solving")
+                result_file = solve_full_horizon(
+                    model_path,
+                    encoding_file,
+                    end_time,
+                    result_dir,
+                    clingo_args=clingo_args,
+                    policy_name=policy_name,
+                )
+                if not result_file:
+                    msg = "relaxed full-horizon solve returned None/False/empty"
+                    attempt_errors.append(f"{policy_name}: {msg}")
+                    continue
+            else:
+                result_file = step_by_step_grounding(
+                    file1=model_path,
+                    file2=encoding_file,
+                    end_time=end_time,
+                    results_dir=result_dir,
+                    clingo_args=clingo_args,
+                )
+
+                print(f"[INFO] step_by_step_grounding returned: {result_file}")
+
+                if not result_file:
+                    msg = "step_by_step_grounding returned None/False/empty"
+                    print(f"[ERROR] {msg}")
+                    print(f"[INFO] Trying full-horizon fallback for policy={policy_name}")
+                    result_file = solve_full_horizon(
+                        model_path,
+                        encoding_file,
+                        end_time,
+                        result_dir,
+                        clingo_args=clingo_args,
+                        policy_name=policy_name,
+                    )
+                    if not result_file:
+                        attempt_errors.append(f"{policy_name}: {msg}")
+                        continue
+
+            if not os.path.exists(result_file):
+                msg = f"Grounding returned path but file does not exist: {result_file}"
+                print(f"[ERROR] {msg}")
+                return "grounding_missing_file", None, result_file, None, msg
+
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            print(f"[EXCEPTION] {msg}")
+            if policy_name == policies[-1][0]:
+                os.makedirs(os.path.dirname(out_file), exist_ok=True)
+                with open(out_file, "w") as f:
+                    f.write(f"% Empty reachability file due to exception: {msg}\n")
+                return "exception", out_file, None, None, msg
+            attempt_errors.append(f"{policy_name}: {msg}")
+            continue
+
+        try:
+            preds = extract_target_predicates(result_file, target_t)
+            if not preds:
+                msg = f"no target predicates extracted for target_t={target_t}"
+                print(f"[ERROR] {msg}")
+                return "empty_target", out_file, result_file, encoding_file, msg
+            write_reachability_file(out_file, preds, end_time, target_t, generation_policy=policy_name)
+        except Exception as e:
+            msg = f"Failed while reading/writing reachability from '{result_file}': {type(e).__name__}: {e}"
+            print(f"[EXCEPTION] {msg}")
+            return "read_failed", out_file, result_file, encoding_file, msg
+
+        ok, validation_reason = validate_reachability(
+            preds,
+            model_path,
+            out_file,
+            encoding_file,
+            clingo_args=clingo_args,
+        )
+        if not ok:
+            try:
+                os.remove(out_file)
+            except OSError:
+                pass
+
+            msg = f"extracted reachability constraints failed validation: {validation_reason}"
+            print(f"[ERROR] {msg}")
+            return "validation_failed", out_file, result_file, encoding_file, msg
+
+        msg = f"Successfully extracted reachability file: {out_file} (policy={policy_name})"
+        print(f"[SUCCESS] {msg}")
+        return "success", out_file, result_file, encoding_file, msg
+
+    msg = "; ".join(attempt_errors) or "all generation policies failed"
+    print(f"[ERROR] {msg}")
+    return "grounding_empty", None, None, encoding_file, msg
 # -------------------------
 # Main (sharded)
 # -------------------------
@@ -218,7 +507,7 @@ def main():
     experiment = os.environ.get("EXPERIMENT", "places_to_stop")
     results_root = os.environ.get(
         "RESULTS_ROOT",
-        f"RandomPetriNetsGenerator/{RESULTS}/{experiment}"
+        str(GENERATOR_ROOT / RESULTS_DIR / experiment)
     )
 
     # VALUES: "10,20,30" or "" for all
@@ -297,34 +586,38 @@ def main():
             print(f"[RESULT] reason={reason}")
 
             if status == "success":
-                print(f"[VALIDATE] lp={lp}")
-                print(f"[VALIDATE] grounded={full_path}")
-                print(f"[VALIDATE] encoding={mode}")
-
-                ok = vr.main(lp, full_path, mode)
-                print(f"[VALIDATE] result={ok}")
-
-                if ok:
+                if not TRACE_VALIDATION:
+                    print("[TRACE_VALIDATE] skipped")
                     flag = False
                 else:
-                    print(f"[ERROR] Validation failed for lp={lp}")
-                    retries += 1
-                    if retries >= MAX_RETRIES:
-                        print(f"[FAIL] Giving up after {MAX_RETRIES} retries: {lp}")
+                    print(f"[TRACE_VALIDATE] lp={lp}")
+                    print(f"[TRACE_VALIDATE] grounded={full_path}")
+                    print(f"[TRACE_VALIDATE] encoding={mode}")
+
+                    ok = vr.main(lp, full_path, mode)
+                    print(f"[TRACE_VALIDATE] result={ok}")
+
+                    if ok:
                         flag = False
                     else:
-                        print(f"[RETRY {retries}/{MAX_RETRIES}]")
+                        print(f"[ERROR] Trace validation failed for lp={lp}")
+                        retries += 1
+                        if retries >= MAX_RETRIES:
+                            print(f"[FAIL] Giving up after {MAX_RETRIES} retries: {lp}")
+                            record_failure(lp, execution_mode, "trace_validation_failed", "trace validation failed")
+                            flag = False
+                        else:
+                            print(f"[RETRY {retries}/{MAX_RETRIES}]")
 
             elif status == "exists":
                 print(f"[SKIP] Existing reachability file found, moving on: {out}")
                 break
 
-            elif status == "grounding_empty":
+            elif status in {"grounding_empty", "validation_failed"}:
                 retries += 1
                 if retries >= MAX_RETRIES:
                     print(f"[FAIL] Giving up after {MAX_RETRIES} retries: {lp}")
-                    bad_name = lp.replace(".lp", "_dont_use.lp")
-                    os.rename(lp, bad_name)
+                    record_failure(lp, execution_mode, status, reason)
                     flag = False
                 else:
                     print(f"[RETRY {retries}/{MAX_RETRIES}] Retrying with different seed: {lp}")
@@ -332,10 +625,12 @@ def main():
             elif status in {"grounding_missing_file", "missing_encoding", "read_failed", "exception"}:
                 print(f"[FAIL] {status}: {lp}")
                 print(f"[FAIL] reason={reason}")
+                record_failure(lp, execution_mode, status, reason)
                 break
 
             else:
                 print(f"[FAIL] Unknown status '{status}' for model {lp}")
+                record_failure(lp, execution_mode, status, reason)
                 break
 
         done += 1

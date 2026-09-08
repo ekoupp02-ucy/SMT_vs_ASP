@@ -431,12 +431,33 @@ def replay(rpn: RPN, path):
 
 
 def target_met(rpn: RPN, s: State) -> tuple[bool, list]:
-    """Check the reachability constraints ':- not holds(P,Q,maxT).' against the final state."""
+    """Check the reachability constraints ':- not holds/present(P,Q,maxT).'
+
+    The two predicates ask different questions and both appear in benchmark files:
+
+      present(p,q)  the paper's `q in M(p)` - at p, bonded or free.  M : P -> 2^(A u B)
+                    puts a bonded base in M(x) together with its bond.
+      holds(p,q)    at p AND FREE.  The ASP frame axiom
+                        holds(P,Q,TS+1) :- add(P,Q,TS), not holdsbonds(P,Q,_,TS+1).
+                    omits bonded tokens, and targets generated from ASP's atom set
+                    inherit that narrower meaning.
+
+    Reading a holds/3 target as the wide one makes an instance look reachable when
+    the token only ever arrives bonded - which is what made ASP and SMT disagree on
+    randomPN_21 once transported bonds stopped being destroyed on reversal.
+    """
+    def bonded_at(p, q) -> bool:
+        return any(not isinstance(x, str) and q in x for x in s.M.get(p, set()))
+
     unmet = []
     for pred, args in rpn.targets:
-        if pred == "holds" and len(args) == 3:
+        if pred == "present" and len(args) == 3:
             p, q, _ = args
             if q not in s.M.get(p, set()):
+                unmet.append(f"present({p},{q})")
+        elif pred == "holds" and len(args) == 3:
+            p, q, _ = args
+            if q not in s.M.get(p, set()) or bonded_at(p, q):
                 unmet.append(f"holds({p},{q})")
         elif pred == "holdsbonds" and len(args) == 4:
             p, q1, q2, _ = args

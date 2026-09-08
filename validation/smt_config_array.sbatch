@@ -14,6 +14,19 @@ set -euo pipefail
 mkdir -p logs results/smtconfig
 
 export PATH="/home/ekoupp02/.conda/envs/potassco/bin:$PATH"
+
+# Same node-local /tmp problem as the crossvalidation array, and worse here: this
+# emits a fresh .smt2 per instance PER CONFIG, and `iterdeepen` re-emits at every
+# bound 1..H - ten files per instance.  /tmp is 50 GB shared across the node, so it
+# fills and every subsequent write fails with ENOSPC.
+export TMPDIR=/mnt/beegfs/ekoupp02/tmp
+mkdir -p "$TMPDIR"
+
+avail_kb=$(df -P "$TMPDIR" | awk 'NR==2{print $4}')
+if [ "${avail_kb:-0}" -lt 52428800 ]; then
+    echo "FATAL: under 50 GB free on $TMPDIR ($((avail_kb/1024/1024)) GB) - refusing to start" >&2
+    exit 1
+fi
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export PROJECT_ROOT="$(pwd)"
 

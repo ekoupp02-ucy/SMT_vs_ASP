@@ -446,15 +446,21 @@ def  generateRandPN(
             import os
             print("(_rules.py) Config file not found.")
             count_failures +=1
-            os.remove(filename)
+            if os.path.exists(filename):
+                os.remove(filename)
+            if count_failures >=10:
+                break
             continue
         except Exception as e:
             import os
             print(f"(_rules.py) An error occurred: {e}")
             count_failures += 1
-            os.remove(filename)
+            if os.path.exists(filename):
+                os.remove(filename)
+            if count_failures >=10:
+                break
             continue
-        if f.check_wellformed(filename):
+        if f.check_wellformed(filename) and f.validate_initial_marking(filename):
             print(f"✔️ Well-formed, visualizing...")
             # sys.stdout = f
             break
@@ -462,7 +468,8 @@ def  generateRandPN(
             print("Failed well-formedness check, regenerating...")
             import os
             count_failures += 1
-            os.remove(filename)
+            if os.path.exists(filename):
+                os.remove(filename)
             if count_failures >=10:
                 break
             continue

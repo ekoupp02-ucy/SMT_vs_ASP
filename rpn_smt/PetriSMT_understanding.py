@@ -1,5 +1,6 @@
 import argparse
 import re
+import sys
 from collections import defaultdict
 from itertools import combinations, product
 
@@ -33,6 +34,7 @@ class RPN:
         self.initial_holds = []
         self.initial_bonds = []
         self.goal_holds = []
+        self.goal_present = []
         self.goal_bonds = []
         self.forbid_holds = []
         self.forbid_bonds = []
@@ -61,6 +63,9 @@ def parse_lp(filenames):
                 pred, a = gm.group(1), _args(gm.group(2))
                 if pred == "holds" and len(a) == 3:
                     rpn.goal_holds.append((a[0], a[1], int(a[2])))
+                elif pred == "present" and len(a) == 3:
+                    # present/3 is the paper's `q in M(p)`: at p, bonded or free.
+                    rpn.goal_present.append((a[0], a[1], int(a[2])))
                 elif pred == "holdsbonds" and len(a) == 4:
                     rpn.goal_bonds.append((a[0],) + _canon(a[1], a[2]) + (int(a[3]),))
                 continue
@@ -377,10 +382,23 @@ def build_index(rpn, horizon=None, semantics="noncausal"):
             for candidate_t in rpn.transitions:
                 if candidate_t == reverse_t:
                     continue
-                shared = rpn.post_tokens[reverse_t] & rpn.post_tokens[candidate_t]
-                if root in shared:
+                # Definition 21: a claimant qualifies when post(candidate) meets the
+                # COMPONENT C of the root - not when it shares an out-token with the
+                # reversing transition.  Intersecting post_tokens[reverse_t] first
+                # drops every transition that produced a sibling of the root without
+                # ever touching the root itself, which is precisely the per-token
+                # reading.  On randomPN_13 it dropped t8, leaving no claimant at all,
+                # so lastK collapsed to 0 and the component was sent to its initial
+                # place instead of staying where t8 put it.
+                #
+                # static_reachable(root) over-approximates C: any token that could
+                # ever be bond-connected to the root.  Candidates meeting only that
+                # get a dynamic variable; a candidate producing the root itself is
+                # constant true, since the root is always in its own component.
+                cand_post = rpn.post_tokens[candidate_t]
+                if root in cand_post:
                     rpn.oc_pair_class[(candidate_t, root, reverse_t)] = "true"
-                elif any(q in reachable for q in shared):
+                elif cand_post & reachable:
                     rpn.oc_pair_class[(candidate_t, root, reverse_t)] = "dyn"
 
     rpn.oc_post_intersects_set = sorted(
@@ -392,6 +410,41 @@ def build_index(rpn, horizon=None, semantics="noncausal"):
     rpn.oc_output_intersects_set = []
     rpn.oc_output_intersects_lookup = set(rpn.oc_output_intersects_set)
 
+    # Definition 21: lastP = { x in lastT. | F(lastT,x) INTERSECT C /= {} } - the
+    # claimant's output places for ANY member of the component, not only for the
+    # root.  Both filters below used to be `== root`, which meant a claimant that
+    # produced a20 but not a17 contributed p14 as a candidate target for a20 and
+    # for nothing else.  The component {a17,a20} then had no place both members
+    # could occupy: a20 was forced to p14, a17 had no p14 variable and could only
+    # stay, the bond between them requires one place, and the formula became
+    # UNSAT - rejecting a run the reference semantics accepts (randomPN_8, 20
+    # places, bonds, tt=22; the unsat core was exactly those two lastp atoms).
+    #
+    # The component is over-approximated statically by transitive bondability.
+    # That is the right direction to err: it only adds candidate target places, and
+    # every branch condition still has to hold for lastp to actually be true.
+    def _potential_component(seed):
+        seen, stack = {seed}, [seed]
+        while stack:
+            x = stack.pop()
+            for y in rpn.bond_partners.get(x, ()):
+                if y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+        return seen
+
+    # REVERTED 2026-09-01.  The component-widened version below was tried against
+    # randomPN_8 and made no difference: a17 and a20 are already static bond
+    # partners there and both already had p14 as a candidate target, so nothing
+    # was missing from this set.  Restored to the per-root form until a witness
+    # shows the widening is needed.
+    #
+    #   for candidate_t, root, reverse_t in rpn.oc_pair_class:
+    #       component = _potential_component(root)
+    #       if not (component & set(rpn.post_tokens[candidate_t])): continue
+    #       for target_place, q in rpn.tokenOutArc[candidate_t]:
+    #           if q in component:
+    #               rpn.claimant_output_places[(root, reverse_t)].add(target_place)
     rpn.claimant_output_places = defaultdict(set)
     for candidate_t, root, reverse_t in rpn.oc_pair_class:
         if root not in rpn.post_tokens[candidate_t]:
@@ -455,6 +508,59 @@ def en_f(t, ts):
 
 def en_c(t, ts):
     return f"enabledC_{t}_{ts}"
+
+
+# Set by --name-lastp; see the lastP emitter for why it is off by default.
+NAME_LASTP_ASSERTS = False
+# Set by --name-all: name EVERY assertion so an unsat core can be taken over the
+# whole encoding rather than one block.  Needed when a legal path is rejected and
+# the conflict spans lastP, marking update and the bond constraints together - a
+# core restricted to lastP names two atoms and explains nothing.
+NAME_ALL_ASSERTS = False
+
+
+def _slug(text):
+    return (re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")[:40] or "misc")
+
+
+def name_every_assert(lines):
+    """Wrap each single-line (assert X) as (assert (! X :named aN__section)).
+
+    Section comes from the "; ..." header the emitters already write, so a core
+    name says which block the assertion came from.  Assertions whose parentheses
+    do not balance on one line are left alone rather than corrupted; none are
+    emitted that way today, and a count of skips is easy to add if that changes.
+    """
+    out, section, n = [], "preamble", 0
+    for ln in lines:
+        stripped = ln.strip()
+        if stripped.startswith(";"):
+            cand = stripped.lstrip("; ").strip()
+            if cand and len(cand) < 60:
+                section = _slug(cand)
+            out.append(ln)
+            continue
+        if (stripped.startswith("(assert ")
+                and not stripped.startswith("(assert (!")
+                and stripped.endswith(")")
+                and stripped.count("(") == stripped.count(")")):
+            n += 1
+            out.append(f"(assert (! {stripped[len('(assert '):-1]} :named a{n}__{section}))")
+            continue
+        out.append(ln)
+    return out
+
+
+def _group_component_roots(rpn):
+    """(source_place, reverse_t, ts) -> roots that have a lastP there.
+
+    Used to tie the lastP of roots belonging to one connected component together;
+    see the comment at the end of assert_noncausal_last_place_definitions.
+    """
+    grouped = defaultdict(set)
+    for source_place, root, reverse_t, ts in rpn.oc_component_set:
+        grouped[(source_place, reverse_t, ts)].add(root)
+    return grouped
 
 
 def en_o(t, ts):
@@ -778,6 +884,63 @@ def max_live_key_expr(rpn, t, key, ts):
     return smt_and([live(t, key, ts), smt_not(smt_or(later))])
 
 
+def max_live_key_after_reverse_expr(rpn, t, key, ts):
+    """`key` is t's greatest live key AFTER its reversed occurrence is retracted.
+
+    Definition 21 evaluates lastT against H', and Definition 7 removes only
+    max(H(t)) - a single occurrence, since H(t) is a set and t may have fired
+    more than once.  So the reversing transition still competes, but with its
+    SECOND-largest live key.
+
+    Using max_live_key_expr here instead compares t's pre-retraction history
+    against claimants judged post-retraction (live_after_reversing_expr returns
+    "false" for t == rev_t), which is one comparison over two different
+    histories.  That is what sent a5 to p2 instead of p4 on randomPN_24.
+
+    `key` qualifies when some strictly greater key is t's current maximum and
+    nothing lives strictly between them.  A transition with a single occurrence
+    has no such key, every disjunct is false, and the branch correctly collapses.
+
+    Prefer reversing_still_claims_expr where only the COMPARISON against lastK is
+    needed: pinning down which key is second costs a nested max plus a
+    nothing-in-between clause, and tripled the emitted encoding (5.8 -> 17.6 MB
+    on randomPN_24 at h10).
+    """
+    parts = []
+    for top in rpn.keys:
+        if top <= key:
+            continue
+        between = [live(t, k, ts) for k in rpn.keys if key < k < top]
+        parts.append(smt_and([
+            max_live_key_expr(rpn, t, top, ts),
+            live(t, key, ts),
+            smt_not(smt_or(between)),
+        ]))
+    return smt_or(parts)
+
+
+def reversing_still_claims_expr(rpn, t, lk, ts):
+    """t's second-largest live key exceeds `lk` - i.e. t wins lastT under H'.
+
+    Equivalent to max(H'(t)) > lk without naming the key: the second max exceeds
+    lk exactly when there are two live keys k1 > k2 > lk.  Quantifying over k2
+    alone, with "some live key above k2" as a flat disjunction, keeps this at
+    O(keys^2) small literals instead of the O(keys^3) the explicit second-max
+    formulation produces.
+    """
+    parts = []
+    for k2 in rpn.keys:
+        greater = [live(t, k1, ts) for k1 in rpn.keys if k1 > k2]
+        if not greater:
+            continue
+        parts.append(smt_and([
+            live(t, k2, ts),
+            f"(< {lk} {k2})",
+            smt_or(greater),
+        ]))
+    return smt_or(parts)
+
+
 def history_nonempty_expr(rpn, t, ts):
     return smt_or([live(t, key, ts) for key in rpn.keys])
 
@@ -877,15 +1040,35 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
     # (q' in post_tokens of both) and q' is the root itself or connected to
     # it through the bonds currently at the source place (pre-break).
     for candidate_t, source_place, root, reverse_t, ts in rpn.oc_post_intersects_set:
-        shared = sorted(rpn.post_tokens[reverse_t] & rpn.post_tokens[candidate_t])
+        # Definition 21: post(candidate) INTERSECT C, where C is the component of
+        # `root` at source_place.  Intersecting with post_tokens[reverse_t] first
+        # restricted claimants to transitions that produced a token the reversing
+        # transition also produced - so a transition that produced only a SIBLING
+        # of the root never qualified, lastK collapsed to 0, and the component was
+        # relocated to its initial place.  On randomPN_13 that dropped t0, which
+        # had just placed the component at p9.
+        #
+        # The component must be read AFTER eff(reverse_t), not before.  Definition
+        # 22 applies the reversal effect first and only then resolves lastT/lastP,
+        # so a bond the reversal itself destroys must not carry a claim across it.
+        # Without the exclusion, a token the reversal DETACHES inherits the claimant
+        # of its former bond partner: on randomPN_19, reversing t4 breaks a0-a1 at
+        # p2, yet a1 picked up t6 (history 4) by walking that dying bond even though
+        # post(t6) = {a0}.  t6's output place holds no a1, so no lastP could be
+        # asserted, a1 was lost, conservation failed, and the whole reversal was
+        # rejected - SMT reported UNSAT on an instance whose ASP witness the
+        # reference semantics accepts.  eff_bonds[reverse_t] = post - pre is exactly
+        # the set the reversal removes, and is already the exclusion used at the
+        # lastP relocation sites; this site was the one that never got it.
+        excluded = tuple(sorted(rpn.eff_bonds[reverse_t]))
         parts = []
-        for q_shared in shared:
-            if q_shared == root:
+        for q_post in sorted(rpn.post_tokens[candidate_t]):
+            if q_post == root:
                 parts.append("true")
             else:
                 parts.append(smt_and([
-                    h(source_place, q_shared, ts),
-                    connected_expr(rpn, source_place, q_shared, root, ts),
+                    h(source_place, q_post, ts),
+                    connected_expr(rpn, source_place, q_post, root, ts, excluded),
                 ]))
         rhs = smt_or(parts)
         lines.append(
@@ -937,6 +1120,17 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
                     continue
                 lines.append(f"(assert (=> {producer} (>= {lk} {key})))")
 
+    # Sibling target places of the same component, needed below to ask "can this
+    # component relocate ANYWHERE" rather than only "does it relocate to THIS
+    # place".  Without that distinction the claimed_bonded branch suppresses
+    # stay_case per target place while no target place accepts the component, and
+    # the formula becomes unsatisfiable for runs the semantics permits - SMT
+    # rejected a legal ASP path on randomPN_8 (20 places, bonds, tt=22) exactly so.
+    targets_by_component = defaultdict(list)
+    for _tp, _sp, _root, _rt, _ts in rpn.last_place_set:
+        targets_by_component[(_sp, _root, _rt, _ts)].append(_tp)
+    emitted_lastp = set()
+
     for target_place, source_place, root, reverse_t, ts in rpn.last_place_set:
         lk = lastk(source_place, root, reverse_t, ts)
 
@@ -980,13 +1174,12 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         # Next attempt: exclude the no-claimant case from stay_case as well, so the
         # branches stay mutually exclusive - the same discipline that made the ASP
         # fix work (one relocation target per token, never several).
-        reversing_wins = smt_or([
-            smt_and([
-                max_live_key_expr(rpn, reverse_t, kt, ts),
-                f"(< {lk} {kt})",
-            ])
-            for kt in rpn.keys
-        ])
+        # REVERTED 2026-08-12 00:15.  Narrowing this to the post-retraction second
+        # max (reversing_still_claims_expr, kept below and still correct per Def 21)
+        # fixed randomPN_24 but turned randomPN_48 and randomPN_13 into illegal
+        # paths - the branch fires less often and whatever picks up the slack is
+        # itself wrong.  Diagnose the replacement branch before trying again.
+        reversing_wins = reversing_still_claims_expr(rpn, reverse_t, lk, ts)
         # ASP lastPlace(P,Q) exists only when the winning claimant has Q as
         # one of its OWN out-tokens (tokenOutArc(T*,P,Q)). A token claimed
         # purely through connectivity closure has no lastPlace, so the
@@ -998,6 +1191,18 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
             for candidate_t in rpn.transitions
             if (candidate_t, root, reverse_t) in rpn.oc_pair_class
         ]
+        # Definition 21: lastP = { x in lastT. | F(lastT, x) INTERSECT C != {} }.
+        # The winner needs to have produced SOME member of the component, and the
+        # place is where THAT member went - not necessarily the root.  Requiring
+        # `root in post_tokens[candidate]` and `(target_place, root) in
+        # tokenOutArc[candidate]` is the per-token reading once more: on
+        # randomPN_13 the winner t7 produces a0 while the root of the reversal is
+        # its sibling, so no branch fired and the component stayed put.
+        #
+        # posti_ref already asserts post(candidate) meets C, so the host test is
+        # simply "a winner exists"; the target test adds that some member it
+        # produced lands on target_place.
+        excluded_for_out = tuple(sorted(rpn.eff_bonds[reverse_t]))
         winner_hosts_root = smt_or([
             smt_and([
                 f"(= {lk} {key})",
@@ -1005,7 +1210,6 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
                 posti_ref(rpn, candidate_t, source_place, root, reverse_t, ts),
             ])
             for candidate_t in possible_candidates
-            if root in rpn.post_tokens[candidate_t]
             for key in rpn.keys
         ])
         winner_hosts_root_at_target = smt_or([
@@ -1013,20 +1217,23 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
                 f"(= {lk} {key})",
                 live_after_reversing_expr(rpn, candidate_t, key, reverse_t, ts),
                 posti_ref(rpn, candidate_t, source_place, root, reverse_t, ts),
+                output_place_intersects_component_expr(
+                    rpn, candidate_t, target_place, source_place, root, ts,
+                    excluded_for_out,
+                ),
             ])
             for candidate_t in possible_candidates
-            if (target_place, root) in rpn.tokenOutArc[candidate_t]
             for key in rpn.keys
         ])
         broken_incident = smt_or([
             hb(source_place, root, partner, ts)
             for partner in sorted(rpn.bond_partners.get(root, ()))
-            if _canon(root, partner) in rpn.post_bonds[reverse_t]
+            if _canon(root, partner) in rpn.eff_bonds[reverse_t]
         ])
         free_after_break = smt_and([
             smt_not(hb(source_place, root, partner, ts))
             for partner in sorted(rpn.bond_partners.get(root, ()))
-            if _canon(root, partner) not in rpn.post_bonds[reverse_t]
+            if _canon(root, partner) not in rpn.eff_bonds[reverse_t]
         ])
 
         # ---- Definition 6 bottom branch: lastT = bottom -> the INITIAL place ----
@@ -1048,23 +1255,75 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         #     narrowed by not bottom_applies.  Asserting two lastP targets for one
         #     component is what turned SMT over-strict on the previous attempt
         #     (h10 disagreements 8 -> 20, 18 of them "SMT too strict").
+        # reversing_wins now has priority over the bottom branch rather than the
+        # other way round: it means the reversing transition is STILL lastT through
+        # an older occurrence, which is a genuine claimant, so lastT is not bottom.
+        # lastK only ranges over OTHER transitions (live_after_reversing_expr
+        # returns false for t == rev_t), so lk = 0 and reversing_wins can hold at
+        # once - and did on randomPN_45, where t6 fired three times.
+        # `not broken_incident` was too strong.  It excluded the root that LOSES one
+        # bond but KEEPS another - broken_incident true, free_after_break false - and
+        # that root fell through to orphan_bond_out, which sends it to the reversing
+        # transition's OUTPUT place.  On randomPN_38, reversing t4 breaks a0-a3 while
+        # a0-a16 survives (it is transported by t4, so it is in pre_bonds and not in
+        # eff_bonds).  ASP puts the whole surviving component at the initial place:
+        #
+        #   relocTarget(p5,a0,1)  relocTarget(p5,a16,1)  holdsbonds(p5,a0,a16,2)
+        #   initialPlace(p5,a0)   initialPlace(p5,a16)
+        #
+        # SMT sent a16 to p5 (bottom branch, no incident break) but a0 to p9
+        # (orphan_bond_out) - one bonded component split across two places.
+        #
+        # The guard only needs to keep this branch exclusive with orphan_home,
+        # claimed_free and claimed_free_to_target, and all three require
+        # broken_incident AND free_after_break.  Excluding that conjunction is
+        # sufficient and lets the still-bonded root back in.  Exclusivity with
+        # orphan_bond_out is restored on that branch instead, by requiring a
+        # claimant to exist: lk = 0 is lastT = bottom, which is this branch's case,
+        # not an orphan case.
+        # `not orphaned_by_break` removed 2026-09-01.  It existed only to keep this
+        # branch exclusive with orphan_home / claimed_free, and now that
+        # orphan_home carries `not (= lk 0)` the exclusivity is automatic: those
+        # branches need a claimant, this one is defined by there being none.
+        # Keeping it meant a token freed by the reversal and claimed by nobody
+        # could never reach its initial place, which is precisely what
+        # Definition 6 prescribes for lastT = bottom.
+        orphaned_by_break = smt_and([broken_incident, free_after_break])
         bottom_applies = smt_and([
             f"(= {lk} 0)",
             h(source_place, root, ts),
-            smt_not(broken_incident),
+            smt_not(reversing_wins),
         ])
-        reversing_wins = smt_and([smt_not(bottom_applies), reversing_wins])
         init_case = smt_and([
             bottom_applies,
             initial_component_subset_place_expr(
                 rpn, target_place, source_place, root, ts,
-                tuple(sorted(rpn.post_bonds[reverse_t])),
+                tuple(sorted(rpn.eff_bonds[reverse_t])),
             ),
         ])
 
+        # `not (= lk 0)` added 2026-09-01, the same guard orphan_bond_out already
+        # carries and for the same reason: lk = 0 is lastT = bottom, which
+        # Definition 6 sends to the INITIAL place, not to the reversing
+        # transition's input place.  A token freed by this reversal and claimed by
+        # nobody is not an orphan - it is the bottom case.
+        #
+        # Without it, bottom_applies was forced to exclude orphaned_by_break to
+        # stay exclusive with this branch, so a freed, unclaimed token could never
+        # take the bottom branch at all.  On randomPN_8 that sent a20 to p14
+        # (t2's input place) where the semantics puts it at p2, and t15 was then
+        # not forward-enabled at step 8:
+        #
+        #     enabledF_t15_8 = h_p2_a15_8 AND h_p2_a17_8 AND h_p2_a20_8
+        #                      AND (not hb_p2_a17_a20_8)
+        #
+        # so SMT rejected a run the reference semantics accepts.  Found by taking
+        # an unsat core over the whole formula; the lastP-only core named two
+        # atoms and did not show it.
         orphan_home = smt_and([
             smt_not(reversing_wins),
             smt_not(winner_hosts_root),
+            smt_not(f"(= {lk} 0)"),
             broken_incident,
             free_after_break,
         ])
@@ -1079,6 +1338,32 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
             winner_hosts_root_at_target,
             broken_incident,
             free_after_break,
+        ])
+
+        # Bond-free claimant relocation.  Every claimant branch above requires
+        # broken_incident, i.e. a bond destroyed by this reversal, so in a
+        # bond-free net NO claimant branch can fire: stay_case is left as the only
+        # true disjunct and the component never moves.  That was masked for as long
+        # as reversing_wins compared against the pre-retraction history, because it
+        # fired instead and sent the component to in_place[(reverse_t, root)] -
+        # which coincides with the claimant's output place often enough to look
+        # correct.  Once reversing_wins is narrowed to H' the gap is exposed:
+        # randomPN_48 leaves a5 at p7 where Definition 21 puts it at p6, the output
+        # place of t5, the surviving claimant with the maximal key.
+        #
+        # ASP has no equivalent gap: relocTarget/3 is driven by uniqueClaimant/3
+        # with no bond precondition at all.
+        claimed_unbonded = smt_and([
+            smt_not(bottom_applies),
+            smt_not(reversing_wins),
+            smt_not(broken_incident),
+            winner_hosts_root,
+        ])
+        claimed_unbonded_to_target = smt_and([
+            smt_not(bottom_applies),
+            smt_not(reversing_wins),
+            smt_not(broken_incident),
+            winner_hosts_root_at_target,
         ])
 
         # Orphan BONDS relocate differently from orphan free tokens: the
@@ -1098,7 +1383,7 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         # winner_hosts_root is already the exact check there.
         winner_hosts_component = "false"
         if broken_incident != "false":
-            excluded = tuple(sorted(rpn.post_bonds[reverse_t]))
+            excluded = tuple(sorted(rpn.eff_bonds[reverse_t]))
             winner_hosts_component = smt_or([
                 smt_and([
                     f"(= {lk} {key})",
@@ -1112,16 +1397,103 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
                 for candidate_t in possible_candidates
                 for key in rpn.keys
             ])
+        # lk = 0 means NO other transition with a non-empty history claims the
+        # component, i.e. lastT = bottom, which Definition 6 sends to the initial
+        # place - it is not an orphan.  Without this guard the branch fired at
+        # lk = 0 and sent the component to the reversing transition's output place,
+        # splitting a0 from its still-bonded partner a16 on randomPN_38.  It also
+        # keeps this branch exclusive with the widened bottom_applies above.
         orphan_bond_out = smt_and([
             smt_not(reversing_wins),
             smt_not(winner_hosts_component),
+            smt_not(f"(= {lk} 0)"),
             broken_incident,
             smt_not(free_after_break),
         ])
 
+        # CLAIMED, STILL-BONDED component.  The gap this closes: a component that
+        # loses one bond but keeps another (broken_incident AND NOT
+        # free_after_break) and IS hosted by a claimant matched no branch at all.
+        # orphan_home and claimed_free both require free_after_break;
+        # claimed_unbonded requires NOT broken_incident; orphan_bond_out requires
+        # NOT winner_hosts_component; init_case requires bottom_applies.  So it
+        # fell through to stay_case and never moved, while Definition 21 puts it on
+        # the claimant's output place - ASP's tokenOutArc(Tlast,P,Q), which has no
+        # free_after_break precondition either.
+        #
+        # Found by enumeration, not by agreement with ASP: randomPN_19 yields two
+        # unrelated witnesses (reversing t35,t23,t7,t27 and t8,t23,t7,t5) that fail
+        # the SAME way at the same step - "token a10 not in M(p7)" - because SMT
+        # left a10 in p7 where the reference semantics had relocated it.  Two
+        # different prefixes hitting one failure is a missing rule, not an
+        # interaction.
+        def _hosts_component_at(tp):
+            if broken_incident == "false":
+                return "false"
+            return smt_or([
+                smt_and([
+                    f"(= {lk} {key})",
+                    live_after_reversing_expr(rpn, candidate_t, key, reverse_t, ts),
+                    posti_ref(rpn, candidate_t, source_place, root, reverse_t, ts),
+                    smt_or([
+                        token_in_component_expr(rpn, source_place, root, q, ts,
+                                                excluded_for_out)
+                        for q in sorted(rpn.post_tokens[candidate_t])
+                    ]),
+                    output_place_intersects_component_expr(
+                        rpn, candidate_t, tp, source_place, root, ts,
+                        excluded_for_out,
+                    ),
+                ])
+                for candidate_t in possible_candidates
+                for key in rpn.keys
+            ])
+
+        winner_hosts_component_at_target = _hosts_component_at(target_place)
+        # ... and the same test over EVERY valid target place of this component.
+        # This is the one that may suppress stay_case: a component only loses the
+        # right to stay put if somewhere exists that will actually take it.
+        winner_hosts_component_anywhere = smt_or([
+            _hosts_component_at(tp)
+            for tp in targets_by_component[(source_place, root, reverse_t, ts)]
+        ])
+        # Exclusivity, which is what broke the earlier attempts: not bottom_applies
+        # separates it from init_case, not reversing_wins from stay_case's first
+        # disjunct, free_after_break from the orphan/claimed-free branches,
+        # broken_incident from claimed_unbonded, and winner_hosts_component is the
+        # exact negation of orphan_bond_out's guard.  No component gets two targets.
+        # NOTE 2026-09-01: this was briefly changed to winner_hosts_component_anywhere
+        # on the theory that suppressing stay_case per target place could leave a
+        # component with no destination and make the formula UNSAT.  Reverted the
+        # same evening: it did not fix randomPN_8 and no witness exercises it, so
+        # by the standard applied to every other change this week it does not stay.
+        # winner_hosts_component_anywhere is still computed below and is the right
+        # expression to reach for if a witness ever turns up.
+        claimed_bonded = smt_and([
+            smt_not(bottom_applies),
+            smt_not(reversing_wins),
+            broken_incident,
+            smt_not(free_after_break),
+            winner_hosts_component,
+        ])
+        claimed_bonded_to_target = smt_and([
+            smt_not(bottom_applies),
+            smt_not(reversing_wins),
+            broken_incident,
+            smt_not(free_after_break),
+            winner_hosts_component_at_target,
+        ])
+
+        # Definition 21 gives lastP as { x in t. | F(t,x) INTERSECT C != {} } - an
+        # OUTPUT place of lastT - or the initial place when lastT is bottom.  The
+        # reversing transition's INPUT place is not among the options.  When the
+        # reversing transition is still lastT through an older occurrence, its
+        # output place is where the component already sits, so the component stays;
+        # that is handled in stay_case below.  orphan_home keeps in_place for now:
+        # it is the freed-after-bond-break case, which ASP also still routes there.
         home_place = rpn.in_place.get((reverse_t, root))
         if home_place == target_place:
-            home_case = smt_or([reversing_wins, orphan_home])
+            home_case = orphan_home
         else:
             home_case = "false"
 
@@ -1135,20 +1507,67 @@ def assert_noncausal_last_place_definitions(rpn, semantics):
         # token, ASP's claimed-token rule returns it to the claimant's
         # lastPlace. Other claimed bonded components stay where they are.
         if target_place == source_place:
-            stay_case = smt_and([
-                smt_not(bottom_applies),
-                smt_not(reversing_wins),
-                smt_not(orphan_home),
-                smt_not(orphan_bond_out),
-                smt_not(claimed_free),
+            stay_case = smt_or([
+                # reversing transition still lastT via an older occurrence ->
+                # lastP is its output place, i.e. where the component already is
+                reversing_wins,
+                smt_and([
+                    smt_not(bottom_applies),
+                    smt_not(reversing_wins),
+                    smt_not(orphan_home),
+                    smt_not(orphan_bond_out),
+                    smt_not(claimed_free),
+                    smt_not(claimed_unbonded),
+                    smt_not(claimed_bonded),
+                ]),
             ])
         else:
             stay_case = "false"
 
-        rhs = smt_or([home_case, stay_case, out_case, claimed_free_to_target, init_case])
-        lines.append(
-            f"(assert (= {lastp(target_place, source_place, root, reverse_t, ts)} {rhs}))"
-        )
+        rhs = smt_or([home_case, stay_case, out_case, claimed_free_to_target,
+                      claimed_unbonded_to_target, claimed_bonded_to_target,
+                      init_case])
+        emitted_lastp.add((target_place, source_place, root, reverse_t, ts))
+        body = f"(= {lastp(target_place, source_place, root, reverse_t, ts)} {rhs})"
+        if NAME_LASTP_ASSERTS:
+            # Named so an unsat core can point at the exact tuple.  When SMT
+            # rejects a run the reference semantics accepts, the useful question
+            # is which lastP constraint is doing it, and z3 will answer that
+            # directly rather than us bisecting the file by hand.  Off by default:
+            # naming suppresses some preprocessing and slows normal solving.
+            tag = f"lastp__{target_place}__{source_place}__{root}__{reverse_t}__{ts}"
+            lines.append(f"(assert (! {body} :named {tag}))")
+        else:
+            lines.append(f"(assert {body})")
+
+    # ---- NOTE: what the unsat core showed, and why no constraint fixes it -----
+    #
+    # Definition 21 relocates the component C to a single lastP, but the branches
+    # above compute lastp per root, so two roots of one component can be assigned
+    # different places.  A bond forces its endpoints to share a place, so the
+    # formula then has no model and a LEGAL run is rejected.
+    #
+    # randomPN_8 (20 places, bonds, tt=22) is the witness.  The oracle accepts
+    # ASP's path with the target met; SMT refuses it, and the unsat core is
+    # exactly two lastP assertions:
+    #
+    #     lastp(p19, p19, a17, t15, 6)   a17 stays at p19
+    #     lastp(p14, p19, a20, t2,  7)   a20 must move to p14
+    #
+    # with p19 holding {a17, a17-a20, a20} - one bonded pair, two destinations.
+    #
+    # This is the mirror of the ASP defect fixed on 2026-09-01: there the
+    # component was placed in two places at once and ILLEGAL runs were accepted;
+    # here two places are demanded and LEGAL runs are rejected.  Both come from
+    # computing relocation per token instead of per component.
+    #
+    # An agreement constraint tying the two lastp variables together was tried and
+    # reverted: lastp is pinned by `(assert (= lastp rhs))`, so adding constraints
+    # can only ever turn SAT into UNSAT, never the reverse.  The fix has to change
+    # the rhs so that every member of a component computes the SAME target - i.e.
+    # the branch conditions must be component-level throughout, the way
+    # componentRelocTarget/3 now is on the ASP side - rather than being reconciled
+    # afterwards.  That is a redesign of this function, not a guard.
 
     return lines
 
@@ -1432,7 +1851,7 @@ def add_token_oc_expr(rpn, p, q, ts):
     for t in rpn.transitions:
         if t in rpn.irreversible:
             continue
-        excluded = tuple(sorted(rpn.post_bonds[t]))
+        excluded = tuple(sorted(rpn.eff_bonds[t]))
         for source_place in rpn.places:
             for root in sorted(rpn.post_tokens[t]):
                 causes.append(smt_and([
@@ -1451,7 +1870,7 @@ def del_token_oc_expr(rpn, p, q, ts):
     for t in rpn.transitions:
         if t in rpn.irreversible:
             continue
-        excluded = tuple(sorted(rpn.post_bonds[t]))
+        excluded = tuple(sorted(rpn.eff_bonds[t]))
         for root in sorted(rpn.post_tokens[t]):
             causes.append(smt_and([
                 ro(t, ts),
@@ -1470,7 +1889,7 @@ def add_bond_oc_expr(rpn, p, q1, q2, ts):
     for t in rpn.transitions:
         if t in rpn.irreversible:
             continue
-        excluded = tuple(sorted(rpn.post_bonds[t]))
+        excluded = tuple(sorted(rpn.eff_bonds[t]))
         for source_place in rpn.places:
             for root in sorted(rpn.post_tokens[t]):
                 causes.append(smt_and([
@@ -1490,8 +1909,8 @@ def del_bond_oc_expr(rpn, p, q1, q2, ts):
     for t in rpn.transitions:
         if t in rpn.irreversible:
             continue
-        excluded = tuple(sorted(rpn.post_bonds[t]))
-        if (q1, q2) in rpn.post_bonds[t]:
+        excluded = tuple(sorted(rpn.eff_bonds[t]))
+        if (q1, q2) in rpn.eff_bonds[t]:
             causes.append(smt_and([ro(t, ts), hb(p, q1, q2, ts)]))
 
         for root in sorted(rpn.post_tokens[t]):
@@ -1696,9 +2115,31 @@ def assert_marking_update(rpn, semantics):
 def assert_goals(rpn):
     lines = ["; reachability constraints"]
 
+    # A goal `holds(p,q,t)` comes from the ASP atom set, where the frame axiom
+    #   holds(P,Q,TS+1) :- add(P,Q,TS), not holdsbonds(P,Q,_,TS+1).
+    # omits bonded tokens - so in the target language holds/3 means "q is at p AND
+    # FREE", and a bonded q is recorded as holdsbonds/4 instead.  SMT asserts
+    # hb(p,q1,q2) => h(p,q1), so h alone is the wider "q is at p, bonded or not";
+    # taking the goal as h would let a bonded token satisfy a target that means
+    # free.  That is what made ASP and SMT disagree on randomPN_21 once bonds
+    # stopped being destroyed on reversal - a target-language mismatch, not an
+    # encoding defect on either side.
     for p, q, ts in rpn.goal_holds:
         if ts > rpn.horizon:
             raise SystemExit(f"goal holds({p},{q},{ts}) is beyond horizon {rpn.horizon}")
+        bonded_here = [
+            hb(p, *_canon(q, partner), ts)
+            for partner in sorted(rpn.bond_partners.get(q, ()))
+        ]
+        lines.append(f"(assert {smt_and([h(p, q, ts), smt_not(smt_or(bonded_here))])})")
+
+    # present/3 is the wide reading - `q in M(p)`, bonded or free - which is exactly
+    # what h means here, since hb(p,q1,q2) => h(p,q1) is asserted.  Targets should be
+    # written over present/3; holds/3 targets are kept working with the narrow reading
+    # above so the pre-existing benchmark files stay valid.
+    for p, q, ts in rpn.goal_present:
+        if ts > rpn.horizon:
+            raise SystemExit(f"goal present({p},{q},{ts}) is beyond horizon {rpn.horizon}")
         lines.append(f"(assert {h(p, q, ts)})")
 
     for p, q1, q2, ts in rpn.goal_bonds:
@@ -1723,6 +2164,8 @@ def build_smt(rpn, semantics, emit_model=False):
     logic = "QF_LIA" if semantics == "noncausal" else "QF_UF"
     lines = [
         f"(set-logic {logic})",
+        *(["(set-option :produce-unsat-cores true)"]
+          if (NAME_LASTP_ASSERTS or NAME_ALL_ASSERTS) else []),
         f"; semantics: {semantics}",
         f"; action horizon: {rpn.horizon}",
     ]
@@ -1736,7 +2179,11 @@ def build_smt(rpn, semantics, emit_model=False):
     lines.extend(assert_marking_update(rpn, semantics))
     lines.extend(assert_history_update(rpn, semantics))
     lines.extend(assert_goals(rpn))
+    if NAME_ALL_ASSERTS:
+        lines = name_every_assert(lines)
     lines.append("(check-sat)")
+    if NAME_LASTP_ASSERTS or NAME_ALL_ASSERTS:
+        lines.append("(get-unsat-core)")
     if emit_model:
         lines.append("(get-model)")
     return lines
@@ -1752,6 +2199,11 @@ def main():
         choices=["forward", "causal", "noncausal"],
         help="semantics (default: noncausal)",
     )
+    ap.add_argument("--name-all", action="store_true",
+                    help="name EVERY assertion and request unsat cores")
+    ap.add_argument("--name-lastp", action="store_true",
+                    help="name every lastP assertion and request unsat cores, so a "
+                         "rejected-but-legal path can be blamed on a specific tuple")
     ap.add_argument("-d", "--depth", type=int, default=None, help="override action horizon")
     ap.add_argument("-o", "--output", default=None, help="output .smt2 file (default: stdout)")
     ap.add_argument(
@@ -1764,14 +2216,31 @@ def main():
     rpn = parse_lp(args.files)
     horizon = args.depth if args.depth is not None else rpn.time_horizon
     build_index(rpn, horizon, args.semantics)
+    global NAME_LASTP_ASSERTS, NAME_ALL_ASSERTS
+    NAME_LASTP_ASSERTS = args.name_lastp
+    NAME_ALL_ASSERTS = args.name_all
     lines = build_smt(rpn, args.semantics, emit_model=args.get_model)
 
-    text = "\n".join(lines) + "\n"
+    # Stream the output.  "\n".join(lines) materialises a second copy of the whole
+    # encoding, so peak memory was ~2x the file size - and the conforming encoding is
+    # already ~3x what it was, which is enough to exhaust a 16GB job on the larger
+    # instances before z3 is ever invoked.  Writing line by line drops the copy, and
+    # `lines` is freed as soon as it goes out of scope.
+    #
+    # Note for the write-up: the SMT encoding is the analogue of ASP grounding, and
+    # its size is a property of the FORMULATION.  Peak memory of this particular
+    # translator is not - report bytes and assertion counts, which are
+    # implementation-independent, and treat translator exhaustion as an artefact.
     if args.output:
         with open(args.output, "w", encoding="utf-8") as f:
-            f.write(text)
+            for line in lines:
+                f.write(line)
+                f.write("\n")
     else:
-        print(text, end="")
+        out = sys.stdout
+        for line in lines:
+            out.write(line)
+            out.write("\n")
 
 
 if __name__ == "__main__":

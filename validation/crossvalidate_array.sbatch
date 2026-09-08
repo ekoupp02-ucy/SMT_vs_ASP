@@ -14,6 +14,23 @@ set -euo pipefail
 mkdir -p logs results/crossval
 
 export PATH="/home/ekoupp02/.conda/envs/potassco/bin:$PATH"
+
+# The checker builds its .smt2 inside a tempfile.TemporaryDirectory, which lands in
+# node-local /tmp by default - 50 GB, shared by every task on the node.  A NonCausal
+# instance at 80-100 places is a multi-gigabyte file, so eight concurrent tasks fill
+# it in minutes.  The 2026-08-19 run lost 8,430 of 12,720 rows to
+# "OSError: [Errno 28] No space left on device", and because a failed write just
+# leaves no CSV behind, they were recorded as CHECKER_NO_OUTPUT - indistinguishable
+# from a genuine failure until someone read the .err files.
+export TMPDIR=/mnt/beegfs/ekoupp02/tmp
+mkdir -p "$TMPDIR"
+
+# Fail loudly rather than producing thousands of silently empty rows.
+avail_kb=$(df -P "$TMPDIR" | awk 'NR==2{print $4}')
+if [ "${avail_kb:-0}" -lt 52428800 ]; then
+    echo "FATAL: under 50 GB free on $TMPDIR ($((avail_kb/1024/1024)) GB) - refusing to start" >&2
+    exit 1
+fi
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export PROJECT_ROOT="$(pwd)"
 

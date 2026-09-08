@@ -195,7 +195,7 @@ if __name__ == "__main__":
     output_dir = sys.argv[1] if len(sys.argv) > 1 else "OUTPUT"
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
-    data_path = f"../EXPERIMENTS/{output_dir}/auto/places_to_stop"
+    data_path = f"../benchmark_pipeline/{output_dir}/auto/places_to_stop"
     df_all, df_valid, df_failures = load_and_preprocess_data(data_path)
 
     if df_all is not None:
