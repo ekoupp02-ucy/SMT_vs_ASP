@@ -1,9 +1,10 @@
-:- not holds(p10,a4,11).
+% generation_policy: strict
 :- not holds(p12,a7,11).
 :- not holds(p14,a6,11).
 :- not holds(p17,a0,11).
+:- not holds(p20,a3,11).
 :- not holds(p25,a2,11).
-:- not holds(p4,a3,11).
+:- not holds(p47,a4,11).
 :- not holds(p49,a5,11).
 :- not holds(p9,a1,11).
 time(0..10).
