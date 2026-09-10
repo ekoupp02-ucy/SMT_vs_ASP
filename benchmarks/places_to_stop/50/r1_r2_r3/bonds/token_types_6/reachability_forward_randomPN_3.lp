@@ -1,3 +1,4 @@
+% generation_policy: strict
 :- not holds(p21,a4,11).
 :- not holds(p33,a0,11).
 :- not holds(p43,a3,11).

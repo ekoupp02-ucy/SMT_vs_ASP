@@ -1,4 +1,4 @@
-% generation_policy: strict
+% generation_policy: direct_relaxed_full
 :- not holds(p0,a0,11).
 :- not holds(p0,a17,11).
 :- not holds(p0,a21,11).

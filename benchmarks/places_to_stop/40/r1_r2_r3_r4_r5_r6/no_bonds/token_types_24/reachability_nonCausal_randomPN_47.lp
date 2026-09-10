@@ -21,7 +21,7 @@
 :- not holds(p30,a13,11).
 :- not holds(p30,a17,11).
 :- not holds(p35,a10,11).
-:- not holds(p35,a20,11).
+:- not holds(p38,a20,11).
 :- not holds(p38,a22,11).
 time(0..10).
 history(0..11).

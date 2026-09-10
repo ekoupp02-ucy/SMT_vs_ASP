@@ -3,8 +3,7 @@
 :- not holds(p0,a20,11).
 :- not holds(p0,a4,11).
 :- not holds(p10,a16,11).
-:- not holds(p2,a6,11).
-:- not holds(p22,a7,11).
+:- not holds(p2,a7,11).
 :- not holds(p25,a10,11).
 :- not holds(p25,a12,11).
 :- not holds(p26,a0,11).
@@ -14,6 +13,7 @@
 :- not holds(p3,a3,11).
 :- not holds(p32,a5,11).
 :- not holds(p39,a15,11).
+:- not holds(p6,a6,11).
 :- not holds(p7,a21,11).
 :- not holdsbonds(p0,a14,a9,11).
 :- not holdsbonds(p11,a11,a18,11).
