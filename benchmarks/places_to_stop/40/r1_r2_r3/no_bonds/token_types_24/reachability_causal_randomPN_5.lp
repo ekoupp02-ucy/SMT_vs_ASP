@@ -13,15 +13,15 @@
 :- not holds(p0,a7,11).
 :- not holds(p0,a8,11).
 :- not holds(p1,a22,11).
-:- not holds(p10,a19,11).
-:- not holds(p16,a9,11).
+:- not holds(p15,a21,11).
+:- not holds(p17,a23,11).
+:- not holds(p19,a9,11).
 :- not holds(p26,a13,11).
 :- not holds(p27,a14,11).
-:- not holds(p30,a10,11).
 :- not holds(p30,a17,11).
-:- not holds(p31,a18,11).
-:- not holds(p34,a20,11).
-:- not holds(p36,a23,11).
-:- not holds(p8,a21,11).
+:- not holds(p33,a18,11).
+:- not holds(p38,a20,11).
+:- not holds(p6,a10,11).
+:- not holds(p6,a19,11).
 time(0..10).
 history(0..11).

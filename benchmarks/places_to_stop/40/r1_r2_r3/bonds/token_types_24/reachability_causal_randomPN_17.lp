@@ -11,15 +11,15 @@
 :- not holds(p0,a7,11).
 :- not holds(p0,a8,11).
 :- not holds(p0,a9,11).
-:- not holds(p11,a13,11).
-:- not holds(p12,a3,11).
-:- not holds(p23,a12,11).
-:- not holds(p25,a11,11).
-:- not holds(p3,a4,11).
+:- not holds(p1,a11,11).
+:- not holds(p19,a13,11).
+:- not holds(p2,a3,11).
+:- not holds(p21,a4,11).
+:- not holds(p26,a18,11).
 :- not holds(p30,a21,11).
-:- not holds(p35,a19,11).
+:- not holds(p32,a19,11).
 :- not holds(p38,a5,11).
-:- not holds(p4,a18,11).
+:- not holds(p39,a12,11).
 :- not holds(p6,a16,11).
 :- not holdsbonds(p38,a15,a6,11).
 time(0..10).

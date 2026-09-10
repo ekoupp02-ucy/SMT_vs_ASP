@@ -1,8 +1,10 @@
-:- not holds(p0,a0,11).
+% generation_policy: direct_relaxed_full
 :- not holds(p0,a10,11).
 :- not holds(p0,a15,11).
+:- not holds(p10,a4,11).
 :- not holds(p12,a17,11).
 :- not holds(p2,a19,11).
+:- not holds(p25,a0,11).
 :- not holds(p25,a2,11).
 :- not holds(p25,a20,11).
 :- not holds(p28,a13,11).

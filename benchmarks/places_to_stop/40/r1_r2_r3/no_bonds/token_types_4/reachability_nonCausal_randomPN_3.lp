@@ -1,5 +1,7 @@
-:- not holds(p0,a2,11).
-:- not holds(p18,a3,11).
-:- not holds(p24,a0,11).
+% generation_policy: direct_relaxed_full
+:- not holds(p13,a3,11).
+:- not holds(p22,a2,11).
+:- not holds(p25,a0,11).
+:- not holds(p38,a1,11).
 time(0..10).
 history(0..11).

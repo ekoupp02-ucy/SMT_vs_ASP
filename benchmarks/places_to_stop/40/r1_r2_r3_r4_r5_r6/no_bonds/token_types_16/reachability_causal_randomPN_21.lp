@@ -7,13 +7,13 @@
 :- not holds(p13,a7,11).
 :- not holds(p17,a12,11).
 :- not holds(p18,a3,11).
-:- not holds(p19,a2,11).
-:- not holds(p2,a6,11).
-:- not holds(p3,a13,11).
+:- not holds(p24,a13,11).
+:- not holds(p28,a14,11).
 :- not holds(p30,a8,11).
 :- not holds(p32,a4,11).
-:- not holds(p37,a0,11).
-:- not holds(p4,a9,11).
-:- not holds(p9,a14,11).
+:- not holds(p33,a9,11).
+:- not holds(p38,a0,11).
+:- not holds(p38,a2,11).
+:- not holds(p6,a6,11).
 time(0..10).
 history(0..11).

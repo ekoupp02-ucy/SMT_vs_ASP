@@ -9,6 +9,7 @@
 :- not holds(p2,a12,11).
 :- not holds(p2,a2,11).
 :- not holds(p27,a5,11).
+:- not holds(p29,a19,11).
 :- not holds(p9,a0,11).
 :- not holdsbonds(p0,a18,a4,11).
 :- not holdsbonds(p2,a10,a8,11).
