@@ -3,9 +3,9 @@
 :- not holds(p14,a7,11).
 :- not holds(p15,a15,11).
 :- not holds(p2,a3,11).
+:- not holds(p2,a4,11).
 :- not holds(p20,a18,11).
 :- not holds(p20,a9,11).
-:- not holds(p40,a4,11).
 :- not holds(p7,a21,11).
 :- not holds(p9,a10,11).
 :- not holds(p9,a16,11).

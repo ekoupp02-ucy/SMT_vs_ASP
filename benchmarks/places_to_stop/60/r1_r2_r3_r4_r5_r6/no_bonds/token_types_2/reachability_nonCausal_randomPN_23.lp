@@ -1,5 +1,5 @@
-% generation_policy: strict
-:- not holds(p10,a0,11).
+% generation_policy: direct_relaxed_full
 :- not holds(p48,a1,11).
+:- not holds(p50,a0,11).
 time(0..10).
 history(0..11).

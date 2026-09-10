@@ -1,3 +1,4 @@
+% generation_policy: strict
 :- not holds(p0,a3,11).
 :- not holds(p58,a4,11).
 :- not holdsbonds(p45,a0,a1,11).

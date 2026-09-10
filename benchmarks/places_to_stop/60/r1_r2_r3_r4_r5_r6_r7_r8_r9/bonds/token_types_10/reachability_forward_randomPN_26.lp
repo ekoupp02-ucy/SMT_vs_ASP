@@ -1,8 +1,11 @@
-:- not holds(p0,a3,11).
-:- not holds(p0,a5,11).
-:- not holdsbonds(p14,a1,a7,11).
-:- not holdsbonds(p20,a6,a8,11).
-:- not holdsbonds(p45,a0,a9,11).
-:- not holdsbonds(p9,a2,a4,11).
+% generation_policy: strict
+:- not holds(p0,a4,11).
+:- not holds(p24,a6,11).
+:- not holds(p3,a7,11).
+:- not holds(p4,a2,11).
+:- not holds(p42,a0,11).
+:- not holds(p55,a5,11).
+:- not holdsbonds(p13,a1,a3,11).
+:- not holdsbonds(p16,a8,a9,11).
 time(0..10).
 history(0..11).

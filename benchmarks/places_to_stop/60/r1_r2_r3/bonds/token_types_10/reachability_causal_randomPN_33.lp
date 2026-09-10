@@ -1,9 +1,9 @@
 % generation_policy: strict
-:- not holds(p1,a2,11).
-:- not holds(p30,a1,11).
+:- not holds(p3,a3,11).
 :- not holds(p41,a7,11).
-:- not holds(p5,a3,11).
+:- not holds(p49,a1,11).
 :- not holds(p53,a0,11).
+:- not holds(p54,a2,11).
 :- not holds(p56,a5,11).
 :- not holds(p7,a4,11).
 :- not holds(p9,a8,11).

@@ -5,16 +5,16 @@
 :- not holds(p11,a7,11).
 :- not holds(p12,a12,11).
 :- not holds(p18,a11,11).
-:- not holds(p21,a16,11).
-:- not holds(p25,a13,11).
+:- not holds(p18,a15,11).
+:- not holds(p30,a16,11).
 :- not holds(p30,a6,11).
 :- not holds(p4,a17,11).
 :- not holds(p4,a4,11).
-:- not holds(p40,a1,11).
-:- not holds(p48,a15,11).
+:- not holds(p49,a1,11).
 :- not holds(p5,a0,11).
 :- not holds(p5,a10,11).
 :- not holds(p5,a3,11).
+:- not holds(p52,a13,11).
 :- not holds(p55,a5,11).
 :- not holds(p6,a9,11).
 time(0..10).

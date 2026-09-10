@@ -1,4 +1,4 @@
-% generation_policy: relaxed_fallback
+% generation_policy: strict
 :- not holds(p0,a18,11).
 :- not holds(p14,a17,11).
 :- not holds(p14,a3,11).

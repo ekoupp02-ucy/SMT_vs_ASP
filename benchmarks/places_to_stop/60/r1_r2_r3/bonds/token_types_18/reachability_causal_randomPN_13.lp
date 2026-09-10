@@ -5,16 +5,16 @@
 :- not holds(p0,a6,11).
 :- not holds(p0,a7,11).
 :- not holds(p0,a9,11).
+:- not holds(p18,a1,11).
 :- not holds(p19,a2,11).
-:- not holds(p2,a15,11).
-:- not holds(p26,a12,11).
 :- not holds(p28,a3,11).
 :- not holds(p33,a11,11).
-:- not holds(p34,a1,11).
-:- not holds(p35,a14,11).
 :- not holds(p42,a17,11).
+:- not holds(p44,a14,11).
 :- not holds(p46,a5,11).
+:- not holds(p57,a15,11).
 :- not holds(p6,a0,11).
-:- not holdsbonds(p10,a4,a8,11).
+:- not holds(p9,a12,11).
+:- not holdsbonds(p24,a4,a8,11).
 time(0..10).
 history(0..11).

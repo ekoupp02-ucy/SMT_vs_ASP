@@ -2,25 +2,25 @@
 :- not holds(p0,a0,11).
 :- not holds(p0,a1,11).
 :- not holds(p0,a17,11).
+:- not holds(p0,a2,11).
 :- not holds(p0,a20,11).
 :- not holds(p0,a3,11).
 :- not holds(p0,a8,11).
-:- not holds(p10,a21,11).
-:- not holds(p15,a18,11).
-:- not holds(p2,a10,11).
-:- not holds(p21,a15,11).
+:- not holds(p16,a12,11).
+:- not holds(p20,a6,11).
+:- not holds(p23,a10,11).
+:- not holds(p27,a11,11).
 :- not holds(p28,a16,11).
 :- not holds(p30,a22,11).
-:- not holds(p33,a23,11).
-:- not holds(p34,a2,11).
+:- not holds(p32,a15,11).
 :- not holds(p35,a14,11).
-:- not holds(p36,a6,11).
 :- not holds(p4,a7,11).
 :- not holds(p42,a5,11).
-:- not holds(p46,a12,11).
-:- not holds(p59,a9,11).
-:- not holds(p7,a11,11).
-:- not holds(p8,a4,11).
-:- not holdsbonds(p33,a13,a19,11).
+:- not holds(p48,a21,11).
+:- not holds(p5,a4,11).
+:- not holds(p53,a18,11).
+:- not holds(p6,a23,11).
+:- not holds(p8,a9,11).
+:- not holdsbonds(p6,a13,a19,11).
 time(0..10).
 history(0..11).

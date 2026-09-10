@@ -5,8 +5,8 @@
 :- not holds(p14,a1,11).
 :- not holds(p19,a16,11).
 :- not holds(p2,a15,11).
-:- not holds(p20,a17,11).
-:- not holds(p32,a3,11).
+:- not holds(p50,a17,11).
+:- not holds(p6,a3,11).
 :- not holdsbonds(p14,a2,a5,11).
 :- not holdsbonds(p21,a14,a8,11).
 :- not holdsbonds(p22,a13,a7,11).

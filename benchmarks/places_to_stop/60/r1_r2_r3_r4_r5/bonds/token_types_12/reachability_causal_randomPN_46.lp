@@ -1,6 +1,6 @@
 % generation_policy: relaxed_fallback
 :- not holds(p11,a7,11).
-:- not holds(p29,a1,11).
+:- not holds(p54,a1,11).
 :- not holds(p8,a2,11).
 :- not holds(p8,a8,11).
 :- not holdsbonds(p18,a11,a4,11).

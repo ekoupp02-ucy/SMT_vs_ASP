@@ -6,7 +6,7 @@
 :- not holds(p59,a4,11).
 :- not holdsbonds(p15,a11,a6,11).
 :- not holdsbonds(p18,a12,a9,11).
-:- not holdsbonds(p19,a0,a5,11).
+:- not holdsbonds(p23,a0,a5,11).
 :- not holdsbonds(p6,a10,a8,11).
 :- not holdsbonds(p6,a2,a8,11).
 time(0..10).
