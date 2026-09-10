@@ -1,0 +1,6550 @@
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_0.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 17, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[30], [], [20], [4], [1], [37], [28], [2], [15], [17], [14], [39], [27], [12], [21], [9], [24], [16], [40], [36], [22], [26], [13], [19], [23], [7], [25], [32], [11], [5], [29], [10], [31], [0], [33], [34], [35], [18], [6], [38], [3], [8], [41], [42], [43], [44], [45], [46], [47], [48]]
+transitions= [[49], [46], [47], [13], [20], [42], [7], [4], [1], [34], [11], [14], [8], [6], [35], [16], [2], [48], [24], [26], [45], [22], [23], [36], [25], [5], [27], [43], [39], [19], [31], [15], [33], [30], [32], [3], [37], [38], [29], [40], [41], [17], [28], [9], [21], [12], [44], [18], [10]] 
+
+
+--- ptarcs (size=49) ---
+(0, 30): ['a1']
+(2, 20): ['a1']
+(3, 4): ['a1']
+(4, 1): ['a1']
+(5, 37): ['a0']
+(6, 28): ['a0']
+(7, 2): ['a1']
+(8, 15): ['a0']
+(9, 17): ['a0']
+(10, 14): ['a1']
+(11, 39): ['a0']
+(12, 27): ['a1']
+(13, 12): ['a0']
+(14, 21): ['a0']
+(15, 9): ['a0']
+(16, 24): ['a0']
+(17, 16): ['a1']
+(18, 40): ['a1']
+(19, 36): ['a1']
+(20, 22): ['a1']
+(21, 26): ['a1']
+(22, 13): ['a0']
+(23, 19): ['a0']
+(24, 23): ['a0']
+(25, 7): ['a0']
+(26, 25): ['a0']
+(27, 32): ['a1']
+(28, 11): ['a0']
+(29, 5): ['a1']
+(30, 29): ['a1']
+(31, 10): ['a0']
+(32, 31): ['a1']
+(33, 0): ['a0']
+(34, 33): ['a0']
+(35, 34): ['a1']
+(36, 35): ['a0']
+(37, 18): ['a0']
+(38, 6): ['a1']
+(39, 38): ['a0']
+(40, 3): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 49): ['a0']
+(1, 46): ['a1']
+(2, 47): ['a1']
+(3, 13): ['a0']
+(4, 20): ['a1']
+(5, 42): ['a1']
+(6, 7): ['a1']
+(7, 4): ['a0']
+(8, 1): ['a0']
+(9, 34): ['a0']
+(10, 11): ['a0']
+(11, 14): ['a0']
+(12, 8): ['a0']
+(13, 6): ['a0']
+(14, 35): ['a1']
+(15, 16): ['a0']
+(16, 2): ['a1']
+(17, 48): ['a0']
+(18, 24): ['a0']
+(19, 26): ['a0']
+(20, 45): ['a1']
+(21, 22): ['a0']
+(22, 23): ['a1']
+(23, 36): ['a0']
+(24, 25): ['a0']
+(25, 5): ['a0']
+(26, 27): ['a1']
+(27, 43): ['a1']
+(28, 39): ['a0']
+(29, 19): ['a1']
+(30, 31): ['a1']
+(31, 15): ['a1']
+(32, 33): ['a1']
+(33, 30): ['a0']
+(34, 32): ['a1']
+(35, 3): ['a0']
+(36, 37): ['a1']
+(37, 38): ['a0']
+(38, 29): ['a0']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p5: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_0.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_0.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_0.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_1.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 20, 13, 0, 0, 0, 0, 0, 0]
+
+places= [[39], [], [18], [8], [23], [32], [19], [17], [42], [41], [44], [10], [11], [12], [21], [47], [26], [40], [28], [37], [33], [20], [0], [22], [3], [38], [25], [27], [15], [1], [29], [30], [7], [13], [6], [34], [35], [36], [5], [24], [45], [16], [4], [2], [43], [9], [31], [46], [14], [48]]
+transitions= [[47], [1], [11], [26], [5], [12], [25], [8], [9], [17], [30], [13], [31], [14], [35], [21], [44], [18], [19], [49], [37], [22], [20], [24], [7], [15], [27], [28], [36], [10], [6], [32], [33], [34], [2], [29], [3], [38], [39], [40], [41], [42], [43], [16], [45], [46], [4], [48], [23]] 
+
+
+--- ptarcs (size=49) ---
+(0, 39): ['a1']
+(2, 18): ['a0']
+(3, 8): ['a1']
+(4, 23): ['a1']
+(5, 32): ['a0']
+(6, 19): ['a1']
+(7, 17): ['a1']
+(8, 42): ['a0']
+(9, 41): ['a1']
+(10, 44): ['a0']
+(11, 10): ['a0']
+(12, 11): ['a1']
+(13, 12): ['a1']
+(14, 21): ['a1']
+(15, 47): ['a1']
+(16, 26): ['a0']
+(17, 40): ['a1']
+(18, 28): ['a1']
+(19, 37): ['a0']
+(20, 33): ['a0']
+(21, 20): ['a0']
+(22, 0): ['a1']
+(23, 22): ['a0']
+(24, 3): ['a1']
+(25, 38): ['a0']
+(26, 25): ['a1']
+(27, 27): ['a0']
+(28, 15): ['a0']
+(29, 1): ['a0']
+(30, 29): ['a0']
+(31, 30): ['a1']
+(32, 7): ['a0']
+(33, 13): ['a1']
+(34, 6): ['a0']
+(35, 34): ['a1']
+(36, 35): ['a1']
+(37, 36): ['a0']
+(38, 5): ['a1']
+(39, 24): ['a1']
+(40, 45): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 47): ['a1']
+(1, 1): ['a0']
+(2, 11): ['a0']
+(3, 26): ['a1']
+(4, 5): ['a0']
+(5, 12): ['a1']
+(6, 25): ['a0']
+(7, 8): ['a0']
+(8, 9): ['a1']
+(9, 17): ['a1']
+(10, 30): ['a0']
+(11, 13): ['a1']
+(12, 31): ['a1']
+(13, 14): ['a1']
+(14, 35): ['a1']
+(15, 21): ['a0']
+(16, 44): ['a1']
+(17, 18): ['a1']
+(18, 19): ['a0']
+(19, 49): ['a1']
+(20, 37): ['a0']
+(21, 22): ['a1']
+(22, 20): ['a0']
+(23, 24): ['a1']
+(24, 7): ['a1']
+(25, 15): ['a1']
+(26, 27): ['a0']
+(27, 28): ['a0']
+(28, 36): ['a1']
+(29, 10): ['a0']
+(30, 6): ['a1']
+(31, 32): ['a0']
+(32, 33): ['a0']
+(33, 34): ['a0']
+(34, 2): ['a1']
+(35, 29): ['a1']
+(36, 3): ['a0']
+(37, 38): ['a0']
+(38, 39): ['a0']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_1.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_1.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_1.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_2.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[14, 13, 21, 0, 0, 0, 0, 0, 0]
+
+places= [[37], [], [42], [10], [3], [36], [19], [41], [11], [46], [38], [40], [7], [17], [13], [26], [2], [16], [33], [18], [5], [21], [25], [22], [23], [24], [0], [9], [27], [28], [1], [8], [31], [32], [6], [34], [35], [4], [29], [14], [39], [20], [12], [15], [43], [44], [45], [30], [48], [47]]
+transitions= [[23], [44], [6], [5], [3], [4], [1], [14], [28], [24], [48], [12], [35], [7], [15], [33], [32], [18], [2], [20], [46], [25], [45], [19], [22], [26], [27], [8], [36], [30], [31], [9], [16], [34], [13], [11], [37], [38], [39], [21], [41], [42], [43], [10], [17], [40], [47], [29], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 37): ['a1']
+(2, 42): ['a0']
+(3, 10): ['a1']
+(4, 3): ['a1']
+(5, 36): ['a1']
+(6, 19): ['a1']
+(7, 41): ['a0']
+(8, 11): ['a0']
+(9, 46): ['a1']
+(10, 38): ['a0']
+(11, 40): ['a1']
+(12, 7): ['a0']
+(13, 17): ['a1']
+(14, 13): ['a0']
+(15, 26): ['a1']
+(16, 2): ['a1']
+(17, 16): ['a1']
+(18, 33): ['a1']
+(19, 18): ['a0']
+(20, 5): ['a0']
+(21, 21): ['a1']
+(22, 25): ['a1']
+(23, 22): ['a1']
+(24, 23): ['a0']
+(25, 24): ['a1']
+(26, 0): ['a1']
+(27, 9): ['a0']
+(28, 27): ['a1']
+(29, 28): ['a1']
+(30, 1): ['a0']
+(31, 8): ['a1']
+(32, 31): ['a1']
+(33, 32): ['a0']
+(34, 6): ['a0']
+(35, 34): ['a0']
+(36, 35): ['a1']
+(37, 4): ['a1']
+(38, 29): ['a1']
+(39, 14): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 23): ['a1']
+(1, 44): ['a0']
+(2, 6): ['a1']
+(3, 5): ['a1']
+(4, 3): ['a1']
+(5, 4): ['a0']
+(6, 1): ['a0']
+(7, 14): ['a0']
+(8, 28): ['a1']
+(9, 24): ['a0']
+(10, 48): ['a1']
+(11, 12): ['a0']
+(12, 35): ['a0']
+(13, 7): ['a0']
+(14, 15): ['a1']
+(15, 33): ['a0']
+(16, 32): ['a1']
+(17, 18): ['a1']
+(18, 2): ['a0']
+(19, 20): ['a1']
+(20, 46): ['a0']
+(21, 25): ['a1']
+(22, 45): ['a1']
+(23, 19): ['a0']
+(24, 22): ['a1']
+(25, 26): ['a1']
+(26, 27): ['a1']
+(27, 8): ['a1']
+(28, 36): ['a1']
+(29, 30): ['a1']
+(30, 31): ['a0']
+(31, 9): ['a1']
+(32, 16): ['a0']
+(33, 34): ['a1']
+(34, 13): ['a0']
+(35, 11): ['a1']
+(36, 37): ['a1']
+(37, 38): ['a1']
+(38, 39): ['a0']
+(39, 21): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_2.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_2.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_2.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_3.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[18, 15, 15, 0, 0, 0, 0, 0, 0]
+
+places= [[12], [], [4], [31], [47], [40], [27], [6], [20], [9], [8], [10], [11], [7], [28], [43], [34], [41], [25], [18], [19], [23], [21], [22], [2], [24], [30], [45], [33], [0], [29], [3], [32], [13], [39], [16], [35], [36], [37], [38], [5], [15], [46], [42], [14], [44], [26], [1], [17], [48]]
+transitions= [[43], [38], [12], [20], [11], [7], [15], [23], [27], [25], [5], [49], [45], [22], [2], [16], [17], [18], [4], [3], [21], [14], [8], [37], [10], [26], [6], [28], [29], [19], [36], [32], [33], [34], [39], [31], [24], [1], [35], [40], [41], [42], [9], [44], [13], [46], [47], [48], [30]] 
+
+
+--- ptarcs (size=49) ---
+(0, 12): ['a0']
+(2, 4): ['a0']
+(3, 31): ['a0']
+(4, 47): ['a0']
+(5, 40): ['a0']
+(6, 27): ['a0']
+(7, 6): ['a0']
+(8, 20): ['a1']
+(9, 9): ['a0']
+(10, 8): ['a1']
+(11, 10): ['a0']
+(12, 11): ['a1']
+(13, 7): ['a1']
+(14, 28): ['a0']
+(15, 43): ['a0']
+(16, 34): ['a1']
+(17, 41): ['a1']
+(18, 25): ['a0']
+(19, 18): ['a0']
+(20, 19): ['a0']
+(21, 23): ['a1']
+(22, 21): ['a0']
+(23, 22): ['a1']
+(24, 2): ['a1']
+(25, 24): ['a0']
+(26, 30): ['a0']
+(27, 45): ['a1']
+(28, 33): ['a0']
+(29, 0): ['a1']
+(30, 29): ['a0']
+(31, 3): ['a0']
+(32, 32): ['a0']
+(33, 13): ['a0']
+(34, 39): ['a0']
+(35, 16): ['a1']
+(36, 35): ['a0']
+(37, 36): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a1']
+(40, 5): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 43): ['a1']
+(1, 38): ['a1']
+(2, 12): ['a1']
+(3, 20): ['a0']
+(4, 11): ['a0']
+(5, 7): ['a0']
+(6, 15): ['a0']
+(7, 23): ['a1']
+(8, 27): ['a1']
+(9, 25): ['a0']
+(10, 5): ['a0']
+(11, 49): ['a1']
+(12, 45): ['a0']
+(13, 22): ['a0']
+(14, 2): ['a0']
+(15, 16): ['a1']
+(16, 17): ['a1']
+(17, 18): ['a0']
+(18, 4): ['a0']
+(19, 3): ['a0']
+(20, 21): ['a1']
+(21, 14): ['a0']
+(22, 8): ['a1']
+(23, 37): ['a1']
+(24, 10): ['a0']
+(25, 26): ['a0']
+(26, 6): ['a0']
+(27, 28): ['a0']
+(28, 29): ['a0']
+(29, 19): ['a0']
+(30, 36): ['a0']
+(31, 32): ['a0']
+(32, 33): ['a0']
+(33, 34): ['a0']
+(34, 39): ['a1']
+(35, 31): ['a0']
+(36, 24): ['a1']
+(37, 1): ['a1']
+(38, 35): ['a1']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p8: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_3.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_3.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_3.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_4.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 20, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[15], [], [47], [6], [45], [32], [9], [11], [8], [34], [2], [0], [5], [12], [1], [14], [7], [16], [22], [18], [19], [39], [26], [3], [23], [24], [33], [4], [27], [28], [29], [36], [46], [21], [25], [13], [35], [10], [37], [38], [43], [40], [41], [42], [20], [44], [17], [31], [30], [48]]
+transitions= [[21], [26], [49], [25], [39], [45], [7], [30], [9], [10], [41], [12], [36], [28], [24], [20], [13], [18], [2], [16], [29], [22], [23], [19], [17], [3], [27], [14], [42], [32], [31], [8], [33], [34], [35], [1], [37], [11], [4], [40], [43], [5], [38], [44], [6], [46], [47], [48], [15]] 
+
+
+--- ptarcs (size=49) ---
+(0, 15): ['a0']
+(2, 47): ['a1']
+(3, 6): ['a0']
+(4, 45): ['a0']
+(5, 32): ['a1']
+(6, 9): ['a1']
+(7, 11): ['a0']
+(8, 8): ['a1']
+(9, 34): ['a1']
+(10, 2): ['a1']
+(11, 0): ['a1']
+(12, 5): ['a1']
+(13, 12): ['a0']
+(14, 1): ['a0']
+(15, 14): ['a1']
+(16, 7): ['a0']
+(17, 16): ['a1']
+(18, 22): ['a0']
+(19, 18): ['a1']
+(20, 19): ['a0']
+(21, 39): ['a1']
+(22, 26): ['a1']
+(23, 3): ['a0']
+(24, 23): ['a1']
+(25, 24): ['a0']
+(26, 33): ['a0']
+(27, 4): ['a0']
+(28, 27): ['a0']
+(29, 28): ['a0']
+(30, 29): ['a0']
+(31, 36): ['a0']
+(32, 46): ['a0']
+(33, 21): ['a1']
+(34, 25): ['a0']
+(35, 13): ['a0']
+(36, 35): ['a0']
+(37, 10): ['a0']
+(38, 37): ['a0']
+(39, 38): ['a0']
+(40, 43): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 21): ['a1']
+(1, 26): ['a0']
+(2, 49): ['a1']
+(3, 25): ['a0']
+(4, 39): ['a0']
+(5, 45): ['a1']
+(6, 7): ['a0']
+(7, 30): ['a0']
+(8, 9): ['a1']
+(9, 10): ['a1']
+(10, 41): ['a0']
+(11, 12): ['a0']
+(12, 36): ['a0']
+(13, 28): ['a0']
+(14, 24): ['a1']
+(15, 20): ['a0']
+(16, 13): ['a1']
+(17, 18): ['a0']
+(18, 2): ['a1']
+(19, 16): ['a0']
+(20, 29): ['a0']
+(21, 22): ['a1']
+(22, 23): ['a0']
+(23, 19): ['a1']
+(24, 17): ['a0']
+(25, 3): ['a0']
+(26, 27): ['a1']
+(27, 14): ['a0']
+(28, 42): ['a0']
+(29, 32): ['a0']
+(30, 31): ['a0']
+(31, 8): ['a0']
+(32, 33): ['a1']
+(33, 34): ['a0']
+(34, 35): ['a1']
+(35, 1): ['a0']
+(36, 37): ['a0']
+(37, 11): ['a0']
+(38, 4): ['a0']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_4.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_4.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_4.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_5.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 14, 17, 0, 0, 0, 0, 0, 0]
+
+places= [[6], [], [3], [39], [11], [16], [5], [4], [7], [26], [9], [29], [27], [30], [13], [14], [15], [1], [20], [18], [19], [22], [23], [28], [21], [24], [25], [33], [17], [0], [38], [47], [42], [32], [10], [34], [35], [36], [44], [8], [2], [40], [41], [31], [43], [37], [45], [46], [12], [48]]
+transitions= [[33], [10], [6], [22], [8], [44], [41], [35], [19], [3], [36], [49], [15], [46], [14], [12], [47], [20], [1], [26], [25], [32], [23], [24], [21], [18], [37], [42], [29], [30], [31], [38], [13], [34], [5], [11], [27], [4], [39], [40], [7], [28], [43], [2], [45], [9], [17], [48], [16]] 
+
+
+--- ptarcs (size=49) ---
+(0, 6): ['a1']
+(2, 3): ['a0']
+(3, 39): ['a0']
+(4, 11): ['a0']
+(5, 16): ['a1']
+(6, 5): ['a0']
+(7, 4): ['a1']
+(8, 7): ['a1']
+(9, 26): ['a0']
+(10, 9): ['a0']
+(11, 29): ['a0']
+(12, 27): ['a1']
+(13, 30): ['a0']
+(14, 13): ['a1']
+(15, 14): ['a0']
+(16, 15): ['a1']
+(17, 1): ['a0']
+(18, 20): ['a1']
+(19, 18): ['a0']
+(20, 19): ['a0']
+(21, 22): ['a1']
+(22, 23): ['a0']
+(23, 28): ['a1']
+(24, 21): ['a0']
+(25, 24): ['a1']
+(26, 25): ['a0']
+(27, 33): ['a0']
+(28, 17): ['a0']
+(29, 0): ['a0']
+(30, 38): ['a0']
+(31, 47): ['a0']
+(32, 42): ['a0']
+(33, 32): ['a0']
+(34, 10): ['a1']
+(35, 34): ['a1']
+(36, 35): ['a1']
+(37, 36): ['a0']
+(38, 44): ['a0']
+(39, 8): ['a0']
+(40, 2): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 33): ['a0']
+(1, 10): ['a0']
+(2, 6): ['a0']
+(3, 22): ['a0']
+(4, 8): ['a1']
+(5, 44): ['a0']
+(6, 41): ['a1']
+(7, 35): ['a1']
+(8, 19): ['a0']
+(9, 3): ['a0']
+(10, 36): ['a1']
+(11, 49): ['a0']
+(12, 15): ['a0']
+(13, 46): ['a1']
+(14, 14): ['a0']
+(15, 12): ['a1']
+(16, 47): ['a1']
+(17, 20): ['a0']
+(18, 1): ['a0']
+(19, 26): ['a0']
+(20, 25): ['a1']
+(21, 32): ['a0']
+(22, 23): ['a1']
+(23, 24): ['a0']
+(24, 21): ['a1']
+(25, 18): ['a0']
+(26, 37): ['a0']
+(27, 42): ['a1']
+(28, 29): ['a1']
+(29, 30): ['a0']
+(30, 31): ['a0']
+(31, 38): ['a0']
+(32, 13): ['a0']
+(33, 34): ['a0']
+(34, 5): ['a1']
+(35, 11): ['a1']
+(36, 27): ['a0']
+(37, 4): ['a0']
+(38, 39): ['a0']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_5.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_5.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_5.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_6.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[21, 11, 16, 0, 0, 0, 0, 0, 0]
+
+places= [[6], [], [2], [27], [22], [28], [5], [33], [29], [8], [9], [41], [11], [20], [13], [18], [14], [16], [17], [15], [19], [21], [12], [44], [23], [24], [25], [1], [26], [32], [34], [30], [31], [4], [10], [38], [35], [36], [37], [7], [39], [48], [3], [42], [43], [0], [45], [46], [47], [40]]
+transitions= [[18], [12], [3], [25], [17], [4], [31], [1], [10], [26], [46], [37], [44], [2], [5], [16], [6], [38], [19], [43], [32], [24], [23], [22], [40], [7], [27], [28], [29], [30], [9], [21], [47], [34], [35], [8], [36], [20], [39], [15], [11], [42], [48], [14], [45], [41], [33], [13], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 6): ['a1']
+(2, 2): ['a1']
+(3, 27): ['a1']
+(4, 22): ['a1']
+(5, 28): ['a0']
+(6, 5): ['a1']
+(7, 33): ['a0']
+(8, 29): ['a0']
+(9, 8): ['a0']
+(10, 9): ['a0']
+(11, 41): ['a1']
+(12, 11): ['a0']
+(13, 20): ['a0']
+(14, 13): ['a0']
+(15, 18): ['a0']
+(16, 14): ['a0']
+(17, 16): ['a0']
+(18, 17): ['a0']
+(19, 15): ['a0']
+(20, 19): ['a0']
+(21, 21): ['a1']
+(22, 12): ['a0']
+(23, 44): ['a1']
+(24, 23): ['a1']
+(25, 24): ['a0']
+(26, 25): ['a0']
+(27, 1): ['a0']
+(28, 26): ['a0']
+(29, 32): ['a0']
+(30, 34): ['a0']
+(31, 30): ['a1']
+(32, 31): ['a0']
+(33, 4): ['a0']
+(34, 10): ['a0']
+(35, 38): ['a0']
+(36, 35): ['a1']
+(37, 36): ['a0']
+(38, 37): ['a0']
+(39, 7): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 18): ['a0']
+(1, 12): ['a0']
+(2, 3): ['a1']
+(3, 25): ['a0']
+(4, 17): ['a0']
+(5, 4): ['a1']
+(6, 31): ['a1']
+(7, 1): ['a1']
+(8, 10): ['a0']
+(9, 26): ['a0']
+(10, 46): ['a0']
+(11, 37): ['a0']
+(12, 44): ['a0']
+(13, 2): ['a0']
+(14, 5): ['a0']
+(15, 16): ['a0']
+(16, 6): ['a0']
+(17, 38): ['a0']
+(18, 19): ['a0']
+(19, 43): ['a0']
+(20, 32): ['a0']
+(21, 24): ['a1']
+(22, 23): ['a1']
+(23, 22): ['a1']
+(24, 40): ['a0']
+(25, 7): ['a0']
+(26, 27): ['a0']
+(27, 28): ['a1']
+(28, 29): ['a0']
+(29, 30): ['a0']
+(30, 9): ['a1']
+(31, 21): ['a0']
+(32, 47): ['a0']
+(33, 34): ['a0']
+(34, 35): ['a0']
+(35, 8): ['a1']
+(36, 36): ['a0']
+(37, 20): ['a0']
+(38, 39): ['a0']
+(39, 15): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p5: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_6.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_6.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_6.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_7.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[18, 16, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[24], [], [14], [16], [13], [10], [22], [6], [48], [8], [33], [17], [1], [12], [40], [28], [15], [2], [0], [18], [19], [38], [26], [36], [37], [23], [25], [21], [27], [39], [29], [30], [9], [32], [4], [34], [35], [5], [31], [20], [7], [3], [41], [42], [47], [44], [45], [46], [43], [11]]
+transitions= [[20], [44], [7], [9], [13], [31], [2], [46], [33], [19], [16], [12], [6], [14], [15], [11], [17], [35], [30], [4], [26], [21], [47], [24], [25], [5], [36], [10], [29], [28], [22], [32], [3], [34], [18], [27], [37], [43], [42], [40], [41], [45], [38], [1], [39], [8], [23], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 24): ['a1']
+(2, 14): ['a1']
+(3, 16): ['a1']
+(4, 13): ['a0']
+(5, 10): ['a0']
+(6, 22): ['a0']
+(7, 6): ['a1']
+(8, 48): ['a0']
+(9, 8): ['a1']
+(10, 33): ['a1']
+(11, 17): ['a0']
+(12, 1): ['a0']
+(13, 12): ['a0']
+(14, 40): ['a0']
+(15, 28): ['a1']
+(16, 15): ['a0']
+(17, 2): ['a1']
+(18, 0): ['a0']
+(19, 18): ['a1']
+(20, 19): ['a0']
+(21, 38): ['a0']
+(22, 26): ['a1']
+(23, 36): ['a0']
+(24, 37): ['a0']
+(25, 23): ['a0']
+(26, 25): ['a1']
+(27, 21): ['a0']
+(28, 27): ['a1']
+(29, 39): ['a1']
+(30, 29): ['a1']
+(31, 30): ['a1']
+(32, 9): ['a1']
+(33, 32): ['a1']
+(34, 4): ['a0']
+(35, 34): ['a0']
+(36, 35): ['a1']
+(37, 5): ['a1']
+(38, 31): ['a1']
+(39, 20): ['a1']
+(40, 7): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 20): ['a0']
+(1, 44): ['a0']
+(2, 7): ['a1']
+(3, 9): ['a1']
+(4, 13): ['a0']
+(5, 31): ['a1']
+(6, 2): ['a1']
+(7, 46): ['a0']
+(8, 33): ['a1']
+(9, 19): ['a1']
+(10, 16): ['a0']
+(11, 12): ['a0']
+(12, 6): ['a0']
+(13, 14): ['a0']
+(14, 15): ['a1']
+(15, 11): ['a0']
+(16, 17): ['a1']
+(17, 35): ['a0']
+(18, 30): ['a1']
+(19, 4): ['a0']
+(20, 26): ['a1']
+(21, 21): ['a0']
+(22, 47): ['a0']
+(23, 24): ['a0']
+(24, 25): ['a1']
+(25, 5): ['a1']
+(26, 36): ['a1']
+(27, 10): ['a1']
+(28, 29): ['a1']
+(29, 28): ['a1']
+(30, 22): ['a1']
+(31, 32): ['a1']
+(32, 3): ['a1']
+(33, 34): ['a1']
+(34, 18): ['a0']
+(35, 27): ['a1']
+(36, 37): ['a0']
+(37, 43): ['a0']
+(38, 42): ['a0']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p4: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_7.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_7.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_7.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_8.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[21, 12, 15, 0, 0, 0, 0, 0, 0]
+
+places= [[36], [], [11], [40], [4], [20], [32], [31], [7], [8], [17], [10], [6], [12], [45], [14], [46], [16], [9], [18], [19], [0], [21], [24], [23], [22], [25], [26], [27], [28], [38], [30], [1], [35], [33], [34], [29], [5], [37], [3], [39], [41], [2], [42], [43], [15], [13], [44], [47], [48]]
+transitions= [[17], [29], [28], [49], [14], [40], [26], [35], [15], [13], [22], [12], [2], [27], [11], [4], [31], [18], [44], [43], [38], [8], [48], [6], [25], [19], [5], [10], [9], [30], [3], [32], [33], [16], [1], [36], [37], [23], [39], [20], [41], [42], [24], [7], [45], [46], [47], [21], [34]] 
+
+
+--- ptarcs (size=49) ---
+(0, 36): ['a0']
+(2, 11): ['a0']
+(3, 40): ['a0']
+(4, 4): ['a0']
+(5, 20): ['a0']
+(6, 32): ['a0']
+(7, 31): ['a0']
+(8, 7): ['a1']
+(9, 8): ['a1']
+(10, 17): ['a0']
+(11, 10): ['a0']
+(12, 6): ['a0']
+(13, 12): ['a1']
+(14, 45): ['a0']
+(15, 14): ['a1']
+(16, 46): ['a1']
+(17, 16): ['a0']
+(18, 9): ['a1']
+(19, 18): ['a1']
+(20, 19): ['a0']
+(21, 0): ['a0']
+(22, 21): ['a0']
+(23, 24): ['a1']
+(24, 23): ['a0']
+(25, 22): ['a1']
+(26, 25): ['a0']
+(27, 26): ['a0']
+(28, 27): ['a1']
+(29, 28): ['a1']
+(30, 38): ['a0']
+(31, 30): ['a0']
+(32, 1): ['a1']
+(33, 35): ['a0']
+(34, 33): ['a1']
+(35, 34): ['a1']
+(36, 29): ['a0']
+(37, 5): ['a0']
+(38, 37): ['a0']
+(39, 3): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 17): ['a0']
+(1, 29): ['a1']
+(2, 28): ['a1']
+(3, 49): ['a1']
+(4, 14): ['a0']
+(5, 40): ['a0']
+(6, 26): ['a0']
+(7, 35): ['a1']
+(8, 15): ['a1']
+(9, 13): ['a1']
+(10, 22): ['a0']
+(11, 12): ['a0']
+(12, 2): ['a1']
+(13, 27): ['a0']
+(14, 11): ['a1']
+(15, 4): ['a1']
+(16, 31): ['a0']
+(17, 18): ['a0']
+(18, 44): ['a1']
+(19, 43): ['a0']
+(20, 38): ['a0']
+(21, 8): ['a0']
+(22, 48): ['a1']
+(23, 6): ['a0']
+(24, 25): ['a1']
+(25, 19): ['a0']
+(26, 5): ['a0']
+(27, 10): ['a1']
+(28, 9): ['a1']
+(29, 30): ['a0']
+(30, 3): ['a0']
+(31, 32): ['a0']
+(32, 33): ['a0']
+(33, 16): ['a1']
+(34, 1): ['a1']
+(35, 36): ['a0']
+(36, 37): ['a0']
+(37, 23): ['a0']
+(38, 39): ['a0']
+(39, 20): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p8: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_8.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_8.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_8.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_9.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[13, 13, 22, 0, 0, 0, 0, 0, 0]
+
+places= [[18], [], [14], [22], [48], [44], [28], [6], [26], [8], [9], [15], [3], [47], [16], [5], [1], [13], [17], [31], [19], [20], [25], [2], [42], [24], [21], [7], [27], [12], [32], [30], [4], [29], [33], [34], [35], [36], [37], [38], [39], [40], [0], [23], [43], [41], [45], [46], [10], [11]]
+transitions= [[36], [30], [40], [35], [41], [14], [1], [10], [25], [2], [37], [20], [34], [22], [24], [18], [17], [39], [28], [12], [38], [6], [23], [15], [5], [26], [44], [19], [29], [31], [3], [32], [33], [13], [8], [21], [46], [4], [16], [7], [47], [42], [43], [27], [45], [11], [9], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 18): ['a1']
+(2, 14): ['a0']
+(3, 22): ['a1']
+(4, 48): ['a1']
+(5, 44): ['a1']
+(6, 28): ['a0']
+(7, 6): ['a1']
+(8, 26): ['a1']
+(9, 8): ['a1']
+(10, 9): ['a0']
+(11, 15): ['a1']
+(12, 3): ['a1']
+(13, 47): ['a1']
+(14, 16): ['a1']
+(15, 5): ['a1']
+(16, 1): ['a0']
+(17, 13): ['a1']
+(18, 17): ['a1']
+(19, 31): ['a1']
+(20, 19): ['a1']
+(21, 20): ['a1']
+(22, 25): ['a1']
+(23, 2): ['a0']
+(24, 42): ['a0']
+(25, 24): ['a1']
+(26, 21): ['a0']
+(27, 7): ['a0']
+(28, 27): ['a1']
+(29, 12): ['a1']
+(30, 32): ['a0']
+(31, 30): ['a0']
+(32, 4): ['a1']
+(33, 29): ['a0']
+(34, 33): ['a1']
+(35, 34): ['a1']
+(36, 35): ['a1']
+(37, 36): ['a0']
+(38, 37): ['a1']
+(39, 38): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 36): ['a1']
+(1, 30): ['a0']
+(2, 40): ['a0']
+(3, 35): ['a1']
+(4, 41): ['a1']
+(5, 14): ['a1']
+(6, 1): ['a1']
+(7, 10): ['a0']
+(8, 25): ['a1']
+(9, 2): ['a0']
+(10, 37): ['a0']
+(11, 20): ['a1']
+(12, 34): ['a1']
+(13, 22): ['a1']
+(14, 24): ['a0']
+(15, 18): ['a1']
+(16, 17): ['a1']
+(17, 39): ['a1']
+(18, 28): ['a1']
+(19, 12): ['a1']
+(20, 38): ['a1']
+(21, 6): ['a0']
+(22, 23): ['a1']
+(23, 15): ['a1']
+(24, 5): ['a1']
+(25, 26): ['a1']
+(26, 44): ['a1']
+(27, 19): ['a1']
+(28, 29): ['a0']
+(29, 31): ['a0']
+(30, 3): ['a0']
+(31, 32): ['a1']
+(32, 33): ['a0']
+(33, 13): ['a1']
+(34, 8): ['a1']
+(35, 21): ['a1']
+(36, 46): ['a0']
+(37, 4): ['a1']
+(38, 16): ['a1']
+(39, 7): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_9.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_9.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_9.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_10.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[19, 16, 13, 0, 0, 0, 0, 0, 0]
+
+places= [[3], [], [29], [37], [9], [20], [5], [7], [32], [26], [19], [10], [44], [31], [18], [0], [15], [40], [17], [13], [1], [2], [21], [24], [23], [6], [28], [8], [27], [47], [25], [30], [42], [14], [33], [34], [35], [36], [4], [38], [39], [16], [41], [12], [43], [11], [45], [46], [22], [48]]
+transitions= [[13], [36], [14], [6], [5], [18], [40], [16], [22], [34], [8], [17], [46], [37], [28], [11], [35], [24], [19], [20], [21], [7], [23], [4], [25], [26], [27], [31], [29], [30], [15], [32], [33], [42], [1], [3], [2], [44], [9], [39], [41], [49], [43], [38], [47], [12], [45], [48], [10]] 
+
+
+--- ptarcs (size=49) ---
+(0, 3): ['a1']
+(2, 29): ['a0']
+(3, 37): ['a0']
+(4, 9): ['a0']
+(5, 20): ['a1']
+(6, 5): ['a1']
+(7, 7): ['a1']
+(8, 32): ['a1']
+(9, 26): ['a1']
+(10, 19): ['a1']
+(11, 10): ['a1']
+(12, 44): ['a0']
+(13, 31): ['a1']
+(14, 18): ['a0']
+(15, 0): ['a1']
+(16, 15): ['a1']
+(17, 40): ['a1']
+(18, 17): ['a1']
+(19, 13): ['a1']
+(20, 1): ['a0']
+(21, 2): ['a0']
+(22, 21): ['a1']
+(23, 24): ['a1']
+(24, 23): ['a1']
+(25, 6): ['a1']
+(26, 28): ['a0']
+(27, 8): ['a1']
+(28, 27): ['a1']
+(29, 47): ['a0']
+(30, 25): ['a0']
+(31, 30): ['a1']
+(32, 42): ['a1']
+(33, 14): ['a1']
+(34, 33): ['a0']
+(35, 34): ['a1']
+(36, 35): ['a0']
+(37, 36): ['a1']
+(38, 4): ['a1']
+(39, 38): ['a1']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 13): ['a1']
+(1, 36): ['a0']
+(2, 14): ['a0']
+(3, 6): ['a1']
+(4, 5): ['a1']
+(5, 18): ['a1']
+(6, 40): ['a1']
+(7, 16): ['a1']
+(8, 22): ['a1']
+(9, 34): ['a0']
+(10, 8): ['a1']
+(11, 17): ['a1']
+(12, 46): ['a1']
+(13, 37): ['a1']
+(14, 28): ['a1']
+(15, 11): ['a1']
+(16, 35): ['a1']
+(17, 24): ['a1']
+(18, 19): ['a0']
+(19, 20): ['a1']
+(20, 21): ['a1']
+(21, 7): ['a1']
+(22, 23): ['a1']
+(23, 4): ['a1']
+(24, 25): ['a1']
+(25, 26): ['a0']
+(26, 27): ['a1']
+(27, 31): ['a1']
+(28, 29): ['a0']
+(29, 30): ['a0']
+(30, 15): ['a1']
+(31, 32): ['a1']
+(32, 33): ['a1']
+(33, 42): ['a0']
+(34, 1): ['a1']
+(35, 3): ['a0']
+(36, 2): ['a1']
+(37, 44): ['a0']
+(38, 9): ['a1']
+(39, 39): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_10.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_10.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_10.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_11.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 22, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[25], [], [18], [5], [7], [14], [0], [2], [3], [30], [17], [32], [19], [34], [20], [16], [8], [4], [1], [6], [11], [45], [21], [39], [23], [35], [40], [36], [27], [28], [29], [15], [41], [24], [33], [44], [13], [26], [37], [38], [22], [9], [31], [42], [43], [12], [10], [46], [47], [48]]
+transitions= [[12], [5], [44], [2], [32], [6], [30], [24], [1], [39], [23], [49], [47], [29], [15], [22], [17], [48], [19], [20], [21], [43], [9], [8], [25], [26], [18], [11], [14], [7], [34], [4], [33], [31], [35], [36], [37], [10], [38], [40], [41], [42], [16], [13], [45], [46], [3], [27], [28]] 
+
+
+--- ptarcs (size=49) ---
+(0, 25): ['a0']
+(2, 18): ['a1']
+(3, 5): ['a1']
+(4, 7): ['a1']
+(5, 14): ['a0']
+(6, 0): ['a0']
+(7, 2): ['a0']
+(8, 3): ['a1']
+(9, 30): ['a0']
+(10, 17): ['a0']
+(11, 32): ['a1']
+(12, 19): ['a0']
+(13, 34): ['a1']
+(14, 20): ['a1']
+(15, 16): ['a0']
+(16, 8): ['a1']
+(17, 4): ['a0']
+(18, 1): ['a0']
+(19, 6): ['a1']
+(20, 11): ['a1']
+(21, 45): ['a1']
+(22, 21): ['a1']
+(23, 39): ['a1']
+(24, 23): ['a1']
+(25, 35): ['a0']
+(26, 40): ['a0']
+(27, 36): ['a0']
+(28, 27): ['a1']
+(29, 28): ['a1']
+(30, 29): ['a1']
+(31, 15): ['a1']
+(32, 41): ['a0']
+(33, 24): ['a0']
+(34, 33): ['a0']
+(35, 44): ['a1']
+(36, 13): ['a1']
+(37, 26): ['a0']
+(38, 37): ['a1']
+(39, 38): ['a0']
+(40, 22): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 12): ['a0']
+(1, 5): ['a0']
+(2, 44): ['a0']
+(3, 2): ['a1']
+(4, 32): ['a0']
+(5, 6): ['a1']
+(6, 30): ['a1']
+(7, 24): ['a1']
+(8, 1): ['a1']
+(9, 39): ['a0']
+(10, 23): ['a1']
+(11, 49): ['a1']
+(12, 47): ['a0']
+(13, 29): ['a1']
+(14, 15): ['a0']
+(15, 22): ['a1']
+(16, 17): ['a0']
+(17, 48): ['a0']
+(18, 19): ['a1']
+(19, 20): ['a0']
+(20, 21): ['a1']
+(21, 43): ['a1']
+(22, 9): ['a0']
+(23, 8): ['a1']
+(24, 25): ['a0']
+(25, 26): ['a0']
+(26, 18): ['a0']
+(27, 11): ['a1']
+(28, 14): ['a1']
+(29, 7): ['a1']
+(30, 34): ['a0']
+(31, 4): ['a1']
+(32, 33): ['a1']
+(33, 31): ['a0']
+(34, 35): ['a1']
+(35, 36): ['a0']
+(36, 37): ['a0']
+(37, 10): ['a1']
+(38, 38): ['a0']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_11.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_11.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_11.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_12.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[13, 16, 19, 0, 0, 0, 0, 0, 0]
+
+places= [[18], [], [45], [8], [22], [21], [7], [6], [43], [14], [9], [10], [2], [27], [39], [1], [35], [16], [26], [17], [19], [34], [40], [3], [13], [20], [25], [4], [12], [28], [36], [30], [31], [32], [33], [24], [15], [47], [37], [38], [29], [23], [41], [42], [5], [44], [11], [46], [0], [48]]
+transitions= [[33], [42], [13], [17], [6], [29], [26], [8], [10], [9], [34], [12], [4], [47], [15], [2], [7], [32], [19], [16], [38], [39], [23], [24], [25], [3], [27], [28], [5], [30], [45], [18], [11], [20], [35], [36], [37], [43], [22], [40], [41], [31], [49], [44], [1], [46], [21], [48], [14]] 
+
+
+--- ptarcs (size=49) ---
+(0, 18): ['a1']
+(2, 45): ['a1']
+(3, 8): ['a0']
+(4, 22): ['a0']
+(5, 21): ['a1']
+(6, 7): ['a1']
+(7, 6): ['a1']
+(8, 43): ['a1']
+(9, 14): ['a0']
+(10, 9): ['a0']
+(11, 10): ['a1']
+(12, 2): ['a0']
+(13, 27): ['a0']
+(14, 39): ['a1']
+(15, 1): ['a1']
+(16, 35): ['a0']
+(17, 16): ['a0']
+(18, 26): ['a0']
+(19, 17): ['a1']
+(20, 19): ['a0']
+(21, 34): ['a0']
+(22, 40): ['a1']
+(23, 3): ['a0']
+(24, 13): ['a0']
+(25, 20): ['a1']
+(26, 25): ['a1']
+(27, 4): ['a1']
+(28, 12): ['a0']
+(29, 28): ['a1']
+(30, 36): ['a1']
+(31, 30): ['a1']
+(32, 31): ['a1']
+(33, 32): ['a0']
+(34, 33): ['a1']
+(35, 24): ['a1']
+(36, 15): ['a1']
+(37, 47): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a1']
+(40, 29): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 33): ['a0']
+(1, 42): ['a1']
+(2, 13): ['a0']
+(3, 17): ['a0']
+(4, 6): ['a1']
+(5, 29): ['a1']
+(6, 26): ['a1']
+(7, 8): ['a1']
+(8, 10): ['a0']
+(9, 9): ['a0']
+(10, 34): ['a1']
+(11, 12): ['a1']
+(12, 4): ['a0']
+(13, 47): ['a0']
+(14, 15): ['a0']
+(15, 2): ['a1']
+(16, 7): ['a0']
+(17, 32): ['a1']
+(18, 19): ['a1']
+(19, 16): ['a0']
+(20, 38): ['a1']
+(21, 39): ['a1']
+(22, 23): ['a0']
+(23, 24): ['a1']
+(24, 25): ['a1']
+(25, 3): ['a1']
+(26, 27): ['a0']
+(27, 28): ['a0']
+(28, 5): ['a1']
+(29, 30): ['a1']
+(30, 45): ['a1']
+(31, 18): ['a1']
+(32, 11): ['a0']
+(33, 20): ['a1']
+(34, 35): ['a0']
+(35, 36): ['a0']
+(36, 37): ['a1']
+(37, 43): ['a1']
+(38, 22): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p3: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_12.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_12.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_12.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_13.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 19, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[4], [], [19], [9], [7], [8], [39], [26], [3], [2], [12], [45], [33], [1], [13], [35], [15], [30], [40], [18], [37], [48], [24], [22], [23], [21], [25], [31], [34], [42], [29], [16], [6], [32], [41], [14], [20], [36], [5], [38], [0], [17], [11], [28], [46], [44], [10], [43], [47], [27]]
+transitions= [[37], [4], [7], [12], [33], [14], [24], [11], [9], [26], [19], [23], [13], [6], [44], [39], [3], [29], [8], [45], [30], [15], [2], [17], [25], [10], [27], [28], [22], [48], [31], [32], [16], [34], [35], [36], [18], [38], [5], [40], [41], [42], [43], [1], [20], [46], [47], [21], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 4): ['a1']
+(2, 19): ['a0']
+(3, 9): ['a1']
+(4, 7): ['a0']
+(5, 8): ['a0']
+(6, 39): ['a1']
+(7, 26): ['a1']
+(8, 3): ['a1']
+(9, 2): ['a1']
+(10, 12): ['a0']
+(11, 45): ['a0']
+(12, 33): ['a1']
+(13, 1): ['a0']
+(14, 13): ['a1']
+(15, 35): ['a0']
+(16, 15): ['a1']
+(17, 30): ['a0']
+(18, 40): ['a1']
+(19, 18): ['a1']
+(20, 37): ['a1']
+(21, 48): ['a1']
+(22, 24): ['a0']
+(23, 22): ['a0']
+(24, 23): ['a0']
+(25, 21): ['a0']
+(26, 25): ['a1']
+(27, 31): ['a1']
+(28, 34): ['a1']
+(29, 42): ['a0']
+(30, 29): ['a1']
+(31, 16): ['a1']
+(32, 6): ['a0']
+(33, 32): ['a1']
+(34, 41): ['a1']
+(35, 14): ['a1']
+(36, 20): ['a1']
+(37, 36): ['a1']
+(38, 5): ['a1']
+(39, 38): ['a1']
+(40, 0): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 37): ['a1']
+(1, 4): ['a0']
+(2, 7): ['a1']
+(3, 12): ['a1']
+(4, 33): ['a1']
+(5, 14): ['a1']
+(6, 24): ['a0']
+(7, 11): ['a0']
+(8, 9): ['a0']
+(9, 26): ['a1']
+(10, 19): ['a1']
+(11, 23): ['a0']
+(12, 13): ['a0']
+(13, 6): ['a1']
+(14, 44): ['a1']
+(15, 39): ['a1']
+(16, 3): ['a1']
+(17, 29): ['a0']
+(18, 8): ['a1']
+(19, 45): ['a0']
+(20, 30): ['a1']
+(21, 15): ['a0']
+(22, 2): ['a0']
+(23, 17): ['a0']
+(24, 25): ['a0']
+(25, 10): ['a1']
+(26, 27): ['a1']
+(27, 28): ['a1']
+(28, 22): ['a1']
+(29, 48): ['a1']
+(30, 31): ['a0']
+(31, 32): ['a1']
+(32, 16): ['a1']
+(33, 34): ['a1']
+(34, 35): ['a1']
+(35, 36): ['a0']
+(36, 18): ['a1']
+(37, 38): ['a1']
+(38, 5): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_13.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_13.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_13.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_14.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[9, 23, 16, 0, 0, 0, 0, 0, 0]
+
+places= [[23], [], [36], [42], [15], [43], [11], [6], [7], [31], [14], [33], [5], [12], [41], [4], [19], [35], [27], [37], [30], [20], [22], [32], [21], [24], [47], [46], [17], [40], [29], [3], [0], [9], [10], [34], [16], [2], [8], [38], [39], [28], [18], [45], [13], [44], [1], [26], [25], [48]]
+transitions= [[11], [7], [8], [18], [6], [49], [25], [17], [13], [10], [27], [35], [9], [14], [15], [45], [3], [1], [19], [21], [20], [22], [23], [24], [39], [5], [30], [28], [40], [29], [31], [32], [33], [34], [12], [36], [37], [38], [4], [2], [41], [42], [43], [44], [16], [46], [47], [48], [26]] 
+
+
+--- ptarcs (size=49) ---
+(0, 23): ['a1']
+(2, 36): ['a0']
+(3, 42): ['a0']
+(4, 15): ['a0']
+(5, 43): ['a0']
+(6, 11): ['a0']
+(7, 6): ['a0']
+(8, 7): ['a1']
+(9, 31): ['a0']
+(10, 14): ['a1']
+(11, 33): ['a0']
+(12, 5): ['a1']
+(13, 12): ['a0']
+(14, 41): ['a0']
+(15, 4): ['a0']
+(16, 19): ['a0']
+(17, 35): ['a1']
+(18, 27): ['a1']
+(19, 37): ['a1']
+(20, 30): ['a0']
+(21, 20): ['a0']
+(22, 22): ['a1']
+(23, 32): ['a1']
+(24, 21): ['a1']
+(25, 24): ['a0']
+(26, 47): ['a1']
+(27, 46): ['a0']
+(28, 17): ['a0']
+(29, 40): ['a0']
+(30, 29): ['a0']
+(31, 3): ['a1']
+(32, 0): ['a0']
+(33, 9): ['a1']
+(34, 10): ['a0']
+(35, 34): ['a0']
+(36, 16): ['a0']
+(37, 2): ['a1']
+(38, 8): ['a0']
+(39, 38): ['a0']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 11): ['a0']
+(1, 7): ['a0']
+(2, 8): ['a1']
+(3, 18): ['a1']
+(4, 6): ['a0']
+(5, 49): ['a1']
+(6, 25): ['a0']
+(7, 17): ['a1']
+(8, 13): ['a0']
+(9, 10): ['a1']
+(10, 27): ['a0']
+(11, 35): ['a0']
+(12, 9): ['a0']
+(13, 14): ['a0']
+(14, 15): ['a1']
+(15, 45): ['a0']
+(16, 3): ['a0']
+(17, 1): ['a0']
+(18, 19): ['a1']
+(19, 21): ['a0']
+(20, 20): ['a0']
+(21, 22): ['a1']
+(22, 23): ['a1']
+(23, 24): ['a1']
+(24, 39): ['a0']
+(25, 5): ['a0']
+(26, 30): ['a0']
+(27, 28): ['a1']
+(28, 40): ['a1']
+(29, 29): ['a0']
+(30, 31): ['a0']
+(31, 32): ['a0']
+(32, 33): ['a1']
+(33, 34): ['a0']
+(34, 12): ['a0']
+(35, 36): ['a1']
+(36, 37): ['a0']
+(37, 38): ['a1']
+(38, 4): ['a0']
+(39, 2): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_14.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_14.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_14.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_15.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[20, 17, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[5], [], [15], [17], [1], [10], [37], [11], [7], [8], [9], [4], [6], [12], [43], [28], [48], [35], [16], [31], [19], [20], [22], [21], [46], [24], [27], [26], [34], [14], [29], [30], [18], [23], [33], [41], [2], [0], [3], [38], [32], [40], [25], [42], [13], [44], [45], [39], [47], [36]]
+transitions= [[46], [31], [39], [7], [22], [27], [8], [9], [4], [20], [11], [13], [12], [10], [3], [21], [41], [25], [34], [15], [19], [2], [23], [1], [43], [5], [6], [28], [29], [16], [26], [48], [33], [30], [35], [36], [37], [38], [45], [40], [17], [42], [18], [44], [24], [14], [47], [32], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 5): ['a0']
+(2, 15): ['a1']
+(3, 17): ['a1']
+(4, 1): ['a1']
+(5, 10): ['a1']
+(6, 37): ['a0']
+(7, 11): ['a0']
+(8, 7): ['a0']
+(9, 8): ['a0']
+(10, 9): ['a0']
+(11, 4): ['a0']
+(12, 6): ['a0']
+(13, 12): ['a0']
+(14, 43): ['a0']
+(15, 28): ['a0']
+(16, 48): ['a0']
+(17, 35): ['a0']
+(18, 16): ['a1']
+(19, 31): ['a1']
+(20, 19): ['a0']
+(21, 20): ['a1']
+(22, 22): ['a0']
+(23, 21): ['a1']
+(24, 46): ['a1']
+(25, 24): ['a1']
+(26, 27): ['a0']
+(27, 26): ['a0']
+(28, 34): ['a0']
+(29, 14): ['a1']
+(30, 29): ['a0']
+(31, 30): ['a1']
+(32, 18): ['a1']
+(33, 23): ['a1']
+(34, 33): ['a1']
+(35, 41): ['a0']
+(36, 2): ['a1']
+(37, 0): ['a0']
+(38, 3): ['a0']
+(39, 38): ['a1']
+(40, 32): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 46): ['a0']
+(1, 31): ['a1']
+(2, 39): ['a1']
+(3, 7): ['a0']
+(4, 22): ['a0']
+(5, 27): ['a0']
+(6, 8): ['a0']
+(7, 9): ['a0']
+(8, 4): ['a0']
+(9, 20): ['a0']
+(10, 11): ['a1']
+(11, 13): ['a0']
+(12, 12): ['a0']
+(13, 10): ['a0']
+(14, 3): ['a1']
+(15, 21): ['a1']
+(16, 41): ['a1']
+(17, 25): ['a1']
+(18, 34): ['a1']
+(19, 15): ['a0']
+(20, 19): ['a1']
+(21, 2): ['a1']
+(22, 23): ['a0']
+(23, 1): ['a1']
+(24, 43): ['a1']
+(25, 5): ['a0']
+(26, 6): ['a0']
+(27, 28): ['a0']
+(28, 29): ['a0']
+(29, 16): ['a0']
+(30, 26): ['a1']
+(31, 48): ['a1']
+(32, 33): ['a1']
+(33, 30): ['a1']
+(34, 35): ['a0']
+(35, 36): ['a0']
+(36, 37): ['a1']
+(37, 38): ['a0']
+(38, 45): ['a1']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_15.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_15.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_15.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_16.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[19, 15, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[24], [], [10], [32], [33], [14], [2], [6], [13], [8], [12], [5], [11], [25], [7], [9], [15], [16], [17], [18], [19], [20], [29], [22], [27], [34], [1], [26], [46], [28], [3], [30], [31], [0], [21], [4], [42], [36], [37], [38], [39], [40], [41], [35], [43], [23], [45], [44], [47], [48]]
+transitions= [[27], [31], [29], [46], [40], [48], [24], [37], [16], [10], [11], [18], [13], [14], [15], [20], [21], [2], [32], [3], [23], [22], [6], [5], [38], [26], [41], [28], [19], [30], [49], [9], [42], [34], [35], [44], [4], [25], [1], [7], [39], [36], [43], [33], [45], [12], [47], [17], [8]] 
+
+
+--- ptarcs (size=49) ---
+(0, 24): ['a1']
+(2, 10): ['a1']
+(3, 32): ['a0']
+(4, 33): ['a1']
+(5, 14): ['a1']
+(6, 2): ['a0']
+(7, 6): ['a1']
+(8, 13): ['a0']
+(9, 8): ['a0']
+(10, 12): ['a1']
+(11, 5): ['a0']
+(12, 11): ['a0']
+(13, 25): ['a1']
+(14, 7): ['a1']
+(15, 9): ['a1']
+(16, 15): ['a0']
+(17, 16): ['a1']
+(18, 17): ['a0']
+(19, 18): ['a1']
+(20, 19): ['a0']
+(21, 20): ['a1']
+(22, 29): ['a0']
+(23, 22): ['a1']
+(24, 27): ['a1']
+(25, 34): ['a0']
+(26, 1): ['a0']
+(27, 26): ['a1']
+(28, 46): ['a1']
+(29, 28): ['a0']
+(30, 3): ['a0']
+(31, 30): ['a0']
+(32, 31): ['a1']
+(33, 0): ['a1']
+(34, 21): ['a0']
+(35, 4): ['a1']
+(36, 42): ['a0']
+(37, 36): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a0']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 27): ['a1']
+(1, 31): ['a0']
+(2, 29): ['a0']
+(3, 46): ['a0']
+(4, 40): ['a1']
+(5, 48): ['a0']
+(6, 24): ['a1']
+(7, 37): ['a1']
+(8, 16): ['a0']
+(9, 10): ['a1']
+(10, 11): ['a1']
+(11, 18): ['a0']
+(12, 13): ['a1']
+(13, 14): ['a0']
+(14, 15): ['a1']
+(15, 20): ['a0']
+(16, 21): ['a1']
+(17, 2): ['a0']
+(18, 32): ['a1']
+(19, 3): ['a0']
+(20, 23): ['a1']
+(21, 22): ['a0']
+(22, 6): ['a1']
+(23, 5): ['a0']
+(24, 38): ['a1']
+(25, 26): ['a1']
+(26, 41): ['a1']
+(27, 28): ['a1']
+(28, 19): ['a0']
+(29, 30): ['a0']
+(30, 49): ['a0']
+(31, 9): ['a1']
+(32, 42): ['a0']
+(33, 34): ['a1']
+(34, 35): ['a0']
+(35, 44): ['a1']
+(36, 4): ['a1']
+(37, 25): ['a1']
+(38, 1): ['a0']
+(39, 7): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p3: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_16.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_16.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_16.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_17.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[12, 19, 17, 0, 0, 0, 0, 0, 0]
+
+places= [[9], [], [18], [2], [31], [4], [30], [10], [17], [37], [8], [14], [35], [12], [15], [0], [6], [27], [45], [36], [19], [20], [21], [32], [33], [24], [11], [41], [16], [28], [29], [13], [22], [40], [23], [34], [5], [3], [25], [38], [39], [1], [26], [42], [43], [44], [7], [46], [47], [48]]
+transitions= [[3], [47], [8], [5], [25], [17], [21], [29], [9], [22], [13], [35], [27], [48], [15], [16], [39], [18], [19], [49], [7], [30], [45], [43], [40], [26], [11], [28], [2], [10], [31], [32], [33], [34], [20], [36], [37], [38], [24], [4], [41], [42], [6], [1], [23], [46], [44], [14], [12]] 
+
+
+--- ptarcs (size=49) ---
+(0, 9): ['a1']
+(2, 18): ['a0']
+(3, 2): ['a1']
+(4, 31): ['a0']
+(5, 4): ['a1']
+(6, 30): ['a0']
+(7, 10): ['a1']
+(8, 17): ['a1']
+(9, 37): ['a0']
+(10, 8): ['a0']
+(11, 14): ['a0']
+(12, 35): ['a0']
+(13, 12): ['a1']
+(14, 15): ['a1']
+(15, 0): ['a1']
+(16, 6): ['a0']
+(17, 27): ['a0']
+(18, 45): ['a1']
+(19, 36): ['a0']
+(20, 19): ['a1']
+(21, 20): ['a0']
+(22, 21): ['a1']
+(23, 32): ['a1']
+(24, 33): ['a1']
+(25, 24): ['a1']
+(26, 11): ['a1']
+(27, 41): ['a1']
+(28, 16): ['a1']
+(29, 28): ['a1']
+(30, 29): ['a1']
+(31, 13): ['a0']
+(32, 22): ['a1']
+(33, 40): ['a1']
+(34, 23): ['a0']
+(35, 34): ['a1']
+(36, 5): ['a0']
+(37, 3): ['a1']
+(38, 25): ['a1']
+(39, 38): ['a1']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 3): ['a1']
+(1, 47): ['a1']
+(2, 8): ['a1']
+(3, 5): ['a1']
+(4, 25): ['a1']
+(5, 17): ['a0']
+(6, 21): ['a0']
+(7, 29): ['a1']
+(8, 9): ['a0']
+(9, 22): ['a1']
+(10, 13): ['a1']
+(11, 35): ['a1']
+(12, 27): ['a1']
+(13, 48): ['a0']
+(14, 15): ['a0']
+(15, 16): ['a1']
+(16, 39): ['a1']
+(17, 18): ['a1']
+(18, 19): ['a0']
+(19, 49): ['a1']
+(20, 7): ['a0']
+(21, 30): ['a1']
+(22, 45): ['a1']
+(23, 43): ['a0']
+(24, 40): ['a1']
+(25, 26): ['a1']
+(26, 11): ['a0']
+(27, 28): ['a0']
+(28, 2): ['a1']
+(29, 10): ['a1']
+(30, 31): ['a0']
+(31, 32): ['a0']
+(32, 33): ['a1']
+(33, 34): ['a1']
+(34, 20): ['a1']
+(35, 36): ['a0']
+(36, 37): ['a0']
+(37, 38): ['a0']
+(38, 24): ['a1']
+(39, 4): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_17.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_17.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_17.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_18.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[13, 18, 17, 0, 0, 0, 0, 0, 0]
+
+places= [[11], [], [45], [37], [22], [4], [17], [13], [29], [9], [2], [18], [10], [21], [6], [25], [24], [16], [36], [1], [19], [7], [15], [46], [23], [40], [48], [26], [39], [28], [31], [30], [20], [32], [33], [34], [35], [5], [3], [44], [12], [14], [41], [42], [43], [38], [27], [8], [47], [0]]
+transitions= [[39], [29], [7], [42], [4], [2], [1], [34], [17], [10], [20], [35], [24], [14], [15], [33], [9], [44], [19], [11], [21], [22], [23], [43], [25], [26], [36], [28], [6], [30], [18], [32], [16], [3], [27], [12], [37], [38], [48], [40], [41], [5], [13], [31], [45], [46], [47], [8], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 11): ['a0']
+(2, 45): ['a0']
+(3, 37): ['a0']
+(4, 22): ['a1']
+(5, 4): ['a1']
+(6, 17): ['a0']
+(7, 13): ['a1']
+(8, 29): ['a0']
+(9, 9): ['a1']
+(10, 2): ['a1']
+(11, 18): ['a0']
+(12, 10): ['a1']
+(13, 21): ['a0']
+(14, 6): ['a1']
+(15, 25): ['a1']
+(16, 24): ['a1']
+(17, 16): ['a1']
+(18, 36): ['a1']
+(19, 1): ['a0']
+(20, 19): ['a1']
+(21, 7): ['a0']
+(22, 15): ['a0']
+(23, 46): ['a1']
+(24, 23): ['a1']
+(25, 40): ['a1']
+(26, 48): ['a1']
+(27, 26): ['a0']
+(28, 39): ['a0']
+(29, 28): ['a0']
+(30, 31): ['a0']
+(31, 30): ['a1']
+(32, 20): ['a0']
+(33, 32): ['a0']
+(34, 33): ['a0']
+(35, 34): ['a0']
+(36, 35): ['a0']
+(37, 5): ['a0']
+(38, 3): ['a0']
+(39, 44): ['a1']
+(40, 12): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 39): ['a1']
+(1, 29): ['a0']
+(2, 7): ['a1']
+(3, 42): ['a0']
+(4, 4): ['a1']
+(5, 2): ['a0']
+(6, 1): ['a1']
+(7, 34): ['a0']
+(8, 17): ['a1']
+(9, 10): ['a1']
+(10, 20): ['a1']
+(11, 35): ['a0']
+(12, 24): ['a1']
+(13, 14): ['a1']
+(14, 15): ['a1']
+(15, 33): ['a0']
+(16, 9): ['a1']
+(17, 44): ['a0']
+(18, 19): ['a0']
+(19, 11): ['a1']
+(20, 21): ['a0']
+(21, 22): ['a0']
+(22, 23): ['a1']
+(23, 43): ['a1']
+(24, 25): ['a1']
+(25, 26): ['a1']
+(26, 36): ['a0']
+(27, 28): ['a0']
+(28, 6): ['a0']
+(29, 30): ['a0']
+(30, 18): ['a1']
+(31, 32): ['a0']
+(32, 16): ['a0']
+(33, 3): ['a0']
+(34, 27): ['a0']
+(35, 12): ['a0']
+(36, 37): ['a1']
+(37, 38): ['a0']
+(38, 48): ['a0']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p4: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_18.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_18.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_18.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_19.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 19, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[16], [], [11], [2], [35], [12], [28], [6], [7], [40], [9], [10], [33], [26], [29], [20], [31], [18], [17], [41], [44], [27], [32], [48], [23], [38], [25], [37], [0], [15], [13], [30], [34], [22], [19], [5], [21], [39], [3], [24], [36], [8], [4], [42], [43], [1], [45], [46], [47], [14]]
+transitions= [[11], [1], [10], [8], [7], [14], [18], [26], [43], [2], [9], [48], [44], [24], [15], [16], [17], [5], [19], [46], [21], [22], [37], [4], [12], [6], [27], [28], [29], [30], [25], [32], [33], [34], [35], [47], [23], [38], [39], [40], [41], [42], [3], [13], [45], [20], [36], [31], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 16): ['a1']
+(2, 11): ['a0']
+(3, 2): ['a0']
+(4, 35): ['a1']
+(5, 12): ['a0']
+(6, 28): ['a1']
+(7, 6): ['a0']
+(8, 7): ['a1']
+(9, 40): ['a0']
+(10, 9): ['a0']
+(11, 10): ['a0']
+(12, 33): ['a0']
+(13, 26): ['a1']
+(14, 29): ['a0']
+(15, 20): ['a0']
+(16, 31): ['a0']
+(17, 18): ['a1']
+(18, 17): ['a0']
+(19, 41): ['a1']
+(20, 44): ['a1']
+(21, 27): ['a0']
+(22, 32): ['a0']
+(23, 48): ['a1']
+(24, 23): ['a1']
+(25, 38): ['a1']
+(26, 25): ['a1']
+(27, 37): ['a1']
+(28, 0): ['a0']
+(29, 15): ['a0']
+(30, 13): ['a1']
+(31, 30): ['a1']
+(32, 34): ['a0']
+(33, 22): ['a1']
+(34, 19): ['a1']
+(35, 5): ['a0']
+(36, 21): ['a0']
+(37, 39): ['a1']
+(38, 3): ['a1']
+(39, 24): ['a0']
+(40, 36): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 11): ['a0']
+(1, 1): ['a0']
+(2, 10): ['a0']
+(3, 8): ['a1']
+(4, 7): ['a0']
+(5, 14): ['a0']
+(6, 18): ['a0']
+(7, 26): ['a1']
+(8, 43): ['a1']
+(9, 2): ['a0']
+(10, 9): ['a0']
+(11, 48): ['a0']
+(12, 44): ['a0']
+(13, 24): ['a1']
+(14, 15): ['a0']
+(15, 16): ['a0']
+(16, 17): ['a1']
+(17, 5): ['a0']
+(18, 19): ['a1']
+(19, 46): ['a1']
+(20, 21): ['a0']
+(21, 22): ['a0']
+(22, 37): ['a1']
+(23, 4): ['a1']
+(24, 12): ['a0']
+(25, 6): ['a1']
+(26, 27): ['a1']
+(27, 28): ['a0']
+(28, 29): ['a1']
+(29, 30): ['a0']
+(30, 25): ['a1']
+(31, 32): ['a0']
+(32, 33): ['a0']
+(33, 34): ['a0']
+(34, 35): ['a0']
+(35, 47): ['a1']
+(36, 23): ['a1']
+(37, 38): ['a1']
+(38, 39): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_19.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_19.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_19.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_20.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[19, 18, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[26], [], [34], [30], [18], [47], [36], [6], [7], [13], [9], [14], [12], [44], [8], [10], [15], [1], [33], [3], [19], [5], [21], [27], [32], [35], [25], [20], [22], [28], [29], [16], [31], [23], [17], [2], [24], [11], [37], [38], [39], [40], [0], [42], [43], [4], [45], [46], [41], [48]]
+transitions= [[40], [25], [41], [10], [43], [7], [20], [16], [1], [30], [23], [38], [13], [49], [15], [44], [17], [11], [47], [6], [21], [24], [5], [39], [26], [9], [29], [28], [27], [32], [31], [2], [33], [34], [35], [36], [46], [12], [19], [4], [3], [42], [8], [18], [45], [37], [22], [48], [14]] 
+
+
+--- ptarcs (size=49) ---
+(0, 26): ['a0']
+(2, 34): ['a1']
+(3, 30): ['a1']
+(4, 18): ['a1']
+(5, 47): ['a1']
+(6, 36): ['a0']
+(7, 6): ['a0']
+(8, 7): ['a0']
+(9, 13): ['a0']
+(10, 9): ['a1']
+(11, 14): ['a0']
+(12, 12): ['a0']
+(13, 44): ['a0']
+(14, 8): ['a1']
+(15, 10): ['a1']
+(16, 15): ['a0']
+(17, 1): ['a1']
+(18, 33): ['a1']
+(19, 3): ['a1']
+(20, 19): ['a0']
+(21, 5): ['a0']
+(22, 21): ['a1']
+(23, 27): ['a1']
+(24, 32): ['a1']
+(25, 35): ['a1']
+(26, 25): ['a0']
+(27, 20): ['a0']
+(28, 22): ['a1']
+(29, 28): ['a0']
+(30, 29): ['a1']
+(31, 16): ['a0']
+(32, 31): ['a1']
+(33, 23): ['a1']
+(34, 17): ['a0']
+(35, 2): ['a0']
+(36, 24): ['a0']
+(37, 11): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 40): ['a0']
+(1, 25): ['a1']
+(2, 41): ['a0']
+(3, 10): ['a1']
+(4, 43): ['a1']
+(5, 7): ['a0']
+(6, 20): ['a0']
+(7, 16): ['a0']
+(8, 1): ['a1']
+(9, 30): ['a1']
+(10, 23): ['a1']
+(11, 38): ['a1']
+(12, 13): ['a0']
+(13, 49): ['a0']
+(14, 15): ['a0']
+(15, 44): ['a0']
+(16, 17): ['a0']
+(17, 11): ['a0']
+(18, 47): ['a1']
+(19, 6): ['a0']
+(20, 21): ['a0']
+(21, 24): ['a1']
+(22, 5): ['a1']
+(23, 39): ['a1']
+(24, 26): ['a0']
+(25, 9): ['a0']
+(26, 29): ['a0']
+(27, 28): ['a1']
+(28, 27): ['a0']
+(29, 32): ['a1']
+(30, 31): ['a1']
+(31, 2): ['a1']
+(32, 33): ['a1']
+(33, 34): ['a1']
+(34, 35): ['a1']
+(35, 36): ['a1']
+(36, 46): ['a0']
+(37, 12): ['a1']
+(38, 19): ['a1']
+(39, 4): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_20.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_20.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_20.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_21.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 17, 16, 0, 0, 0, 0, 0, 0]
+
+places= [[7], [], [31], [2], [5], [48], [13], [3], [21], [26], [0], [25], [11], [36], [9], [38], [4], [47], [6], [22], [19], [20], [18], [1], [40], [37], [10], [32], [35], [14], [29], [30], [16], [8], [33], [34], [27], [12], [24], [28], [39], [23], [41], [42], [43], [44], [45], [46], [17], [15]]
+transitions= [[35], [25], [2], [13], [21], [42], [11], [30], [47], [46], [45], [4], [5], [14], [40], [43], [34], [18], [19], [3], [12], [22], [23], [9], [20], [26], [27], [31], [29], [8], [6], [32], [44], [17], [15], [36], [37], [38], [39], [24], [41], [28], [16], [33], [7], [10], [1], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 7): ['a0']
+(2, 31): ['a0']
+(3, 2): ['a0']
+(4, 5): ['a0']
+(5, 48): ['a0']
+(6, 13): ['a0']
+(7, 3): ['a0']
+(8, 21): ['a1']
+(9, 26): ['a1']
+(10, 0): ['a0']
+(11, 25): ['a0']
+(12, 11): ['a0']
+(13, 36): ['a0']
+(14, 9): ['a0']
+(15, 38): ['a0']
+(16, 4): ['a1']
+(17, 47): ['a0']
+(18, 6): ['a0']
+(19, 22): ['a1']
+(20, 19): ['a0']
+(21, 20): ['a1']
+(22, 18): ['a1']
+(23, 1): ['a0']
+(24, 40): ['a0']
+(25, 37): ['a0']
+(26, 10): ['a0']
+(27, 32): ['a1']
+(28, 35): ['a0']
+(29, 14): ['a0']
+(30, 29): ['a0']
+(31, 30): ['a0']
+(32, 16): ['a0']
+(33, 8): ['a1']
+(34, 33): ['a0']
+(35, 34): ['a0']
+(36, 27): ['a0']
+(37, 12): ['a0']
+(38, 24): ['a1']
+(39, 28): ['a0']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 35): ['a0']
+(1, 25): ['a0']
+(2, 2): ['a0']
+(3, 13): ['a0']
+(4, 21): ['a1']
+(5, 42): ['a0']
+(6, 11): ['a0']
+(7, 30): ['a0']
+(8, 47): ['a1']
+(9, 46): ['a0']
+(10, 45): ['a0']
+(11, 4): ['a0']
+(12, 5): ['a0']
+(13, 14): ['a0']
+(14, 40): ['a0']
+(15, 43): ['a1']
+(16, 34): ['a0']
+(17, 18): ['a0']
+(18, 19): ['a1']
+(19, 3): ['a0']
+(20, 12): ['a1']
+(21, 22): ['a1']
+(22, 23): ['a1']
+(23, 9): ['a1']
+(24, 20): ['a1']
+(25, 26): ['a0']
+(26, 27): ['a1']
+(27, 31): ['a0']
+(28, 29): ['a0']
+(29, 8): ['a0']
+(30, 6): ['a0']
+(31, 32): ['a0']
+(32, 44): ['a1']
+(33, 17): ['a0']
+(34, 15): ['a0']
+(35, 36): ['a0']
+(36, 37): ['a0']
+(37, 38): ['a0']
+(38, 39): ['a0']
+(39, 24): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p8: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_21.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_21.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_21.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_22.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[12, 16, 20, 0, 0, 0, 0, 0, 0]
+
+places= [[5], [], [9], [2], [17], [27], [35], [31], [18], [41], [10], [21], [4], [13], [12], [34], [15], [16], [30], [22], [48], [20], [6], [45], [46], [0], [25], [8], [11], [28], [39], [24], [32], [47], [33], [14], [1], [36], [37], [38], [29], [26], [40], [42], [43], [44], [7], [23], [3], [19]]
+transitions= [[34], [29], [30], [5], [13], [24], [15], [1], [20], [10], [37], [16], [17], [14], [26], [12], [4], [18], [39], [8], [2], [22], [23], [6], [38], [7], [43], [28], [3], [21], [45], [32], [33], [9], [35], [36], [11], [25], [19], [40], [41], [42], [27], [31], [44], [46], [47], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 5): ['a1']
+(2, 9): ['a1']
+(3, 2): ['a0']
+(4, 17): ['a0']
+(5, 27): ['a0']
+(6, 35): ['a0']
+(7, 31): ['a1']
+(8, 18): ['a1']
+(9, 41): ['a1']
+(10, 10): ['a1']
+(11, 21): ['a0']
+(12, 4): ['a1']
+(13, 13): ['a1']
+(14, 12): ['a0']
+(15, 34): ['a0']
+(16, 15): ['a1']
+(17, 16): ['a0']
+(18, 30): ['a0']
+(19, 22): ['a1']
+(20, 48): ['a0']
+(21, 20): ['a0']
+(22, 6): ['a0']
+(23, 45): ['a1']
+(24, 46): ['a1']
+(25, 0): ['a1']
+(26, 25): ['a1']
+(27, 8): ['a0']
+(28, 11): ['a1']
+(29, 28): ['a1']
+(30, 39): ['a0']
+(31, 24): ['a1']
+(32, 32): ['a1']
+(33, 47): ['a1']
+(34, 33): ['a1']
+(35, 14): ['a1']
+(36, 1): ['a1']
+(37, 36): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a1']
+(40, 29): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 34): ['a1']
+(1, 29): ['a1']
+(2, 30): ['a0']
+(3, 5): ['a0']
+(4, 13): ['a1']
+(5, 24): ['a1']
+(6, 15): ['a0']
+(7, 1): ['a0']
+(8, 20): ['a0']
+(9, 10): ['a1']
+(10, 37): ['a1']
+(11, 16): ['a1']
+(12, 17): ['a0']
+(13, 14): ['a1']
+(14, 26): ['a1']
+(15, 12): ['a1']
+(16, 4): ['a0']
+(17, 18): ['a0']
+(18, 39): ['a1']
+(19, 8): ['a1']
+(20, 2): ['a0']
+(21, 22): ['a0']
+(22, 23): ['a1']
+(23, 6): ['a0']
+(24, 38): ['a1']
+(25, 7): ['a1']
+(26, 43): ['a0']
+(27, 28): ['a0']
+(28, 3): ['a1']
+(29, 21): ['a1']
+(30, 45): ['a0']
+(31, 32): ['a1']
+(32, 33): ['a1']
+(33, 9): ['a1']
+(34, 35): ['a0']
+(35, 36): ['a0']
+(36, 11): ['a1']
+(37, 25): ['a1']
+(38, 19): ['a1']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p3: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_22.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_22.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_22.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_23.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[19, 11, 18, 0, 0, 0, 0, 0, 0]
+
+places= [[43], [], [25], [3], [18], [15], [40], [6], [0], [46], [9], [10], [29], [12], [13], [14], [7], [33], [34], [2], [19], [24], [21], [26], [23], [20], [4], [8], [27], [28], [11], [16], [31], [32], [37], [39], [35], [36], [30], [38], [17], [5], [41], [42], [22], [44], [45], [1], [47], [48]]
+transitions= [[32], [13], [24], [20], [5], [15], [28], [14], [9], [29], [21], [6], [12], [11], [42], [16], [45], [36], [19], [4], [10], [3], [46], [7], [25], [33], [27], [2], [8], [30], [49], [37], [26], [39], [43], [17], [18], [38], [34], [40], [41], [22], [35], [44], [48], [23], [47], [1], [31]] 
+
+
+--- ptarcs (size=49) ---
+(0, 43): ['a1']
+(2, 25): ['a0']
+(3, 3): ['a0']
+(4, 18): ['a1']
+(5, 15): ['a1']
+(6, 40): ['a1']
+(7, 6): ['a0']
+(8, 0): ['a0']
+(9, 46): ['a1']
+(10, 9): ['a1']
+(11, 10): ['a0']
+(12, 29): ['a0']
+(13, 12): ['a0']
+(14, 13): ['a0']
+(15, 14): ['a0']
+(16, 7): ['a0']
+(17, 33): ['a1']
+(18, 34): ['a1']
+(19, 2): ['a1']
+(20, 19): ['a0']
+(21, 24): ['a0']
+(22, 21): ['a1']
+(23, 26): ['a0']
+(24, 23): ['a1']
+(25, 20): ['a0']
+(26, 4): ['a1']
+(27, 8): ['a1']
+(28, 27): ['a0']
+(29, 28): ['a1']
+(30, 11): ['a1']
+(31, 16): ['a0']
+(32, 31): ['a0']
+(33, 32): ['a0']
+(34, 37): ['a0']
+(35, 39): ['a1']
+(36, 35): ['a0']
+(37, 36): ['a0']
+(38, 30): ['a0']
+(39, 38): ['a1']
+(40, 17): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 32): ['a0']
+(1, 13): ['a0']
+(2, 24): ['a1']
+(3, 20): ['a0']
+(4, 5): ['a1']
+(5, 15): ['a0']
+(6, 28): ['a0']
+(7, 14): ['a0']
+(8, 9): ['a1']
+(9, 29): ['a1']
+(10, 21): ['a0']
+(11, 6): ['a1']
+(12, 12): ['a0']
+(13, 11): ['a0']
+(14, 42): ['a0']
+(15, 16): ['a1']
+(16, 45): ['a0']
+(17, 36): ['a0']
+(18, 19): ['a1']
+(19, 4): ['a0']
+(20, 10): ['a0']
+(21, 3): ['a1']
+(22, 46): ['a0']
+(23, 7): ['a1']
+(24, 25): ['a0']
+(25, 33): ['a0']
+(26, 27): ['a0']
+(27, 2): ['a0']
+(28, 8): ['a1']
+(29, 30): ['a0']
+(30, 49): ['a0']
+(31, 37): ['a0']
+(32, 26): ['a0']
+(33, 39): ['a1']
+(34, 43): ['a1']
+(35, 17): ['a0']
+(36, 18): ['a0']
+(37, 38): ['a0']
+(38, 34): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_23.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_23.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_23.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_24.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 11, 22, 0, 0, 0, 0, 0, 0]
+
+places= [[39], [], [10], [24], [2], [19], [38], [25], [33], [1], [28], [30], [11], [12], [47], [22], [20], [16], [17], [41], [4], [15], [21], [23], [14], [3], [6], [26], [27], [48], [36], [5], [31], [18], [8], [34], [35], [0], [37], [32], [7], [40], [29], [42], [43], [44], [45], [46], [13], [9]]
+transitions= [[36], [46], [44], [38], [14], [18], [1], [8], [22], [6], [16], [9], [15], [47], [2], [41], [28], [10], [19], [20], [21], [12], [23], [24], [25], [45], [4], [35], [29], [32], [31], [30], [33], [34], [13], [5], [37], [27], [39], [40], [11], [42], [7], [43], [26], [17], [3], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 39): ['a0']
+(2, 10): ['a1']
+(3, 24): ['a1']
+(4, 2): ['a1']
+(5, 19): ['a0']
+(6, 38): ['a0']
+(7, 25): ['a1']
+(8, 33): ['a0']
+(9, 1): ['a1']
+(10, 28): ['a1']
+(11, 30): ['a1']
+(12, 11): ['a1']
+(13, 12): ['a1']
+(14, 47): ['a0']
+(15, 22): ['a1']
+(16, 20): ['a1']
+(17, 16): ['a0']
+(18, 17): ['a1']
+(19, 41): ['a0']
+(20, 4): ['a0']
+(21, 15): ['a1']
+(22, 21): ['a0']
+(23, 23): ['a1']
+(24, 14): ['a1']
+(25, 3): ['a0']
+(26, 6): ['a0']
+(27, 26): ['a0']
+(28, 27): ['a0']
+(29, 48): ['a1']
+(30, 36): ['a1']
+(31, 5): ['a1']
+(32, 31): ['a1']
+(33, 18): ['a0']
+(34, 8): ['a0']
+(35, 34): ['a0']
+(36, 35): ['a1']
+(37, 0): ['a1']
+(38, 37): ['a0']
+(39, 32): ['a0']
+(40, 7): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 36): ['a1']
+(1, 46): ['a1']
+(2, 44): ['a1']
+(3, 38): ['a0']
+(4, 14): ['a0']
+(5, 18): ['a1']
+(6, 1): ['a0']
+(7, 8): ['a0']
+(8, 22): ['a0']
+(9, 6): ['a0']
+(10, 16): ['a1']
+(11, 9): ['a1']
+(12, 15): ['a1']
+(13, 47): ['a0']
+(14, 2): ['a1']
+(15, 41): ['a1']
+(16, 28): ['a0']
+(17, 10): ['a1']
+(18, 19): ['a0']
+(19, 20): ['a0']
+(20, 21): ['a1']
+(21, 12): ['a0']
+(22, 23): ['a1']
+(23, 24): ['a1']
+(24, 25): ['a1']
+(25, 45): ['a1']
+(26, 4): ['a0']
+(27, 35): ['a0']
+(28, 29): ['a1']
+(29, 32): ['a1']
+(30, 31): ['a1']
+(31, 30): ['a1']
+(32, 33): ['a0']
+(33, 34): ['a0']
+(34, 13): ['a0']
+(35, 5): ['a1']
+(36, 37): ['a1']
+(37, 27): ['a0']
+(38, 39): ['a0']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_24.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_24.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_24.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_25.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 15, 16, 0, 0, 0, 0, 0, 0]
+
+places= [[41], [], [40], [2], [5], [43], [13], [42], [19], [9], [21], [10], [11], [12], [44], [14], [15], [16], [17], [18], [25], [20], [27], [35], [6], [24], [3], [26], [8], [28], [34], [30], [33], [32], [31], [29], [22], [36], [37], [38], [39], [48], [7], [0], [4], [1], [45], [46], [47], [23]]
+transitions= [[33], [3], [11], [23], [47], [6], [27], [37], [25], [30], [5], [31], [18], [14], [21], [12], [39], [16], [10], [20], [46], [22], [4], [48], [40], [26], [13], [29], [38], [19], [15], [17], [32], [34], [35], [36], [8], [28], [9], [1], [41], [42], [43], [44], [45], [7], [2], [24], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 41): ['a0']
+(2, 40): ['a0']
+(3, 2): ['a1']
+(4, 5): ['a1']
+(5, 43): ['a1']
+(6, 13): ['a1']
+(7, 42): ['a0']
+(8, 19): ['a1']
+(9, 9): ['a1']
+(10, 21): ['a0']
+(11, 10): ['a1']
+(12, 11): ['a1']
+(13, 12): ['a1']
+(14, 44): ['a1']
+(15, 14): ['a0']
+(16, 15): ['a1']
+(17, 16): ['a1']
+(18, 17): ['a1']
+(19, 18): ['a0']
+(20, 25): ['a1']
+(21, 20): ['a0']
+(22, 27): ['a0']
+(23, 35): ['a0']
+(24, 6): ['a1']
+(25, 24): ['a0']
+(26, 3): ['a0']
+(27, 26): ['a1']
+(28, 8): ['a0']
+(29, 28): ['a0']
+(30, 34): ['a1']
+(31, 30): ['a1']
+(32, 33): ['a1']
+(33, 32): ['a1']
+(34, 31): ['a0']
+(35, 29): ['a1']
+(36, 22): ['a1']
+(37, 36): ['a0']
+(38, 37): ['a0']
+(39, 38): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 33): ['a1']
+(1, 3): ['a1']
+(2, 11): ['a1']
+(3, 23): ['a0']
+(4, 47): ['a1']
+(5, 6): ['a1']
+(6, 27): ['a1']
+(7, 37): ['a0']
+(8, 25): ['a0']
+(9, 30): ['a1']
+(10, 5): ['a1']
+(11, 31): ['a1']
+(12, 18): ['a1']
+(13, 14): ['a1']
+(14, 21): ['a0']
+(15, 12): ['a1']
+(16, 39): ['a1']
+(17, 16): ['a1']
+(18, 10): ['a0']
+(19, 20): ['a1']
+(20, 46): ['a0']
+(21, 22): ['a0']
+(22, 4): ['a1']
+(23, 48): ['a0']
+(24, 40): ['a0']
+(25, 26): ['a1']
+(26, 13): ['a1']
+(27, 29): ['a0']
+(28, 38): ['a0']
+(29, 19): ['a1']
+(30, 15): ['a1']
+(31, 17): ['a0']
+(32, 32): ['a1']
+(33, 34): ['a1']
+(34, 35): ['a1']
+(35, 36): ['a0']
+(36, 8): ['a0']
+(37, 28): ['a0']
+(38, 9): ['a1']
+(39, 1): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p3: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_25.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_25.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_25.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_26.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[20, 17, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[6], [], [2], [33], [13], [45], [39], [18], [20], [8], [14], [30], [7], [46], [3], [36], [15], [16], [17], [1], [19], [0], [21], [22], [10], [24], [25], [37], [27], [28], [29], [4], [44], [32], [42], [47], [35], [41], [26], [38], [11], [40], [9], [5], [43], [31], [23], [12], [34], [48]]
+transitions= [[32], [49], [29], [28], [33], [6], [20], [23], [35], [1], [11], [12], [27], [14], [44], [25], [5], [13], [19], [16], [21], [15], [26], [36], [41], [8], [10], [3], [30], [39], [31], [18], [9], [34], [2], [24], [37], [38], [4], [40], [7], [42], [43], [22], [45], [46], [47], [48], [17]] 
+
+
+--- ptarcs (size=49) ---
+(0, 6): ['a0']
+(2, 2): ['a1']
+(3, 33): ['a1']
+(4, 13): ['a0']
+(5, 45): ['a0']
+(6, 39): ['a1']
+(7, 18): ['a0']
+(8, 20): ['a0']
+(9, 8): ['a1']
+(10, 14): ['a0']
+(11, 30): ['a0']
+(12, 7): ['a0']
+(13, 46): ['a1']
+(14, 3): ['a1']
+(15, 36): ['a1']
+(16, 15): ['a0']
+(17, 16): ['a0']
+(18, 17): ['a1']
+(19, 1): ['a0']
+(20, 19): ['a0']
+(21, 0): ['a0']
+(22, 21): ['a1']
+(23, 22): ['a0']
+(24, 10): ['a0']
+(25, 24): ['a0']
+(26, 25): ['a0']
+(27, 37): ['a1']
+(28, 27): ['a1']
+(29, 28): ['a1']
+(30, 29): ['a1']
+(31, 4): ['a1']
+(32, 44): ['a0']
+(33, 32): ['a1']
+(34, 42): ['a1']
+(35, 47): ['a1']
+(36, 35): ['a0']
+(37, 41): ['a1']
+(38, 26): ['a0']
+(39, 38): ['a1']
+(40, 11): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 32): ['a0']
+(1, 49): ['a0']
+(2, 29): ['a1']
+(3, 28): ['a1']
+(4, 33): ['a1']
+(5, 6): ['a1']
+(6, 20): ['a0']
+(7, 23): ['a0']
+(8, 35): ['a1']
+(9, 1): ['a0']
+(10, 11): ['a0']
+(11, 12): ['a1']
+(12, 27): ['a1']
+(13, 14): ['a0']
+(14, 44): ['a0']
+(15, 25): ['a0']
+(16, 5): ['a0']
+(17, 13): ['a1']
+(18, 19): ['a0']
+(19, 16): ['a0']
+(20, 21): ['a0']
+(21, 15): ['a1']
+(22, 26): ['a0']
+(23, 36): ['a0']
+(24, 41): ['a0']
+(25, 8): ['a0']
+(26, 10): ['a0']
+(27, 3): ['a1']
+(28, 30): ['a1']
+(29, 39): ['a1']
+(30, 31): ['a0']
+(31, 18): ['a0']
+(32, 9): ['a1']
+(33, 34): ['a1']
+(34, 2): ['a0']
+(35, 24): ['a0']
+(36, 37): ['a1']
+(37, 38): ['a1']
+(38, 4): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_26.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_26.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_26.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_27.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 20, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[42], [], [25], [14], [2], [36], [29], [6], [7], [23], [28], [5], [43], [12], [44], [3], [19], [16], [17], [46], [9], [26], [22], [21], [20], [24], [35], [1], [27], [41], [45], [30], [31], [40], [33], [34], [0], [15], [37], [38], [48], [32], [4], [8], [11], [13], [10], [18], [47], [39]]
+transitions= [[22], [7], [33], [28], [35], [8], [3], [5], [12], [18], [17], [13], [9], [10], [15], [25], [11], [14], [1], [20], [21], [31], [23], [24], [16], [26], [48], [4], [29], [30], [32], [34], [40], [6], [19], [36], [39], [2], [37], [38], [41], [42], [43], [44], [45], [46], [47], [27], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 42): ['a0']
+(2, 25): ['a1']
+(3, 14): ['a1']
+(4, 2): ['a0']
+(5, 36): ['a0']
+(6, 29): ['a1']
+(7, 6): ['a1']
+(8, 7): ['a0']
+(9, 23): ['a1']
+(10, 28): ['a1']
+(11, 5): ['a0']
+(12, 43): ['a1']
+(13, 12): ['a1']
+(14, 44): ['a0']
+(15, 3): ['a1']
+(16, 19): ['a0']
+(17, 16): ['a1']
+(18, 17): ['a0']
+(19, 46): ['a0']
+(20, 9): ['a0']
+(21, 26): ['a0']
+(22, 22): ['a1']
+(23, 21): ['a0']
+(24, 20): ['a0']
+(25, 24): ['a1']
+(26, 35): ['a1']
+(27, 1): ['a1']
+(28, 27): ['a1']
+(29, 41): ['a1']
+(30, 45): ['a1']
+(31, 30): ['a0']
+(32, 31): ['a0']
+(33, 40): ['a0']
+(34, 33): ['a0']
+(35, 34): ['a0']
+(36, 0): ['a1']
+(37, 15): ['a1']
+(38, 37): ['a0']
+(39, 38): ['a0']
+(40, 48): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 22): ['a1']
+(1, 7): ['a1']
+(2, 33): ['a0']
+(3, 28): ['a1']
+(4, 35): ['a0']
+(5, 8): ['a0']
+(6, 3): ['a1']
+(7, 5): ['a0']
+(8, 12): ['a1']
+(9, 18): ['a0']
+(10, 17): ['a1']
+(11, 13): ['a1']
+(12, 9): ['a1']
+(13, 10): ['a1']
+(14, 15): ['a1']
+(15, 25): ['a1']
+(16, 11): ['a1']
+(17, 14): ['a0']
+(18, 1): ['a1']
+(19, 20): ['a0']
+(20, 21): ['a0']
+(21, 31): ['a0']
+(22, 23): ['a1']
+(23, 24): ['a1']
+(24, 16): ['a1']
+(25, 26): ['a1']
+(26, 48): ['a0']
+(27, 4): ['a1']
+(28, 29): ['a1']
+(29, 30): ['a1']
+(30, 32): ['a0']
+(31, 34): ['a0']
+(32, 40): ['a0']
+(33, 6): ['a0']
+(34, 19): ['a0']
+(35, 36): ['a1']
+(36, 39): ['a0']
+(37, 2): ['a0']
+(38, 37): ['a0']
+(39, 38): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_27.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_27.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_27.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_28.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 23, 10, 0, 0, 0, 0, 0, 0]
+
+places= [[28], [], [23], [27], [5], [30], [37], [8], [17], [18], [7], [10], [2], [6], [15], [11], [1], [0], [34], [12], [19], [20], [29], [22], [3], [14], [25], [26], [24], [13], [21], [44], [43], [35], [33], [9], [40], [36], [16], [38], [39], [32], [41], [42], [31], [4], [45], [46], [47], [48]]
+transitions= [[8], [49], [27], [39], [4], [40], [42], [7], [33], [48], [32], [22], [21], [34], [15], [16], [17], [18], [19], [1], [23], [47], [13], [24], [25], [37], [2], [28], [29], [46], [31], [20], [9], [43], [35], [36], [3], [38], [5], [6], [41], [11], [14], [44], [45], [30], [12], [10], [26]] 
+
+
+--- ptarcs (size=49) ---
+(0, 28): ['a1']
+(2, 23): ['a1']
+(3, 27): ['a1']
+(4, 5): ['a1']
+(5, 30): ['a0']
+(6, 37): ['a0']
+(7, 8): ['a1']
+(8, 17): ['a0']
+(9, 18): ['a0']
+(10, 7): ['a1']
+(11, 10): ['a0']
+(12, 2): ['a0']
+(13, 6): ['a1']
+(14, 15): ['a1']
+(15, 11): ['a0']
+(16, 1): ['a1']
+(17, 0): ['a0']
+(18, 34): ['a0']
+(19, 12): ['a0']
+(20, 19): ['a1']
+(21, 20): ['a0']
+(22, 29): ['a0']
+(23, 22): ['a0']
+(24, 3): ['a1']
+(25, 14): ['a0']
+(26, 25): ['a1']
+(27, 26): ['a0']
+(28, 24): ['a0']
+(29, 13): ['a1']
+(30, 21): ['a0']
+(31, 44): ['a0']
+(32, 43): ['a0']
+(33, 35): ['a1']
+(34, 33): ['a1']
+(35, 9): ['a1']
+(36, 40): ['a1']
+(37, 36): ['a1']
+(38, 16): ['a0']
+(39, 38): ['a1']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 8): ['a0']
+(1, 49): ['a1']
+(2, 27): ['a0']
+(3, 39): ['a1']
+(4, 4): ['a1']
+(5, 40): ['a1']
+(6, 42): ['a1']
+(7, 7): ['a1']
+(8, 33): ['a1']
+(9, 48): ['a1']
+(10, 32): ['a0']
+(11, 22): ['a0']
+(12, 21): ['a0']
+(13, 34): ['a1']
+(14, 15): ['a0']
+(15, 16): ['a1']
+(16, 17): ['a0']
+(17, 18): ['a0']
+(18, 19): ['a0']
+(19, 1): ['a1']
+(20, 23): ['a0']
+(21, 47): ['a0']
+(22, 13): ['a0']
+(23, 24): ['a1']
+(24, 25): ['a0']
+(25, 37): ['a1']
+(26, 2): ['a0']
+(27, 28): ['a1']
+(28, 29): ['a1']
+(29, 46): ['a0']
+(30, 31): ['a0']
+(31, 20): ['a1']
+(32, 9): ['a1']
+(33, 43): ['a1']
+(34, 35): ['a0']
+(35, 36): ['a1']
+(36, 3): ['a1']
+(37, 38): ['a0']
+(38, 5): ['a1']
+(39, 6): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p5: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_28.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_28.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_28.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_29.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[14, 15, 19, 0, 0, 0, 0, 0, 0]
+
+places= [[10], [], [4], [30], [43], [37], [23], [6], [44], [32], [5], [1], [13], [12], [11], [24], [15], [17], [28], [34], [25], [36], [47], [31], [20], [14], [19], [26], [27], [16], [29], [41], [22], [9], [33], [18], [35], [8], [2], [0], [39], [40], [38], [42], [3], [7], [45], [46], [21], [48]]
+transitions= [[16], [34], [36], [7], [5], [27], [2], [3], [20], [13], [28], [47], [46], [14], [23], [15], [30], [18], [9], [40], [49], [10], [12], [24], [25], [26], [43], [11], [29], [6], [31], [32], [33], [4], [35], [41], [37], [38], [39], [19], [8], [42], [1], [44], [45], [22], [17], [48], [21]] 
+
+
+--- ptarcs (size=49) ---
+(0, 10): ['a1']
+(2, 4): ['a1']
+(3, 30): ['a1']
+(4, 43): ['a0']
+(5, 37): ['a1']
+(6, 23): ['a1']
+(7, 6): ['a0']
+(8, 44): ['a0']
+(9, 32): ['a1']
+(10, 5): ['a0']
+(11, 1): ['a0']
+(12, 13): ['a1']
+(13, 12): ['a0']
+(14, 11): ['a0']
+(15, 24): ['a0']
+(16, 15): ['a0']
+(17, 17): ['a0']
+(18, 28): ['a0']
+(19, 34): ['a0']
+(20, 25): ['a0']
+(21, 36): ['a1']
+(22, 47): ['a0']
+(23, 31): ['a0']
+(24, 20): ['a1']
+(25, 14): ['a0']
+(26, 19): ['a1']
+(27, 26): ['a0']
+(28, 27): ['a1']
+(29, 16): ['a1']
+(30, 29): ['a1']
+(31, 41): ['a1']
+(32, 22): ['a0']
+(33, 9): ['a0']
+(34, 33): ['a0']
+(35, 18): ['a1']
+(36, 35): ['a0']
+(37, 8): ['a0']
+(38, 2): ['a0']
+(39, 0): ['a0']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 16): ['a0']
+(1, 34): ['a0']
+(2, 36): ['a0']
+(3, 7): ['a0']
+(4, 5): ['a1']
+(5, 27): ['a0']
+(6, 2): ['a0']
+(7, 3): ['a1']
+(8, 20): ['a0']
+(9, 13): ['a0']
+(10, 28): ['a1']
+(11, 47): ['a0']
+(12, 46): ['a0']
+(13, 14): ['a1']
+(14, 23): ['a0']
+(15, 15): ['a0']
+(16, 30): ['a1']
+(17, 18): ['a0']
+(18, 9): ['a1']
+(19, 40): ['a1']
+(20, 49): ['a1']
+(21, 10): ['a1']
+(22, 12): ['a0']
+(23, 24): ['a1']
+(24, 25): ['a0']
+(25, 26): ['a0']
+(26, 43): ['a0']
+(27, 11): ['a1']
+(28, 29): ['a0']
+(29, 6): ['a1']
+(30, 31): ['a1']
+(31, 32): ['a0']
+(32, 33): ['a1']
+(33, 4): ['a0']
+(34, 35): ['a0']
+(35, 41): ['a0']
+(36, 37): ['a1']
+(37, 38): ['a1']
+(38, 39): ['a0']
+(39, 19): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p4: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_29.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_29.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_29.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_30.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 15, 16, 0, 0, 0, 0, 0, 0]
+
+places= [[28], [], [27], [2], [29], [4], [13], [26], [17], [8], [9], [12], [22], [42], [5], [14], [15], [32], [30], [18], [19], [20], [24], [7], [0], [21], [25], [23], [41], [16], [3], [11], [46], [31], [33], [34], [35], [36], [37], [40], [39], [38], [10], [6], [43], [44], [45], [1], [47], [48]]
+transitions= [[35], [6], [4], [2], [10], [20], [49], [1], [45], [3], [36], [12], [48], [14], [8], [5], [22], [18], [13], [16], [44], [17], [38], [26], [25], [24], [27], [28], [29], [30], [31], [34], [33], [32], [46], [11], [40], [23], [9], [7], [41], [42], [43], [37], [15], [39], [47], [19], [21]] 
+
+
+--- ptarcs (size=49) ---
+(0, 28): ['a0']
+(2, 27): ['a0']
+(3, 2): ['a0']
+(4, 29): ['a0']
+(5, 4): ['a1']
+(6, 13): ['a1']
+(7, 26): ['a0']
+(8, 17): ['a0']
+(9, 8): ['a0']
+(10, 9): ['a1']
+(11, 12): ['a1']
+(12, 22): ['a1']
+(13, 42): ['a1']
+(14, 5): ['a0']
+(15, 14): ['a0']
+(16, 15): ['a0']
+(17, 32): ['a0']
+(18, 30): ['a0']
+(19, 18): ['a1']
+(20, 19): ['a0']
+(21, 20): ['a0']
+(22, 24): ['a0']
+(23, 7): ['a0']
+(24, 0): ['a1']
+(25, 21): ['a0']
+(26, 25): ['a0']
+(27, 23): ['a0']
+(28, 41): ['a0']
+(29, 16): ['a0']
+(30, 3): ['a0']
+(31, 11): ['a1']
+(32, 46): ['a1']
+(33, 31): ['a1']
+(34, 33): ['a1']
+(35, 34): ['a1']
+(36, 35): ['a0']
+(37, 36): ['a0']
+(38, 37): ['a1']
+(39, 40): ['a0']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 35): ['a1']
+(1, 6): ['a1']
+(2, 4): ['a0']
+(3, 2): ['a0']
+(4, 10): ['a1']
+(5, 20): ['a0']
+(6, 49): ['a1']
+(7, 1): ['a0']
+(8, 45): ['a0']
+(9, 3): ['a1']
+(10, 36): ['a0']
+(11, 12): ['a1']
+(12, 48): ['a1']
+(13, 14): ['a1']
+(14, 8): ['a0']
+(15, 5): ['a0']
+(16, 22): ['a0']
+(17, 18): ['a0']
+(18, 13): ['a1']
+(19, 16): ['a0']
+(20, 44): ['a0']
+(21, 17): ['a0']
+(22, 38): ['a1']
+(23, 26): ['a0']
+(24, 25): ['a0']
+(25, 24): ['a0']
+(26, 27): ['a0']
+(27, 28): ['a0']
+(28, 29): ['a0']
+(29, 30): ['a0']
+(30, 31): ['a0']
+(31, 34): ['a1']
+(32, 33): ['a0']
+(33, 32): ['a1']
+(34, 46): ['a1']
+(35, 11): ['a0']
+(36, 40): ['a0']
+(37, 23): ['a1']
+(38, 9): ['a1']
+(39, 7): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p5: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_30.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_30.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_30.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_31.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[12, 18, 18, 0, 0, 0, 0, 0, 0]
+
+places= [[17], [], [15], [45], [5], [34], [39], [24], [20], [23], [2], [19], [11], [12], [13], [14], [33], [16], [10], [3], [6], [32], [21], [22], [48], [1], [0], [41], [27], [47], [29], [35], [31], [7], [9], [18], [30], [36], [37], [38], [4], [40], [42], [46], [43], [44], [25], [26], [28], [8]]
+transitions= [[30], [39], [15], [27], [23], [6], [17], [9], [2], [10], [11], [5], [3], [28], [13], [16], [22], [18], [38], [20], [32], [14], [12], [24], [25], [26], [1], [7], [37], [29], [44], [21], [33], [34], [35], [36], [45], [19], [8], [40], [31], [42], [43], [4], [41], [46], [47], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 17): ['a0']
+(2, 15): ['a1']
+(3, 45): ['a0']
+(4, 5): ['a0']
+(5, 34): ['a1']
+(6, 39): ['a0']
+(7, 24): ['a0']
+(8, 20): ['a1']
+(9, 23): ['a0']
+(10, 2): ['a1']
+(11, 19): ['a1']
+(12, 11): ['a1']
+(13, 12): ['a0']
+(14, 13): ['a0']
+(15, 14): ['a1']
+(16, 33): ['a1']
+(17, 16): ['a0']
+(18, 10): ['a1']
+(19, 3): ['a1']
+(20, 6): ['a0']
+(21, 32): ['a1']
+(22, 21): ['a0']
+(23, 22): ['a0']
+(24, 48): ['a0']
+(25, 1): ['a0']
+(26, 0): ['a1']
+(27, 41): ['a1']
+(28, 27): ['a0']
+(29, 47): ['a1']
+(30, 29): ['a1']
+(31, 35): ['a0']
+(32, 31): ['a1']
+(33, 7): ['a0']
+(34, 9): ['a0']
+(35, 18): ['a1']
+(36, 30): ['a0']
+(37, 36): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a0']
+(40, 4): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 30): ['a1']
+(1, 39): ['a0']
+(2, 15): ['a1']
+(3, 27): ['a1']
+(4, 23): ['a0']
+(5, 6): ['a0']
+(6, 17): ['a0']
+(7, 9): ['a0']
+(8, 2): ['a1']
+(9, 10): ['a0']
+(10, 11): ['a1']
+(11, 5): ['a1']
+(12, 3): ['a0']
+(13, 28): ['a0']
+(14, 13): ['a1']
+(15, 16): ['a1']
+(16, 22): ['a0']
+(17, 18): ['a0']
+(18, 38): ['a1']
+(19, 20): ['a1']
+(20, 32): ['a1']
+(21, 14): ['a0']
+(22, 12): ['a0']
+(23, 24): ['a0']
+(24, 25): ['a0']
+(25, 26): ['a1']
+(26, 1): ['a1']
+(27, 7): ['a0']
+(28, 37): ['a1']
+(29, 29): ['a1']
+(30, 44): ['a0']
+(31, 21): ['a1']
+(32, 33): ['a1']
+(33, 34): ['a1']
+(34, 35): ['a1']
+(35, 36): ['a0']
+(36, 45): ['a1']
+(37, 19): ['a1']
+(38, 8): ['a0']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_31.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_31.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_31.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_32.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[16, 19, 13, 0, 0, 0, 0, 0, 0]
+
+places= [[44], [], [23], [37], [27], [3], [17], [6], [12], [2], [9], [10], [11], [7], [13], [14], [33], [48], [30], [18], [19], [26], [28], [38], [40], [34], [25], [20], [4], [21], [29], [0], [43], [24], [16], [32], [35], [36], [8], [22], [15], [5], [41], [42], [1], [39], [45], [46], [47], [31]]
+transitions= [[10], [47], [23], [43], [7], [15], [12], [48], [21], [30], [6], [5], [13], [20], [8], [16], [17], [18], [2], [19], [9], [25], [1], [24], [36], [14], [27], [28], [29], [4], [37], [32], [33], [34], [35], [3], [31], [38], [46], [40], [41], [22], [42], [44], [45], [39], [26], [11], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 44): ['a0']
+(2, 23): ['a0']
+(3, 37): ['a0']
+(4, 27): ['a0']
+(5, 3): ['a0']
+(6, 17): ['a0']
+(7, 6): ['a1']
+(8, 12): ['a1']
+(9, 2): ['a0']
+(10, 9): ['a1']
+(11, 10): ['a0']
+(12, 11): ['a1']
+(13, 7): ['a0']
+(14, 13): ['a0']
+(15, 14): ['a1']
+(16, 33): ['a1']
+(17, 48): ['a1']
+(18, 30): ['a0']
+(19, 18): ['a0']
+(20, 19): ['a0']
+(21, 26): ['a0']
+(22, 28): ['a0']
+(23, 38): ['a0']
+(24, 40): ['a0']
+(25, 34): ['a1']
+(26, 25): ['a1']
+(27, 20): ['a1']
+(28, 4): ['a1']
+(29, 21): ['a1']
+(30, 29): ['a1']
+(31, 0): ['a1']
+(32, 43): ['a1']
+(33, 24): ['a0']
+(34, 16): ['a1']
+(35, 32): ['a0']
+(36, 35): ['a0']
+(37, 36): ['a0']
+(38, 8): ['a0']
+(39, 22): ['a1']
+(40, 15): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 10): ['a1']
+(1, 47): ['a0']
+(2, 23): ['a0']
+(3, 43): ['a0']
+(4, 7): ['a1']
+(5, 15): ['a1']
+(6, 12): ['a1']
+(7, 48): ['a0']
+(8, 21): ['a0']
+(9, 30): ['a1']
+(10, 6): ['a0']
+(11, 5): ['a1']
+(12, 13): ['a1']
+(13, 20): ['a0']
+(14, 8): ['a1']
+(15, 16): ['a1']
+(16, 17): ['a1']
+(17, 18): ['a0']
+(18, 2): ['a0']
+(19, 19): ['a0']
+(20, 9): ['a1']
+(21, 25): ['a1']
+(22, 1): ['a1']
+(23, 24): ['a0']
+(24, 36): ['a0']
+(25, 14): ['a1']
+(26, 27): ['a0']
+(27, 28): ['a0']
+(28, 29): ['a0']
+(29, 4): ['a1']
+(30, 37): ['a0']
+(31, 32): ['a1']
+(32, 33): ['a0']
+(33, 34): ['a1']
+(34, 35): ['a1']
+(35, 3): ['a0']
+(36, 31): ['a0']
+(37, 38): ['a0']
+(38, 46): ['a0']
+(39, 40): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p7: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_32.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_32.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_32.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_33.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[18, 16, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[31], [], [45], [25], [20], [28], [32], [21], [7], [9], [8], [24], [15], [12], [13], [16], [5], [17], [40], [18], [6], [3], [1], [22], [35], [10], [2], [34], [27], [4], [29], [30], [47], [23], [33], [26], [11], [36], [37], [38], [39], [48], [41], [42], [43], [44], [19], [46], [14], [0]]
+transitions= [[43], [8], [9], [3], [4], [45], [19], [13], [14], [10], [7], [30], [6], [2], [39], [16], [17], [18], [11], [31], [21], [23], [37], [24], [25], [42], [34], [15], [29], [12], [20], [47], [33], [44], [40], [36], [22], [1], [27], [35], [41], [26], [5], [28], [38], [46], [32], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 31): ['a0']
+(2, 45): ['a0']
+(3, 25): ['a0']
+(4, 20): ['a1']
+(5, 28): ['a1']
+(6, 32): ['a1']
+(7, 21): ['a1']
+(8, 7): ['a1']
+(9, 9): ['a1']
+(10, 8): ['a0']
+(11, 24): ['a0']
+(12, 15): ['a0']
+(13, 12): ['a1']
+(14, 13): ['a0']
+(15, 16): ['a0']
+(16, 5): ['a0']
+(17, 17): ['a0']
+(18, 40): ['a0']
+(19, 18): ['a0']
+(20, 6): ['a0']
+(21, 3): ['a0']
+(22, 1): ['a1']
+(23, 22): ['a1']
+(24, 35): ['a1']
+(25, 10): ['a1']
+(26, 2): ['a1']
+(27, 34): ['a0']
+(28, 27): ['a1']
+(29, 4): ['a1']
+(30, 29): ['a1']
+(31, 30): ['a0']
+(32, 47): ['a0']
+(33, 23): ['a1']
+(34, 33): ['a1']
+(35, 26): ['a1']
+(36, 11): ['a1']
+(37, 36): ['a1']
+(38, 37): ['a0']
+(39, 38): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 43): ['a1']
+(1, 8): ['a1']
+(2, 9): ['a1']
+(3, 3): ['a0']
+(4, 4): ['a1']
+(5, 45): ['a0']
+(6, 19): ['a0']
+(7, 13): ['a1']
+(8, 14): ['a0']
+(9, 10): ['a1']
+(10, 7): ['a1']
+(11, 30): ['a1']
+(12, 6): ['a1']
+(13, 2): ['a0']
+(14, 39): ['a1']
+(15, 16): ['a0']
+(16, 17): ['a0']
+(17, 18): ['a0']
+(18, 11): ['a0']
+(19, 31): ['a0']
+(20, 21): ['a1']
+(21, 23): ['a1']
+(22, 37): ['a1']
+(23, 24): ['a1']
+(24, 25): ['a0']
+(25, 42): ['a0']
+(26, 34): ['a1']
+(27, 15): ['a1']
+(28, 29): ['a1']
+(29, 12): ['a1']
+(30, 20): ['a0']
+(31, 47): ['a0']
+(32, 33): ['a1']
+(33, 44): ['a1']
+(34, 40): ['a0']
+(35, 36): ['a1']
+(36, 22): ['a1']
+(37, 1): ['a0']
+(38, 27): ['a1']
+(39, 35): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p4: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_33.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_33.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_33.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_34.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[13, 22, 13, 0, 0, 0, 0, 0, 0]
+
+places= [[6], [], [40], [20], [22], [4], [33], [21], [18], [44], [43], [12], [34], [7], [15], [0], [13], [16], [17], [14], [36], [31], [26], [45], [37], [28], [25], [2], [27], [24], [1], [30], [29], [42], [5], [3], [35], [19], [8], [38], [39], [48], [41], [32], [10], [23], [11], [46], [47], [9]]
+transitions= [[33], [6], [18], [36], [1], [17], [14], [20], [26], [39], [11], [12], [48], [7], [15], [16], [25], [3], [19], [8], [31], [22], [23], [28], [2], [4], [27], [24], [29], [30], [21], [32], [42], [34], [47], [5], [40], [38], [10], [37], [41], [9], [43], [44], [45], [46], [35], [13], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 6): ['a1']
+(2, 40): ['a1']
+(3, 20): ['a1']
+(4, 22): ['a0']
+(5, 4): ['a1']
+(6, 33): ['a0']
+(7, 21): ['a1']
+(8, 18): ['a0']
+(9, 44): ['a1']
+(10, 43): ['a0']
+(11, 12): ['a1']
+(12, 34): ['a1']
+(13, 7): ['a0']
+(14, 15): ['a1']
+(15, 0): ['a0']
+(16, 13): ['a1']
+(17, 16): ['a1']
+(18, 17): ['a1']
+(19, 14): ['a0']
+(20, 36): ['a0']
+(21, 31): ['a1']
+(22, 26): ['a1']
+(23, 45): ['a0']
+(24, 37): ['a1']
+(25, 28): ['a1']
+(26, 25): ['a1']
+(27, 2): ['a1']
+(28, 27): ['a1']
+(29, 24): ['a1']
+(30, 1): ['a0']
+(31, 30): ['a1']
+(32, 29): ['a1']
+(33, 42): ['a0']
+(34, 5): ['a1']
+(35, 3): ['a1']
+(36, 35): ['a1']
+(37, 19): ['a1']
+(38, 8): ['a1']
+(39, 38): ['a0']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 33): ['a0']
+(1, 6): ['a0']
+(2, 18): ['a1']
+(3, 36): ['a1']
+(4, 1): ['a1']
+(5, 17): ['a1']
+(6, 14): ['a1']
+(7, 20): ['a0']
+(8, 26): ['a1']
+(9, 39): ['a0']
+(10, 11): ['a1']
+(11, 12): ['a1']
+(12, 48): ['a1']
+(13, 7): ['a1']
+(14, 15): ['a0']
+(15, 16): ['a1']
+(16, 25): ['a1']
+(17, 3): ['a1']
+(18, 19): ['a0']
+(19, 8): ['a1']
+(20, 31): ['a1']
+(21, 22): ['a1']
+(22, 23): ['a0']
+(23, 28): ['a1']
+(24, 2): ['a1']
+(25, 4): ['a1']
+(26, 27): ['a1']
+(27, 24): ['a1']
+(28, 29): ['a1']
+(29, 30): ['a1']
+(30, 21): ['a1']
+(31, 32): ['a1']
+(32, 42): ['a1']
+(33, 34): ['a0']
+(34, 47): ['a1']
+(35, 5): ['a1']
+(36, 40): ['a0']
+(37, 38): ['a1']
+(38, 10): ['a0']
+(39, 37): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p4: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_34.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_34.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_34.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_35.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[14, 15, 19, 0, 0, 0, 0, 0, 0]
+
+places= [[7], [], [30], [2], [3], [4], [6], [5], [12], [20], [48], [10], [15], [26], [47], [40], [22], [23], [24], [18], [19], [33], [21], [32], [13], [17], [25], [8], [45], [28], [11], [9], [46], [29], [27], [34], [31], [36], [1], [38], [39], [16], [41], [42], [43], [44], [0], [35], [14], [37]]
+transitions= [[4], [39], [19], [5], [3], [37], [11], [29], [14], [18], [45], [8], [26], [9], [15], [22], [17], [10], [6], [32], [43], [16], [40], [24], [25], [13], [27], [28], [20], [30], [31], [12], [33], [34], [1], [36], [44], [38], [35], [23], [41], [2], [21], [42], [7], [46], [47], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 7): ['a1']
+(2, 30): ['a1']
+(3, 2): ['a0']
+(4, 3): ['a0']
+(5, 4): ['a0']
+(6, 6): ['a1']
+(7, 5): ['a0']
+(8, 12): ['a1']
+(9, 20): ['a0']
+(10, 48): ['a0']
+(11, 10): ['a1']
+(12, 15): ['a0']
+(13, 26): ['a1']
+(14, 47): ['a0']
+(15, 40): ['a0']
+(16, 22): ['a0']
+(17, 23): ['a1']
+(18, 24): ['a0']
+(19, 18): ['a0']
+(20, 19): ['a1']
+(21, 33): ['a0']
+(22, 21): ['a0']
+(23, 32): ['a1']
+(24, 13): ['a0']
+(25, 17): ['a0']
+(26, 25): ['a1']
+(27, 8): ['a0']
+(28, 45): ['a1']
+(29, 28): ['a1']
+(30, 11): ['a1']
+(31, 9): ['a0']
+(32, 46): ['a1']
+(33, 29): ['a1']
+(34, 27): ['a1']
+(35, 34): ['a0']
+(36, 31): ['a1']
+(37, 36): ['a0']
+(38, 1): ['a1']
+(39, 38): ['a1']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 4): ['a0']
+(1, 39): ['a1']
+(2, 19): ['a0']
+(3, 5): ['a0']
+(4, 3): ['a0']
+(5, 37): ['a0']
+(6, 11): ['a1']
+(7, 29): ['a1']
+(8, 14): ['a0']
+(9, 18): ['a0']
+(10, 45): ['a1']
+(11, 8): ['a1']
+(12, 26): ['a1']
+(13, 9): ['a0']
+(14, 15): ['a0']
+(15, 22): ['a0']
+(16, 17): ['a1']
+(17, 10): ['a0']
+(18, 6): ['a0']
+(19, 32): ['a1']
+(20, 43): ['a0']
+(21, 16): ['a0']
+(22, 40): ['a0']
+(23, 24): ['a1']
+(24, 25): ['a0']
+(25, 13): ['a1']
+(26, 27): ['a1']
+(27, 28): ['a1']
+(28, 20): ['a1']
+(29, 30): ['a1']
+(30, 31): ['a1']
+(31, 12): ['a1']
+(32, 33): ['a1']
+(33, 34): ['a0']
+(34, 1): ['a0']
+(35, 36): ['a0']
+(36, 44): ['a0']
+(37, 38): ['a1']
+(38, 35): ['a1']
+(39, 23): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p3: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_35.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_35.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_35.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_36.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[13, 15, 20, 0, 0, 0, 0, 0, 0]
+
+places= [[6], [], [14], [39], [23], [43], [8], [11], [20], [7], [16], [1], [45], [0], [13], [10], [15], [12], [9], [18], [40], [17], [21], [30], [5], [27], [38], [26], [29], [28], [24], [22], [31], [32], [33], [34], [35], [36], [37], [25], [2], [42], [41], [19], [4], [46], [3], [44], [47], [48]]
+transitions= [[5], [37], [14], [33], [3], [6], [27], [23], [19], [29], [42], [20], [13], [38], [15], [10], [17], [18], [48], [22], [21], [12], [8], [24], [35], [32], [34], [28], [16], [30], [31], [45], [36], [7], [1], [26], [25], [2], [39], [49], [41], [11], [43], [44], [4], [46], [47], [9], [40]] 
+
+
+--- ptarcs (size=49) ---
+(0, 6): ['a1']
+(2, 14): ['a0']
+(3, 39): ['a1']
+(4, 23): ['a0']
+(5, 43): ['a1']
+(6, 8): ['a0']
+(7, 11): ['a1']
+(8, 20): ['a0']
+(9, 7): ['a1']
+(10, 16): ['a0']
+(11, 1): ['a0']
+(12, 45): ['a0']
+(13, 0): ['a1']
+(14, 13): ['a1']
+(15, 10): ['a0']
+(16, 15): ['a0']
+(17, 12): ['a1']
+(18, 9): ['a0']
+(19, 18): ['a0']
+(20, 40): ['a1']
+(21, 17): ['a1']
+(22, 21): ['a0']
+(23, 30): ['a1']
+(24, 5): ['a0']
+(25, 27): ['a1']
+(26, 38): ['a0']
+(27, 26): ['a1']
+(28, 29): ['a1']
+(29, 28): ['a0']
+(30, 24): ['a0']
+(31, 22): ['a1']
+(32, 31): ['a0']
+(33, 32): ['a0']
+(34, 33): ['a1']
+(35, 34): ['a0']
+(36, 35): ['a0']
+(37, 36): ['a0']
+(38, 37): ['a1']
+(39, 25): ['a0']
+(40, 2): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 5): ['a1']
+(1, 37): ['a0']
+(2, 14): ['a1']
+(3, 33): ['a0']
+(4, 3): ['a1']
+(5, 6): ['a0']
+(6, 27): ['a1']
+(7, 23): ['a1']
+(8, 19): ['a0']
+(9, 29): ['a0']
+(10, 42): ['a0']
+(11, 20): ['a1']
+(12, 13): ['a1']
+(13, 38): ['a1']
+(14, 15): ['a0']
+(15, 10): ['a0']
+(16, 17): ['a0']
+(17, 18): ['a1']
+(18, 48): ['a0']
+(19, 22): ['a0']
+(20, 21): ['a0']
+(21, 12): ['a0']
+(22, 8): ['a1']
+(23, 24): ['a0']
+(24, 35): ['a0']
+(25, 32): ['a0']
+(26, 34): ['a1']
+(27, 28): ['a1']
+(28, 16): ['a0']
+(29, 30): ['a1']
+(30, 31): ['a1']
+(31, 45): ['a0']
+(32, 36): ['a0']
+(33, 7): ['a1']
+(34, 1): ['a0']
+(35, 26): ['a0']
+(36, 25): ['a0']
+(37, 2): ['a1']
+(38, 39): ['a0']
+(39, 49): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_36.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_36.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_36.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_37.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 16, 15, 0, 0, 0, 0, 0, 0]
+
+places= [[41], [], [22], [8], [3], [4], [28], [6], [7], [11], [21], [37], [2], [9], [0], [42], [15], [30], [48], [17], [19], [20], [45], [13], [12], [24], [40], [26], [35], [5], [29], [47], [32], [31], [33], [34], [27], [36], [14], [38], [39], [25], [43], [10], [16], [44], [23], [46], [1], [18]]
+transitions= [[35], [4], [6], [8], [3], [20], [32], [5], [9], [34], [37], [21], [13], [47], [16], [15], [26], [28], [39], [7], [12], [22], [23], [30], [11], [17], [19], [1], [29], [24], [31], [45], [33], [40], [25], [36], [10], [38], [27], [18], [41], [42], [43], [44], [2], [46], [14], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 41): ['a1']
+(2, 22): ['a0']
+(3, 8): ['a0']
+(4, 3): ['a0']
+(5, 4): ['a0']
+(6, 28): ['a0']
+(7, 6): ['a1']
+(8, 7): ['a0']
+(9, 11): ['a0']
+(10, 21): ['a0']
+(11, 37): ['a1']
+(12, 2): ['a0']
+(13, 9): ['a1']
+(14, 0): ['a1']
+(15, 42): ['a0']
+(16, 15): ['a0']
+(17, 30): ['a1']
+(18, 48): ['a1']
+(19, 17): ['a1']
+(20, 19): ['a0']
+(21, 20): ['a0']
+(22, 45): ['a0']
+(23, 13): ['a0']
+(24, 12): ['a0']
+(25, 24): ['a1']
+(26, 40): ['a0']
+(27, 26): ['a0']
+(28, 35): ['a1']
+(29, 5): ['a0']
+(30, 29): ['a0']
+(31, 47): ['a1']
+(32, 32): ['a1']
+(33, 31): ['a1']
+(34, 33): ['a1']
+(35, 34): ['a1']
+(36, 27): ['a0']
+(37, 36): ['a1']
+(38, 14): ['a0']
+(39, 38): ['a0']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 35): ['a1']
+(1, 4): ['a0']
+(2, 6): ['a0']
+(3, 8): ['a0']
+(4, 3): ['a0']
+(5, 20): ['a0']
+(6, 32): ['a1']
+(7, 5): ['a0']
+(8, 9): ['a0']
+(9, 34): ['a1']
+(10, 37): ['a1']
+(11, 21): ['a0']
+(12, 13): ['a0']
+(13, 47): ['a0']
+(14, 16): ['a0']
+(15, 15): ['a0']
+(16, 26): ['a0']
+(17, 28): ['a1']
+(18, 39): ['a0']
+(19, 7): ['a0']
+(20, 12): ['a0']
+(21, 22): ['a0']
+(22, 23): ['a0']
+(23, 30): ['a0']
+(24, 11): ['a1']
+(25, 17): ['a1']
+(26, 19): ['a0']
+(27, 1): ['a0']
+(28, 29): ['a0']
+(29, 24): ['a0']
+(30, 31): ['a1']
+(31, 45): ['a1']
+(32, 33): ['a1']
+(33, 40): ['a1']
+(34, 25): ['a1']
+(35, 36): ['a1']
+(36, 10): ['a1']
+(37, 38): ['a1']
+(38, 27): ['a0']
+(39, 18): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_37.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_37.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_37.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_38.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[13, 21, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[38], [], [33], [18], [21], [6], [5], [24], [7], [11], [0], [35], [22], [9], [13], [14], [15], [34], [17], [2], [19], [20], [10], [48], [3], [4], [25], [45], [27], [28], [39], [42], [37], [32], [12], [23], [36], [46], [31], [8], [29], [40], [41], [30], [43], [44], [26], [16], [47], [1]]
+transitions= [[6], [30], [44], [8], [27], [29], [7], [1], [15], [10], [21], [12], [28], [13], [42], [5], [18], [48], [45], [31], [11], [32], [23], [24], [25], [2], [20], [41], [16], [3], [33], [22], [4], [34], [35], [36], [37], [38], [39], [40], [14], [9], [43], [26], [19], [46], [47], [17], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 38): ['a0']
+(2, 33): ['a1']
+(3, 18): ['a1']
+(4, 21): ['a0']
+(5, 6): ['a0']
+(6, 5): ['a0']
+(7, 24): ['a0']
+(8, 7): ['a0']
+(9, 11): ['a1']
+(10, 0): ['a0']
+(11, 35): ['a0']
+(12, 22): ['a1']
+(13, 9): ['a1']
+(14, 13): ['a1']
+(15, 14): ['a0']
+(16, 15): ['a1']
+(17, 34): ['a0']
+(18, 17): ['a0']
+(19, 2): ['a1']
+(20, 19): ['a0']
+(21, 20): ['a0']
+(22, 10): ['a0']
+(23, 48): ['a1']
+(24, 3): ['a0']
+(25, 4): ['a0']
+(26, 25): ['a1']
+(27, 45): ['a0']
+(28, 27): ['a1']
+(29, 28): ['a0']
+(30, 39): ['a1']
+(31, 42): ['a0']
+(32, 37): ['a0']
+(33, 32): ['a0']
+(34, 12): ['a1']
+(35, 23): ['a1']
+(36, 36): ['a0']
+(37, 46): ['a0']
+(38, 31): ['a0']
+(39, 8): ['a0']
+(40, 29): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 6): ['a0']
+(1, 30): ['a1']
+(2, 44): ['a1']
+(3, 8): ['a0']
+(4, 27): ['a0']
+(5, 29): ['a0']
+(6, 7): ['a0']
+(7, 1): ['a0']
+(8, 15): ['a0']
+(9, 10): ['a1']
+(10, 21): ['a0']
+(11, 12): ['a1']
+(12, 28): ['a1']
+(13, 13): ['a1']
+(14, 42): ['a0']
+(15, 5): ['a1']
+(16, 18): ['a0']
+(17, 48): ['a0']
+(18, 45): ['a1']
+(19, 31): ['a0']
+(20, 11): ['a0']
+(21, 32): ['a0']
+(22, 23): ['a1']
+(23, 24): ['a1']
+(24, 25): ['a0']
+(25, 2): ['a1']
+(26, 20): ['a0']
+(27, 41): ['a1']
+(28, 16): ['a0']
+(29, 3): ['a1']
+(30, 33): ['a0']
+(31, 22): ['a0']
+(32, 4): ['a0']
+(33, 34): ['a1']
+(34, 35): ['a0']
+(35, 36): ['a0']
+(36, 37): ['a0']
+(37, 38): ['a0']
+(38, 39): ['a0']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p2: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_38.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_38.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_38.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_39.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[16, 21, 11, 0, 0, 0, 0, 0, 0]
+
+places= [[13], [], [47], [9], [30], [31], [42], [6], [39], [14], [38], [10], [5], [16], [3], [11], [24], [15], [26], [40], [19], [20], [32], [22], [23], [12], [25], [17], [27], [28], [29], [1], [4], [21], [33], [41], [35], [36], [37], [0], [7], [18], [46], [45], [44], [43], [8], [34], [2], [48]]
+transitions= [[13], [7], [5], [37], [21], [22], [6], [24], [9], [35], [44], [26], [23], [19], [15], [16], [17], [38], [14], [18], [49], [30], [11], [20], [25], [12], [27], [34], [10], [36], [31], [32], [33], [4], [29], [2], [28], [1], [39], [40], [41], [42], [43], [8], [45], [46], [47], [48], [3]] 
+
+
+--- ptarcs (size=49) ---
+(0, 13): ['a0']
+(2, 47): ['a0']
+(3, 9): ['a0']
+(4, 30): ['a1']
+(5, 31): ['a1']
+(6, 42): ['a0']
+(7, 6): ['a0']
+(8, 39): ['a1']
+(9, 14): ['a0']
+(10, 38): ['a0']
+(11, 10): ['a1']
+(12, 5): ['a0']
+(13, 16): ['a1']
+(14, 3): ['a1']
+(15, 11): ['a1']
+(16, 24): ['a1']
+(17, 15): ['a1']
+(18, 26): ['a1']
+(19, 40): ['a0']
+(20, 19): ['a1']
+(21, 20): ['a0']
+(22, 32): ['a0']
+(23, 22): ['a0']
+(24, 23): ['a0']
+(25, 12): ['a0']
+(26, 25): ['a1']
+(27, 17): ['a0']
+(28, 27): ['a1']
+(29, 28): ['a0']
+(30, 29): ['a0']
+(31, 1): ['a0']
+(32, 4): ['a0']
+(33, 21): ['a0']
+(34, 33): ['a1']
+(35, 41): ['a0']
+(36, 35): ['a0']
+(37, 36): ['a1']
+(38, 37): ['a0']
+(39, 0): ['a1']
+(40, 7): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 13): ['a1']
+(1, 7): ['a0']
+(2, 5): ['a1']
+(3, 37): ['a1']
+(4, 21): ['a0']
+(5, 22): ['a0']
+(6, 6): ['a0']
+(7, 24): ['a0']
+(8, 9): ['a0']
+(9, 35): ['a0']
+(10, 44): ['a1']
+(11, 26): ['a1']
+(12, 23): ['a0']
+(13, 19): ['a0']
+(14, 15): ['a0']
+(15, 16): ['a1']
+(16, 17): ['a1']
+(17, 38): ['a0']
+(18, 14): ['a0']
+(19, 18): ['a1']
+(20, 49): ['a0']
+(21, 30): ['a0']
+(22, 11): ['a0']
+(23, 20): ['a0']
+(24, 25): ['a1']
+(25, 12): ['a1']
+(26, 27): ['a1']
+(27, 34): ['a1']
+(28, 10): ['a0']
+(29, 36): ['a0']
+(30, 31): ['a1']
+(31, 32): ['a1']
+(32, 33): ['a0']
+(33, 4): ['a1']
+(34, 29): ['a1']
+(35, 2): ['a0']
+(36, 28): ['a1']
+(37, 1): ['a0']
+(38, 39): ['a0']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p4: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_39.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_39.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_39.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_40.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 16, 17, 0, 0, 0, 0, 0, 0]
+
+places= [[10], [], [16], [4], [31], [2], [22], [8], [11], [18], [24], [43], [37], [6], [46], [17], [12], [3], [14], [15], [19], [23], [21], [5], [1], [9], [28], [27], [35], [25], [29], [30], [34], [32], [33], [7], [20], [36], [0], [38], [39], [40], [44], [42], [26], [41], [45], [13], [47], [48]]
+transitions= [[39], [48], [6], [10], [42], [2], [43], [41], [9], [4], [31], [12], [13], [15], [30], [16], [22], [18], [19], [14], [49], [17], [23], [24], [33], [1], [27], [28], [29], [34], [11], [32], [25], [40], [37], [36], [46], [38], [20], [7], [8], [5], [26], [44], [45], [35], [47], [3], [21]] 
+
+
+--- ptarcs (size=49) ---
+(0, 10): ['a1']
+(2, 16): ['a1']
+(3, 4): ['a1']
+(4, 31): ['a1']
+(5, 2): ['a1']
+(6, 22): ['a1']
+(7, 8): ['a0']
+(8, 11): ['a1']
+(9, 18): ['a0']
+(10, 24): ['a1']
+(11, 43): ['a1']
+(12, 37): ['a1']
+(13, 6): ['a0']
+(14, 46): ['a1']
+(15, 17): ['a0']
+(16, 12): ['a1']
+(17, 3): ['a1']
+(18, 14): ['a1']
+(19, 15): ['a0']
+(20, 19): ['a1']
+(21, 23): ['a1']
+(22, 21): ['a1']
+(23, 5): ['a1']
+(24, 1): ['a0']
+(25, 9): ['a1']
+(26, 28): ['a1']
+(27, 27): ['a0']
+(28, 35): ['a0']
+(29, 25): ['a0']
+(30, 29): ['a1']
+(31, 30): ['a1']
+(32, 34): ['a1']
+(33, 32): ['a1']
+(34, 33): ['a1']
+(35, 7): ['a1']
+(36, 20): ['a1']
+(37, 36): ['a1']
+(38, 0): ['a0']
+(39, 38): ['a0']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 39): ['a0']
+(1, 48): ['a0']
+(2, 6): ['a1']
+(3, 10): ['a1']
+(4, 42): ['a1']
+(5, 2): ['a1']
+(6, 43): ['a0']
+(7, 41): ['a1']
+(8, 9): ['a0']
+(9, 4): ['a1']
+(10, 31): ['a1']
+(11, 12): ['a1']
+(12, 13): ['a1']
+(13, 15): ['a0']
+(14, 30): ['a1']
+(15, 16): ['a0']
+(16, 22): ['a1']
+(17, 18): ['a0']
+(18, 19): ['a0']
+(19, 14): ['a1']
+(20, 49): ['a1']
+(21, 17): ['a1']
+(22, 23): ['a1']
+(23, 24): ['a1']
+(24, 33): ['a1']
+(25, 1): ['a0']
+(26, 27): ['a0']
+(27, 28): ['a0']
+(28, 29): ['a1']
+(29, 34): ['a1']
+(30, 11): ['a1']
+(31, 32): ['a1']
+(32, 25): ['a1']
+(33, 40): ['a1']
+(34, 37): ['a1']
+(35, 36): ['a0']
+(36, 46): ['a1']
+(37, 38): ['a1']
+(38, 20): ['a0']
+(39, 7): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p7: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_40.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_40.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_40.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_41.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[18, 17, 13, 0, 0, 0, 0, 0, 0]
+
+places= [[23], [], [21], [2], [42], [19], [6], [35], [26], [8], [9], [18], [48], [12], [13], [14], [15], [44], [17], [39], [4], [20], [5], [29], [32], [36], [34], [7], [1], [25], [10], [30], [43], [47], [33], [11], [0], [24], [37], [38], [16], [40], [41], [31], [27], [22], [45], [46], [3], [28]]
+transitions= [[12], [39], [34], [8], [3], [13], [21], [15], [5], [18], [41], [25], [10], [11], [4], [14], [17], [42], [19], [20], [7], [22], [23], [24], [16], [26], [27], [28], [47], [30], [46], [32], [33], [31], [35], [36], [37], [1], [9], [40], [38], [6], [43], [44], [45], [2], [29], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 23): ['a0']
+(2, 21): ['a0']
+(3, 2): ['a0']
+(4, 42): ['a0']
+(5, 19): ['a0']
+(6, 6): ['a0']
+(7, 35): ['a0']
+(8, 26): ['a1']
+(9, 8): ['a0']
+(10, 9): ['a1']
+(11, 18): ['a1']
+(12, 48): ['a0']
+(13, 12): ['a1']
+(14, 13): ['a1']
+(15, 14): ['a0']
+(16, 15): ['a0']
+(17, 44): ['a0']
+(18, 17): ['a1']
+(19, 39): ['a1']
+(20, 4): ['a1']
+(21, 20): ['a0']
+(22, 5): ['a1']
+(23, 29): ['a0']
+(24, 32): ['a0']
+(25, 36): ['a1']
+(26, 34): ['a0']
+(27, 7): ['a0']
+(28, 1): ['a1']
+(29, 25): ['a0']
+(30, 10): ['a0']
+(31, 30): ['a1']
+(32, 43): ['a1']
+(33, 47): ['a0']
+(34, 33): ['a0']
+(35, 11): ['a1']
+(36, 0): ['a0']
+(37, 24): ['a1']
+(38, 37): ['a0']
+(39, 38): ['a1']
+(40, 16): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 12): ['a0']
+(1, 39): ['a1']
+(2, 34): ['a0']
+(3, 8): ['a1']
+(4, 3): ['a1']
+(5, 13): ['a1']
+(6, 21): ['a0']
+(7, 15): ['a0']
+(8, 5): ['a0']
+(9, 18): ['a1']
+(10, 41): ['a0']
+(11, 25): ['a1']
+(12, 10): ['a1']
+(13, 11): ['a1']
+(14, 4): ['a0']
+(15, 14): ['a0']
+(16, 17): ['a0']
+(17, 42): ['a1']
+(18, 19): ['a1']
+(19, 20): ['a0']
+(20, 7): ['a0']
+(21, 22): ['a0']
+(22, 23): ['a0']
+(23, 24): ['a0']
+(24, 16): ['a1']
+(25, 26): ['a0']
+(26, 27): ['a1']
+(27, 28): ['a1']
+(28, 47): ['a1']
+(29, 30): ['a0']
+(30, 46): ['a1']
+(31, 32): ['a1']
+(32, 33): ['a0']
+(33, 31): ['a0']
+(34, 35): ['a0']
+(35, 36): ['a0']
+(36, 37): ['a1']
+(37, 1): ['a0']
+(38, 9): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p8: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_41.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_41.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_41.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_42.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[12, 20, 16, 0, 0, 0, 0, 0, 0]
+
+places= [[39], [], [30], [19], [5], [4], [3], [14], [9], [34], [10], [40], [11], [1], [42], [2], [31], [21], [17], [0], [46], [24], [18], [35], [44], [20], [25], [26], [27], [28], [29], [23], [41], [6], [33], [8], [22], [36], [37], [38], [32], [12], [16], [13], [43], [47], [45], [15], [7], [48]]
+transitions= [[37], [9], [27], [5], [3], [6], [14], [44], [1], [29], [11], [21], [13], [18], [38], [49], [17], [26], [19], [20], [2], [30], [10], [24], [25], [7], [4], [8], [34], [22], [31], [32], [33], [39], [46], [36], [12], [15], [23], [40], [41], [42], [43], [28], [45], [35], [47], [48], [16]] 
+
+
+--- ptarcs (size=49) ---
+(0, 39): ['a1']
+(2, 30): ['a1']
+(3, 19): ['a0']
+(4, 5): ['a1']
+(5, 4): ['a0']
+(6, 3): ['a0']
+(7, 14): ['a0']
+(8, 9): ['a1']
+(9, 34): ['a0']
+(10, 10): ['a0']
+(11, 40): ['a0']
+(12, 11): ['a0']
+(13, 1): ['a0']
+(14, 42): ['a0']
+(15, 2): ['a1']
+(16, 31): ['a1']
+(17, 21): ['a1']
+(18, 17): ['a1']
+(19, 0): ['a1']
+(20, 46): ['a0']
+(21, 24): ['a0']
+(22, 18): ['a0']
+(23, 35): ['a1']
+(24, 44): ['a0']
+(25, 20): ['a1']
+(26, 25): ['a1']
+(27, 26): ['a1']
+(28, 27): ['a0']
+(29, 28): ['a1']
+(30, 29): ['a1']
+(31, 23): ['a0']
+(32, 41): ['a1']
+(33, 6): ['a0']
+(34, 33): ['a1']
+(35, 8): ['a0']
+(36, 22): ['a0']
+(37, 36): ['a1']
+(38, 37): ['a0']
+(39, 38): ['a1']
+(40, 32): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 37): ['a1']
+(1, 9): ['a0']
+(2, 27): ['a1']
+(3, 5): ['a0']
+(4, 3): ['a0']
+(5, 6): ['a1']
+(6, 14): ['a0']
+(7, 44): ['a0']
+(8, 1): ['a0']
+(9, 29): ['a1']
+(10, 11): ['a0']
+(11, 21): ['a0']
+(12, 13): ['a1']
+(13, 18): ['a1']
+(14, 38): ['a0']
+(15, 49): ['a1']
+(16, 17): ['a1']
+(17, 26): ['a1']
+(18, 19): ['a0']
+(19, 20): ['a0']
+(20, 2): ['a1']
+(21, 30): ['a1']
+(22, 10): ['a0']
+(23, 24): ['a0']
+(24, 25): ['a0']
+(25, 7): ['a1']
+(26, 4): ['a1']
+(27, 8): ['a0']
+(28, 34): ['a1']
+(29, 22): ['a1']
+(30, 31): ['a1']
+(31, 32): ['a1']
+(32, 33): ['a1']
+(33, 39): ['a1']
+(34, 46): ['a0']
+(35, 36): ['a1']
+(36, 12): ['a1']
+(37, 15): ['a0']
+(38, 23): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p3: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_42.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_42.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_42.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_43.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[15, 15, 18, 0, 0, 0, 0, 0, 0]
+
+places= [[34], [], [40], [22], [45], [0], [3], [14], [25], [8], [13], [10], [16], [35], [46], [17], [15], [20], [6], [31], [12], [11], [21], [18], [7], [24], [19], [26], [32], [28], [29], [30], [2], [27], [33], [23], [1], [36], [37], [38], [39], [5], [41], [42], [43], [4], [44], [9], [47], [48]]
+transitions= [[34], [31], [29], [48], [9], [27], [42], [11], [5], [1], [8], [37], [25], [16], [38], [39], [17], [18], [30], [40], [21], [10], [23], [24], [28], [26], [6], [13], [2], [19], [44], [32], [33], [12], [35], [49], [7], [15], [14], [20], [41], [43], [22], [3], [45], [46], [47], [4], [36]] 
+
+
+--- ptarcs (size=49) ---
+(0, 34): ['a1']
+(2, 40): ['a1']
+(3, 22): ['a1']
+(4, 45): ['a1']
+(5, 0): ['a1']
+(6, 3): ['a0']
+(7, 14): ['a0']
+(8, 25): ['a1']
+(9, 8): ['a0']
+(10, 13): ['a0']
+(11, 10): ['a1']
+(12, 16): ['a1']
+(13, 35): ['a0']
+(14, 46): ['a0']
+(15, 17): ['a1']
+(16, 15): ['a0']
+(17, 20): ['a1']
+(18, 6): ['a0']
+(19, 31): ['a1']
+(20, 12): ['a1']
+(21, 11): ['a0']
+(22, 21): ['a1']
+(23, 18): ['a1']
+(24, 7): ['a1']
+(25, 24): ['a1']
+(26, 19): ['a1']
+(27, 26): ['a0']
+(28, 32): ['a1']
+(29, 28): ['a1']
+(30, 29): ['a1']
+(31, 30): ['a0']
+(32, 2): ['a1']
+(33, 27): ['a0']
+(34, 33): ['a1']
+(35, 23): ['a0']
+(36, 1): ['a0']
+(37, 36): ['a0']
+(38, 37): ['a0']
+(39, 38): ['a0']
+(40, 39): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 34): ['a1']
+(1, 31): ['a0']
+(2, 29): ['a1']
+(3, 48): ['a0']
+(4, 9): ['a0']
+(5, 27): ['a0']
+(6, 42): ['a0']
+(7, 11): ['a1']
+(8, 5): ['a0']
+(9, 1): ['a1']
+(10, 8): ['a1']
+(11, 37): ['a0']
+(12, 25): ['a1']
+(13, 16): ['a0']
+(14, 38): ['a0']
+(15, 39): ['a0']
+(16, 17): ['a1']
+(17, 18): ['a1']
+(18, 30): ['a1']
+(19, 40): ['a1']
+(20, 21): ['a1']
+(21, 10): ['a1']
+(22, 23): ['a1']
+(23, 24): ['a0']
+(24, 28): ['a1']
+(25, 26): ['a1']
+(26, 6): ['a0']
+(27, 13): ['a0']
+(28, 2): ['a1']
+(29, 19): ['a1']
+(30, 44): ['a0']
+(31, 32): ['a1']
+(32, 33): ['a1']
+(33, 12): ['a1']
+(34, 35): ['a1']
+(35, 49): ['a0']
+(36, 7): ['a0']
+(37, 15): ['a0']
+(38, 14): ['a0']
+(39, 20): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p6: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_43.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_43.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_43.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_44.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[14, 17, 17, 0, 0, 0, 0, 0, 0]
+
+places= [[23], [], [5], [2], [19], [41], [20], [6], [21], [48], [7], [4], [11], [25], [13], [14], [15], [1], [33], [31], [8], [36], [9], [22], [18], [40], [24], [26], [43], [28], [29], [30], [39], [32], [12], [34], [35], [0], [37], [27], [16], [17], [10], [42], [38], [44], [45], [46], [47], [3]]
+transitions= [[48], [28], [38], [15], [47], [6], [27], [7], [33], [10], [31], [2], [23], [5], [29], [43], [17], [30], [19], [45], [21], [35], [16], [24], [25], [26], [36], [3], [12], [18], [11], [32], [9], [34], [22], [14], [37], [4], [39], [46], [41], [42], [1], [44], [20], [40], [13], [8], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 23): ['a1']
+(2, 5): ['a0']
+(3, 2): ['a1']
+(4, 19): ['a0']
+(5, 41): ['a0']
+(6, 20): ['a0']
+(7, 6): ['a0']
+(8, 21): ['a1']
+(9, 48): ['a0']
+(10, 7): ['a0']
+(11, 4): ['a0']
+(12, 11): ['a1']
+(13, 25): ['a0']
+(14, 13): ['a0']
+(15, 14): ['a1']
+(16, 15): ['a1']
+(17, 1): ['a0']
+(18, 33): ['a1']
+(19, 31): ['a0']
+(20, 8): ['a0']
+(21, 36): ['a0']
+(22, 9): ['a0']
+(23, 22): ['a0']
+(24, 18): ['a0']
+(25, 40): ['a1']
+(26, 24): ['a1']
+(27, 26): ['a0']
+(28, 43): ['a0']
+(29, 28): ['a1']
+(30, 29): ['a1']
+(31, 30): ['a1']
+(32, 39): ['a0']
+(33, 32): ['a0']
+(34, 12): ['a0']
+(35, 34): ['a1']
+(36, 35): ['a0']
+(37, 0): ['a1']
+(38, 37): ['a1']
+(39, 27): ['a1']
+(40, 16): ['a1']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 48): ['a1']
+(1, 28): ['a0']
+(2, 38): ['a1']
+(3, 15): ['a1']
+(4, 47): ['a0']
+(5, 6): ['a0']
+(6, 27): ['a0']
+(7, 7): ['a0']
+(8, 33): ['a0']
+(9, 10): ['a0']
+(10, 31): ['a1']
+(11, 2): ['a1']
+(12, 23): ['a0']
+(13, 5): ['a0']
+(14, 29): ['a1']
+(15, 43): ['a1']
+(16, 17): ['a1']
+(17, 30): ['a1']
+(18, 19): ['a0']
+(19, 45): ['a0']
+(20, 21): ['a0']
+(21, 35): ['a1']
+(22, 16): ['a0']
+(23, 24): ['a1']
+(24, 25): ['a1']
+(25, 26): ['a0']
+(26, 36): ['a0']
+(27, 3): ['a1']
+(28, 12): ['a1']
+(29, 18): ['a1']
+(30, 11): ['a1']
+(31, 32): ['a0']
+(32, 9): ['a0']
+(33, 34): ['a1']
+(34, 22): ['a1']
+(35, 14): ['a0']
+(36, 37): ['a0']
+(37, 4): ['a1']
+(38, 39): ['a1']
+(39, 46): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_44.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_44.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_44.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_45.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[22, 11, 15, 0, 0, 0, 0, 0, 0]
+
+places= [[11], [], [6], [7], [3], [4], [5], [25], [10], [8], [47], [2], [19], [12], [13], [27], [26], [42], [17], [18], [14], [31], [48], [22], [23], [24], [0], [15], [36], [28], [29], [30], [20], [32], [33], [34], [43], [21], [37], [38], [41], [40], [39], [16], [35], [44], [45], [46], [9], [1]]
+transitions= [[19], [4], [24], [40], [2], [3], [30], [8], [5], [14], [45], [23], [12], [18], [15], [41], [16], [35], [17], [25], [39], [34], [13], [9], [20], [31], [38], [47], [21], [10], [26], [32], [27], [46], [7], [1], [37], [33], [36], [6], [29], [42], [43], [44], [11], [22], [28], [48], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 11): ['a0']
+(2, 6): ['a0']
+(3, 7): ['a1']
+(4, 3): ['a0']
+(5, 4): ['a0']
+(6, 5): ['a1']
+(7, 25): ['a0']
+(8, 10): ['a1']
+(9, 8): ['a0']
+(10, 47): ['a0']
+(11, 2): ['a1']
+(12, 19): ['a1']
+(13, 12): ['a1']
+(14, 13): ['a0']
+(15, 27): ['a0']
+(16, 26): ['a1']
+(17, 42): ['a1']
+(18, 17): ['a0']
+(19, 18): ['a1']
+(20, 14): ['a0']
+(21, 31): ['a0']
+(22, 48): ['a1']
+(23, 22): ['a0']
+(24, 23): ['a1']
+(25, 24): ['a1']
+(26, 0): ['a1']
+(27, 15): ['a0']
+(28, 36): ['a0']
+(29, 28): ['a0']
+(30, 29): ['a0']
+(31, 30): ['a0']
+(32, 20): ['a0']
+(33, 32): ['a0']
+(34, 33): ['a1']
+(35, 34): ['a0']
+(36, 43): ['a0']
+(37, 21): ['a1']
+(38, 37): ['a1']
+(39, 38): ['a0']
+(40, 41): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 19): ['a1']
+(1, 4): ['a0']
+(2, 24): ['a1']
+(3, 40): ['a0']
+(4, 2): ['a0']
+(5, 3): ['a1']
+(6, 30): ['a0']
+(7, 8): ['a1']
+(8, 5): ['a0']
+(9, 14): ['a0']
+(10, 45): ['a1']
+(11, 23): ['a0']
+(12, 12): ['a1']
+(13, 18): ['a0']
+(14, 15): ['a0']
+(15, 41): ['a0']
+(16, 16): ['a1']
+(17, 35): ['a0']
+(18, 17): ['a1']
+(19, 25): ['a1']
+(20, 39): ['a0']
+(21, 34): ['a1']
+(22, 13): ['a0']
+(23, 9): ['a1']
+(24, 20): ['a1']
+(25, 31): ['a0']
+(26, 38): ['a1']
+(27, 47): ['a0']
+(28, 21): ['a0']
+(29, 10): ['a0']
+(30, 26): ['a0']
+(31, 32): ['a0']
+(32, 27): ['a0']
+(33, 46): ['a1']
+(34, 7): ['a0']
+(35, 1): ['a1']
+(36, 37): ['a0']
+(37, 33): ['a1']
+(38, 36): ['a0']
+(39, 6): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p3: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_45.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_45.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_45.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_46.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[16, 13, 19, 0, 0, 0, 0, 0, 0]
+
+places= [[4], [], [32], [2], [3], [1], [5], [6], [17], [8], [40], [33], [13], [19], [11], [39], [15], [16], [9], [18], [12], [20], [29], [22], [28], [24], [43], [26], [7], [23], [35], [14], [31], [10], [27], [34], [21], [36], [37], [38], [30], [0], [41], [42], [44], [25], [45], [46], [47], [48]]
+transitions= [[17], [9], [23], [38], [42], [5], [21], [26], [16], [19], [49], [13], [43], [27], [47], [4], [22], [25], [10], [20], [6], [35], [39], [1], [46], [12], [14], [37], [29], [30], [31], [8], [33], [34], [15], [36], [28], [3], [2], [40], [41], [7], [32], [44], [45], [18], [48], [24], [11]] 
+
+
+--- ptarcs (size=49) ---
+(0, 4): ['a1']
+(2, 32): ['a1']
+(3, 2): ['a1']
+(4, 3): ['a1']
+(5, 1): ['a0']
+(6, 5): ['a0']
+(7, 6): ['a0']
+(8, 17): ['a0']
+(9, 8): ['a0']
+(10, 40): ['a0']
+(11, 33): ['a1']
+(12, 13): ['a0']
+(13, 19): ['a1']
+(14, 11): ['a1']
+(15, 39): ['a1']
+(16, 15): ['a0']
+(17, 16): ['a1']
+(18, 9): ['a0']
+(19, 18): ['a0']
+(20, 12): ['a1']
+(21, 20): ['a0']
+(22, 29): ['a1']
+(23, 22): ['a1']
+(24, 28): ['a1']
+(25, 24): ['a0']
+(26, 43): ['a0']
+(27, 26): ['a0']
+(28, 7): ['a0']
+(29, 23): ['a1']
+(30, 35): ['a1']
+(31, 14): ['a0']
+(32, 31): ['a1']
+(33, 10): ['a0']
+(34, 27): ['a0']
+(35, 34): ['a1']
+(36, 21): ['a1']
+(37, 36): ['a0']
+(38, 37): ['a1']
+(39, 38): ['a1']
+(40, 30): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 17): ['a1']
+(1, 9): ['a0']
+(2, 23): ['a1']
+(3, 38): ['a1']
+(4, 42): ['a1']
+(5, 5): ['a0']
+(6, 21): ['a0']
+(7, 26): ['a0']
+(8, 16): ['a0']
+(9, 19): ['a0']
+(10, 49): ['a0']
+(11, 13): ['a1']
+(12, 43): ['a1']
+(13, 27): ['a0']
+(14, 47): ['a0']
+(15, 4): ['a0']
+(16, 22): ['a1']
+(17, 25): ['a0']
+(18, 10): ['a0']
+(19, 20): ['a1']
+(20, 6): ['a0']
+(21, 35): ['a1']
+(22, 39): ['a1']
+(23, 1): ['a1']
+(24, 46): ['a0']
+(25, 12): ['a0']
+(26, 14): ['a0']
+(27, 37): ['a0']
+(28, 29): ['a1']
+(29, 30): ['a1']
+(30, 31): ['a0']
+(31, 8): ['a1']
+(32, 33): ['a1']
+(33, 34): ['a1']
+(34, 15): ['a1']
+(35, 36): ['a1']
+(36, 28): ['a0']
+(37, 3): ['a1']
+(38, 2): ['a1']
+(39, 40): ['a1']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p5: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_46.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_46.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_46.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_47.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[17, 17, 14, 0, 0, 0, 0, 0, 0]
+
+places= [[36], [], [9], [31], [6], [8], [21], [45], [7], [5], [16], [10], [24], [12], [41], [14], [15], [11], [18], [42], [3], [20], [22], [1], [46], [2], [25], [26], [27], [28], [29], [30], [23], [4], [33], [34], [43], [38], [37], [13], [39], [40], [32], [17], [35], [44], [0], [19], [47], [48]]
+transitions= [[45], [27], [13], [26], [8], [18], [48], [5], [29], [30], [4], [34], [3], [14], [11], [2], [17], [49], [19], [20], [28], [22], [35], [24], [25], [15], [31], [38], [9], [10], [21], [32], [33], [12], [23], [41], [37], [16], [39], [36], [1], [42], [43], [44], [40], [46], [47], [7], [6]] 
+
+
+--- ptarcs (size=49) ---
+(0, 36): ['a0']
+(2, 9): ['a0']
+(3, 31): ['a1']
+(4, 6): ['a1']
+(5, 8): ['a0']
+(6, 21): ['a0']
+(7, 45): ['a0']
+(8, 7): ['a0']
+(9, 5): ['a1']
+(10, 16): ['a1']
+(11, 10): ['a0']
+(12, 24): ['a1']
+(13, 12): ['a1']
+(14, 41): ['a0']
+(15, 14): ['a0']
+(16, 15): ['a1']
+(17, 11): ['a0']
+(18, 18): ['a1']
+(19, 42): ['a1']
+(20, 3): ['a1']
+(21, 20): ['a0']
+(22, 22): ['a0']
+(23, 1): ['a1']
+(24, 46): ['a1']
+(25, 2): ['a1']
+(26, 25): ['a1']
+(27, 26): ['a1']
+(28, 27): ['a0']
+(29, 28): ['a0']
+(30, 29): ['a0']
+(31, 30): ['a1']
+(32, 23): ['a1']
+(33, 4): ['a0']
+(34, 33): ['a0']
+(35, 34): ['a0']
+(36, 43): ['a0']
+(37, 38): ['a0']
+(38, 37): ['a0']
+(39, 13): ['a0']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 45): ['a1']
+(1, 27): ['a1']
+(2, 13): ['a1']
+(3, 26): ['a1']
+(4, 8): ['a0']
+(5, 18): ['a1']
+(6, 48): ['a1']
+(7, 5): ['a0']
+(8, 29): ['a0']
+(9, 30): ['a0']
+(10, 4): ['a0']
+(11, 34): ['a0']
+(12, 3): ['a1']
+(13, 14): ['a0']
+(14, 11): ['a0']
+(15, 2): ['a1']
+(16, 17): ['a1']
+(17, 49): ['a1']
+(18, 19): ['a1']
+(19, 20): ['a0']
+(20, 28): ['a0']
+(21, 22): ['a0']
+(22, 35): ['a0']
+(23, 24): ['a1']
+(24, 25): ['a1']
+(25, 15): ['a1']
+(26, 31): ['a1']
+(27, 38): ['a0']
+(28, 9): ['a0']
+(29, 10): ['a0']
+(30, 21): ['a1']
+(31, 32): ['a1']
+(32, 33): ['a0']
+(33, 12): ['a0']
+(34, 23): ['a0']
+(35, 41): ['a0']
+(36, 37): ['a0']
+(37, 16): ['a0']
+(38, 39): ['a0']
+(39, 36): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p3: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_47.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_47.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_47.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_48.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[22, 14, 12, 0, 0, 0, 0, 0, 0]
+
+places= [[38], [], [19], [23], [7], [8], [5], [15], [3], [6], [46], [12], [11], [1], [9], [4], [36], [16], [32], [18], [14], [20], [21], [29], [2], [10], [25], [26], [27], [28], [22], [30], [31], [43], [33], [34], [35], [0], [37], [24], [39], [40], [41], [42], [48], [44], [45], [13], [47], [17]]
+transitions= [[29], [19], [26], [2], [23], [21], [22], [8], [46], [12], [45], [3], [42], [14], [28], [40], [10], [1], [43], [27], [17], [7], [31], [24], [25], [4], [20], [15], [36], [30], [5], [35], [34], [38], [18], [32], [37], [41], [39], [16], [48], [13], [6], [44], [11], [9], [47], [33], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 38): ['a1']
+(2, 19): ['a0']
+(3, 23): ['a0']
+(4, 7): ['a1']
+(5, 8): ['a0']
+(6, 5): ['a0']
+(7, 15): ['a0']
+(8, 3): ['a0']
+(9, 6): ['a0']
+(10, 46): ['a1']
+(11, 12): ['a0']
+(12, 11): ['a0']
+(13, 1): ['a0']
+(14, 9): ['a0']
+(15, 4): ['a0']
+(16, 36): ['a1']
+(17, 16): ['a1']
+(18, 32): ['a0']
+(19, 18): ['a0']
+(20, 14): ['a1']
+(21, 20): ['a0']
+(22, 21): ['a0']
+(23, 29): ['a0']
+(24, 2): ['a1']
+(25, 10): ['a1']
+(26, 25): ['a1']
+(27, 26): ['a0']
+(28, 27): ['a1']
+(29, 28): ['a1']
+(30, 22): ['a0']
+(31, 30): ['a0']
+(32, 31): ['a0']
+(33, 43): ['a1']
+(34, 33): ['a0']
+(35, 34): ['a0']
+(36, 35): ['a1']
+(37, 0): ['a1']
+(38, 37): ['a0']
+(39, 24): ['a0']
+(40, 39): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 29): ['a1']
+(1, 19): ['a0']
+(2, 26): ['a1']
+(3, 2): ['a0']
+(4, 23): ['a0']
+(5, 21): ['a0']
+(6, 22): ['a0']
+(7, 8): ['a1']
+(8, 46): ['a0']
+(9, 12): ['a0']
+(10, 45): ['a1']
+(11, 3): ['a0']
+(12, 42): ['a0']
+(13, 14): ['a1']
+(14, 28): ['a1']
+(15, 40): ['a0']
+(16, 10): ['a1']
+(17, 1): ['a0']
+(18, 43): ['a0']
+(19, 27): ['a0']
+(20, 17): ['a0']
+(21, 7): ['a0']
+(22, 31): ['a0']
+(23, 24): ['a0']
+(24, 25): ['a0']
+(25, 4): ['a1']
+(26, 20): ['a0']
+(27, 15): ['a1']
+(28, 36): ['a1']
+(29, 30): ['a0']
+(30, 5): ['a0']
+(31, 35): ['a0']
+(32, 34): ['a0']
+(33, 38): ['a0']
+(34, 18): ['a0']
+(35, 32): ['a1']
+(36, 37): ['a1']
+(37, 41): ['a0']
+(38, 39): ['a1']
+(39, 16): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a1']
+p2: ['a0']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_48.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_48.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_48.lp
+Filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_49.lp
+False
+8
+0
+
+█▀ ▀█▀ ▄▀█ ▀█▀ █ █▀ ▀█▀ █ █▀▀ █▀
+▄█  █  █▀█  █  █ ▄█  █  █ █▄▄ ▄█
+
+Places: 50
+Transitions: 49
+Ptarcs: 49
+Tparcs: 49 
+
+Place average  IN degree:  0.98  ( max: 1 ) on pl 1
+Place average OUT degree:  0.98  ( max: 1 ) on pl 0
+Trans average  IN degree:  1.0  ( max: 1 ) on tr 0
+Trans average OUT degree:  1.0  ( max: 1 ) on tr 0
+
+PLACE IN-OUT DIFF:  [-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+TRANS IN-OUT DIFF:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ R1 R2 R3 R4 R5 R6 R7 R8 R9
+[16, 17, 15, 0, 0, 0, 0, 0, 0]
+
+places= [[16], [], [18], [2], [6], [30], [5], [3], [35], [42], [11], [40], [0], [4], [1], [14], [15], [10], [17], [9], [19], [24], [21], [25], [23], [20], [22], [32], [45], [28], [29], [12], [13], [36], [33], [43], [31], [26], [37], [38], [44], [7], [41], [8], [34], [39], [27], [48], [47], [46]]
+transitions= [[28], [22], [16], [29], [38], [5], [18], [15], [34], [21], [11], [35], [13], [20], [9], [4], [17], [7], [19], [14], [10], [6], [3], [2], [25], [26], [47], [40], [24], [27], [31], [48], [33], [8], [12], [36], [39], [23], [37], [42], [41], [30], [43], [44], [45], [46], [1], [32], [49]] 
+
+
+--- ptarcs (size=49) ---
+(0, 16): ['a0']
+(2, 18): ['a0']
+(3, 2): ['a0']
+(4, 6): ['a0']
+(5, 30): ['a0']
+(6, 5): ['a0']
+(7, 3): ['a0']
+(8, 35): ['a1']
+(9, 42): ['a1']
+(10, 11): ['a1']
+(11, 40): ['a1']
+(12, 0): ['a1']
+(13, 4): ['a0']
+(14, 1): ['a0']
+(15, 14): ['a1']
+(16, 15): ['a0']
+(17, 10): ['a1']
+(18, 17): ['a0']
+(19, 9): ['a1']
+(20, 19): ['a0']
+(21, 24): ['a1']
+(22, 21): ['a0']
+(23, 25): ['a1']
+(24, 23): ['a1']
+(25, 20): ['a1']
+(26, 22): ['a0']
+(27, 32): ['a0']
+(28, 45): ['a1']
+(29, 28): ['a0']
+(30, 29): ['a0']
+(31, 12): ['a1']
+(32, 13): ['a0']
+(33, 36): ['a0']
+(34, 33): ['a1']
+(35, 43): ['a1']
+(36, 31): ['a1']
+(37, 26): ['a0']
+(38, 37): ['a0']
+(39, 38): ['a0']
+(40, 44): ['a0']
+... (showing first 40)
+--- end ptarcs ---
+
+
+--- tparcs (size=49) ---
+(0, 28): ['a1']
+(1, 22): ['a0']
+(2, 16): ['a0']
+(3, 29): ['a0']
+(4, 38): ['a0']
+(5, 5): ['a0']
+(6, 18): ['a0']
+(7, 15): ['a1']
+(8, 34): ['a1']
+(9, 21): ['a1']
+(10, 11): ['a1']
+(11, 35): ['a1']
+(12, 13): ['a1']
+(13, 20): ['a0']
+(14, 9): ['a1']
+(15, 4): ['a0']
+(16, 17): ['a0']
+(17, 7): ['a0']
+(18, 19): ['a0']
+(19, 14): ['a0']
+(20, 10): ['a1']
+(21, 6): ['a0']
+(22, 3): ['a0']
+(23, 2): ['a1']
+(24, 25): ['a1']
+(25, 26): ['a1']
+(26, 47): ['a0']
+(27, 40): ['a0']
+(28, 24): ['a0']
+(29, 27): ['a0']
+(30, 31): ['a0']
+(31, 48): ['a1']
+(32, 33): ['a0']
+(33, 8): ['a1']
+(34, 12): ['a1']
+(35, 36): ['a1']
+(36, 39): ['a0']
+(37, 23): ['a0']
+(38, 37): ['a0']
+(39, 42): ['a0']
+... (showing first 40)
+--- end tparcs ---
+
+['a0', 'a1']
+
+=== Single-Token RPN (Globally Unique Tokens) ===
+
+=== Final Token Placement ===
+p0: ['a0']
+p8: ['a1']
+
+Total: 2 single tokens, 0 bonds
+Final filename: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_49.lp
+Running command: /usr/local/bin/clingo /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_49.lp /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/lp_files_run/wellformed.lp
+✔️ Well-formed, visualizing...
+✅ created: /Users/eleftheriakouppari/Desktop/PHD/CURRENT/CODE/PhD-RPN-ASP/RandomPetriNetsGenerator/RESULTS_full/places_to_stop/50/r1_r2_r3/no_bonds/token_types_2/randomPN_49.lp

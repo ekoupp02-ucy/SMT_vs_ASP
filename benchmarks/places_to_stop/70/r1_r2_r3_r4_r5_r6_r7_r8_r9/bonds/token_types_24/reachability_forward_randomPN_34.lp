@@ -1,0 +1,18 @@
+:- not holds(p0,a1,11).
+:- not holds(p0,a10,11).
+:- not holds(p0,a18,11).
+:- not holds(p0,a4,11).
+:- not holds(p13,a11,11).
+:- not holds(p25,a22,11).
+:- not holds(p3,a23,11).
+:- not holds(p4,a20,11).
+:- not holdsbonds(p16,a16,a7,11).
+:- not holdsbonds(p19,a2,a21,11).
+:- not holdsbonds(p2,a6,a8,11).
+:- not holdsbonds(p3,a13,a17,11).
+:- not holdsbonds(p32,a0,a12,11).
+:- not holdsbonds(p43,a5,a9,11).
+:- not holdsbonds(p45,a14,a3,11).
+:- not holdsbonds(p47,a15,a19,11).
+time(0..10).
+history(0..11).

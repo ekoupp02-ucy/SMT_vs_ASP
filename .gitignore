@@ -8,7 +8,7 @@ logs/
 # reproducible from the generator and the runners, so they do not belong in the
 # repository.  For the paper, the measured CSVs ship as an artifact instead.
 # ---------------------------------------------------------------------------
-benchmarks/
+benchmarks/mcc
 results/
 results_parallel/
 ProduceReachabilities/results_parallel/

@@ -1,0 +1,16 @@
+% generation_policy: direct_relaxed_full
+:- not holds(p0,a12,17).
+:- not holds(p2,a0,17).
+:- not holds(p3,a19,17).
+:- not holds(p30,a5,17).
+:- not holds(p8,a8,17).
+:- not holds(p9,a4,17).
+:- not holdsbonds(p15,a18,a3,17).
+:- not holdsbonds(p20,a11,a13,17).
+:- not holdsbonds(p26,a1,a2,17).
+:- not holdsbonds(p28,a15,a16,17).
+:- not holdsbonds(p45,a10,a6,17).
+:- not holdsbonds(p48,a17,a7,17).
+:- not holdsbonds(p5,a14,a9,17).
+time(0..16).
+history(0..17).

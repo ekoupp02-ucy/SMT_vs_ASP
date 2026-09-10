@@ -1,0 +1,4 @@
+% generation_policy: strict
+:- not holds(p25,a1,26).
+time(0..25).
+history(0..26).

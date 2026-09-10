@@ -63,6 +63,8 @@ from pathlib import Path
 
 ENCODING = {"Forward": "forwardCycles.lp", "Causal": "causalCycles.lp",
             "NonCausal": "nonCausalCycles.lp"}
+SMT_SEMANTICS = {"Forward": "forward", "Causal": "causal",
+                 "NonCausal": "noncausal"}
 TAG = {"Forward": "forward", "Causal": "causal", "NonCausal": "nonCausal"}
 FIELDS = ["mode", "horizon", "places", "rules", "bondtype", "token_types",
           "name", "model",
@@ -111,8 +113,10 @@ def ground_size(model: Path, target: Path, mode: str, asp_dir: Path,
 def formula_size(model: Path, target: Path, mode: str, encoder: Path,
                  general: Path, timeout: int, work: Path):
     out = work / "f.smt2"
+    # The translator takes -s, not --mode, and its choices are lowercase.  With
+    # no -o it writes SMT-LIB to stdout, which is what is being streamed here.
     cmd = [sys.executable, str(encoder), str(model), str(target), str(general),
-           "--mode", mode.lower().replace("noncausal", "noncausal")]
+           "-s", SMT_SEMANTICS[mode]]
     t0 = time.perf_counter()
     try:
         with out.open("wb") as fh:

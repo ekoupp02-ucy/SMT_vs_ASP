@@ -1,0 +1,57 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  TOKEN & BOND DISTRIBUTION %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%            ARCS             %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ptarcb(p0,t1,a0,a1).
+ptarcb(p2,t4,a0,a1).
+ptarc(p2,t11,a0).
+ptarc(p3,t14,a1).
+ptarcb(p5,t3,a0,a1).
+ptarc(p7,t0,a1).
+ptarc(p7,t12,a1).
+ptarc(p8,t6,a1).
+ptarc(p9,t5,a0).
+ptarc(p9,t10,a0).
+ptarc(p10,t7,a1).
+ptarc(p10,t7,a0).
+ptarc(p11,t2,a1).
+ptarc(p11,t2,a0).
+ptarc(p12,t13,a1).
+ptarc(p12,t15,a1).
+ptarc(p13,t5,a1).
+ptarcb(p13,t17,a0,a1).
+ptarc(p16,t8,a0).
+ptarc(p17,t9,a1).
+ptarc(p18,t16,a0).
+ptarc(p19,t18,a0).
+tparc(t0,p8,a1).
+tparcb(t1,p2,a0,a1).
+tparc(t2,p10,a0).
+tparc(t2,p10,a1).
+tparcb(t3,p6,a0,a1).
+tparcb(t4,p7,a0,a1).
+tparc(t5,p7,a0).
+tparc(t5,p7,a1).
+tparc(t6,p12,a1).
+tparc(t7,p1,a0).
+tparc(t7,p14,a1).
+tparc(t8,p18,a0).
+tparc(t9,p3,a1).
+tparc(t10,p9,a0).
+tparc(t11,p13,a0).
+tparc(t12,p8,a1).
+tparc(t13,p12,a1).
+tparc(t14,p16,a1).
+tparc(t15,p17,a1).
+tparc(t16,p11,a0).
+tparcb(t17,p7,a0,a1).
+tparc(t18,p5,a0).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%       INITIAL MARKING       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+holdsbonds(p0,a0,a1,0).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%            TIME             %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

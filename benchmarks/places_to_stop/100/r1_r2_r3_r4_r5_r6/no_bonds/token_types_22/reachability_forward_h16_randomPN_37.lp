@@ -1,0 +1,25 @@
+% generation_policy: strict
+:- not holds(p10,a15,17).
+:- not holds(p10,a18,17).
+:- not holds(p10,a2,17).
+:- not holds(p16,a17,17).
+:- not holds(p18,a7,17).
+:- not holds(p23,a0,17).
+:- not holds(p23,a12,17).
+:- not holds(p24,a19,17).
+:- not holds(p24,a6,17).
+:- not holds(p29,a20,17).
+:- not holds(p3,a1,17).
+:- not holds(p5,a10,17).
+:- not holds(p6,a11,17).
+:- not holds(p6,a14,17).
+:- not holds(p62,a4,17).
+:- not holds(p69,a13,17).
+:- not holds(p75,a16,17).
+:- not holds(p76,a9,17).
+:- not holds(p9,a3,17).
+:- not holds(p90,a21,17).
+:- not holds(p91,a5,17).
+:- not holds(p93,a8,17).
+time(0..16).
+history(0..17).

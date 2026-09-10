@@ -37,8 +37,8 @@ import time
 from collections import Counter
 
 configs = [
-    ("h10 ASP Forward", "OUTPUT_compare_h10_forward", "ASP", "Forward"),
-    ("h10 SMT Forward", "OUTPUT_compare_h10_forward", "SMT", "Forward"),
+    ("h10 ASP Forward", "OUTPUT_compare_h10", "ASP", "Forward"),
+    ("h10 SMT Forward", "OUTPUT_compare_h10", "SMT", "Forward"),
     ("h10 ASP Causal", "OUTPUT_compare_h10", "ASP", "Causal"),
     ("h10 SMT Causal", "OUTPUT_compare_h10", "SMT", "Causal"),
     ("h10 ASP NonCausal", "OUTPUT_compare_h10", "ASP", "NonCausal"),

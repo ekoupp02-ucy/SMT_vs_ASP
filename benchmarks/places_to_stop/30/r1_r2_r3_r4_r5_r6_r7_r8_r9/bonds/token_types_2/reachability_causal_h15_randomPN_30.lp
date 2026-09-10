@@ -1,0 +1,5 @@
+% generation_policy: relaxed_fallback
+:- not holds(p4,a1,16).
+:- not holds(p7,a0,16).
+time(0..15).
+history(0..16).

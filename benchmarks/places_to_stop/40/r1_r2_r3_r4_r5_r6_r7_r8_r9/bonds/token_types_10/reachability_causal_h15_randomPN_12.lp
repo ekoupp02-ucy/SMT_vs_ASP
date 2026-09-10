@@ -1,0 +1,9 @@
+% generation_policy: strict
+:- not holds(p0,a5,16).
+:- not holds(p6,a1,16).
+:- not holdsbonds(p0,a0,a8,16).
+:- not holdsbonds(p12,a2,a7,16).
+:- not holdsbonds(p18,a3,a6,16).
+:- not holdsbonds(p26,a4,a9,16).
+time(0..15).
+history(0..16).

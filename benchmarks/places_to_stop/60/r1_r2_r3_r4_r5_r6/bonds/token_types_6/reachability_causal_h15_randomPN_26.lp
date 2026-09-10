@@ -1,0 +1,6 @@
+% generation_policy: relaxed_fallback
+:- not holdsbonds(p27,a0,a5,16).
+:- not holdsbonds(p59,a1,a4,16).
+:- not holdsbonds(p7,a2,a3,16).
+time(0..15).
+history(0..16).

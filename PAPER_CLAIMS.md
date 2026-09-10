@@ -228,6 +228,49 @@ a narration of any particular encoding's history.
 
 ---
 
+## Supporting result — why the engines differ: construction size, not search
+
+**What we say.** The gap between ASP and SMT is explained by the size of the
+object each engine constructs before searching, and by nothing else. Grounding
+can omit a rule whose body can never be satisfied, so the ground program tracks
+what is structurally possible in the net. The SMT formula must be correct for
+every assignment, not only reachable ones, so it tracks the whole state space.
+Where the possible is much smaller than the space, SMT builds far more, and it is
+correspondingly slower.
+
+**Evidence**, horizon 10, ~56 instances per mode, both objects built and neither
+solved:
+
+| | ASP ground | SMT formula | form/ground | SMT/ASP time |
+|---|---|---|---|---|
+| Forward | 157 KB | 525 KB | 3.24 | 7.8× |
+| Causal | 1,249 KB | 3,073 KB | 2.51 | 5.1× |
+| Out-of-causal | 1,883 KB | 24,639 KB | 12.92 | 28× |
+
+The time ratio is **2.0 to 2.4 times the size ratio in all three semantics**, a
+range of ten percent across cases whose ratios differ five-fold. One constant,
+three semantics.
+
+The mechanism is visible in the absolute figures. From causal to out-of-causal,
+ASP's ground program grows 1.5× while SMT's formula grows 8×. ASP states
+relocation and component membership as rules that ground compactly; SMT must
+write constraints over token pairs at every step. That is why out-of-causal is
+where the two engines separate.
+
+**Figure.** Formula size against ground size, log-log, one point per instance,
+coloured by semantics, with the time ratio on a second panel. Not yet built.
+
+**Status.** **Pending.** These rows are all 10-place nets, because the probe
+walks cells in order. They explain the *level* of the ratio at one size, not the
+*trend*: why causal stays flat at 5.1 → 6.7 across sizes while out-of-causal
+climbs 28 → 298. The prediction is that `formula_bytes / ground_bytes` stays
+roughly constant with size for causal and grows tenfold for out-of-causal. That
+is the real test and it needs the 20 to 100 place rows.
+
+Data: `results/size_ratio/h10.csv`, produced by `validation/size_ratio_probe.py`.
+
+---
+
 ## Supporting result — the nominal horizon is a poor proxy for problem difficulty
 
 **What we say.** Instances the campaign treats as one difficulty class are not

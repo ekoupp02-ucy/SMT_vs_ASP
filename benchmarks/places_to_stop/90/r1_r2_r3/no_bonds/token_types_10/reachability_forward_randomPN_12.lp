@@ -1,0 +1,12 @@
+:- not holds(p10,a7,11).
+:- not holds(p28,a0,11).
+:- not holds(p43,a3,11).
+:- not holds(p50,a4,11).
+:- not holds(p62,a5,11).
+:- not holds(p64,a9,11).
+:- not holds(p68,a2,11).
+:- not holds(p85,a8,11).
+:- not holds(p89,a6,11).
+:- not holds(p9,a1,11).
+time(0..10).
+history(0..11).
