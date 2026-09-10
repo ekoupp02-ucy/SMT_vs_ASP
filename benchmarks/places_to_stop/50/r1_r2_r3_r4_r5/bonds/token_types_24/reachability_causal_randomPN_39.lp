@@ -13,10 +13,10 @@
 :- not holds(p37,a11,11).
 :- not holds(p4,a2,11).
 :- not holds(p41,a15,11).
+:- not holdsbonds(p13,a12,a4,11).
 :- not holdsbonds(p15,a1,a6,11).
 :- not holdsbonds(p2,a21,a23,11).
 :- not holdsbonds(p25,a10,a16,11).
-:- not holdsbonds(p36,a12,a4,11).
-:- not holdsbonds(p6,a18,a9,11).
+:- not holdsbonds(p41,a18,a9,11).
 time(0..10).
 history(0..11).

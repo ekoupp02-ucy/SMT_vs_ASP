@@ -8,8 +8,8 @@
 :- not holds(p13,a1,11).
 :- not holds(p16,a13,11).
 :- not holds(p20,a14,11).
+:- not holds(p20,a19,11).
 :- not holds(p20,a7,11).
-:- not holds(p21,a19,11).
 :- not holds(p25,a18,11).
 :- not holds(p31,a17,11).
 :- not holds(p31,a9,11).

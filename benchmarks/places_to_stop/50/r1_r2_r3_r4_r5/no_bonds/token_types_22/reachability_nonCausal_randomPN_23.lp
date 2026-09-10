@@ -11,6 +11,7 @@
 :- not holds(p32,a10,11).
 :- not holds(p32,a18,11).
 :- not holds(p34,a15,11).
+:- not holds(p37,a16,11).
 :- not holds(p4,a20,11).
 :- not holds(p42,a21,11).
 :- not holds(p46,a9,11).

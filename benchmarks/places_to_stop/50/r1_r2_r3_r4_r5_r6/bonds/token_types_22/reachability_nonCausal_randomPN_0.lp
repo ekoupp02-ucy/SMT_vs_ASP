@@ -1,21 +1,21 @@
-% generation_policy: strict
+% generation_policy: direct_relaxed_full
 :- not holds(p0,a17,11).
+:- not holds(p10,a8,11).
+:- not holds(p13,a12,11).
 :- not holds(p15,a15,11).
+:- not holds(p19,a13,11).
+:- not holds(p19,a18,11).
 :- not holds(p2,a11,11).
 :- not holds(p2,a3,11).
 :- not holds(p22,a19,11).
-:- not holds(p26,a18,11).
-:- not holds(p31,a12,11).
+:- not holds(p3,a10,11).
 :- not holds(p34,a0,11).
-:- not holds(p35,a10,11).
-:- not holds(p36,a13,11).
-:- not holds(p38,a21,11).
-:- not holds(p48,a8,11).
-:- not holds(p7,a6,11).
-:- not holds(p8,a1,11).
+:- not holds(p4,a1,11).
+:- not holds(p42,a21,11).
+:- not holds(p9,a6,11).
 :- not holdsbonds(p10,a5,a7,11).
-:- not holdsbonds(p29,a16,a4,11).
 :- not holdsbonds(p34,a14,a20,11).
+:- not holdsbonds(p47,a16,a4,11).
 :- not holdsbonds(p48,a2,a9,11).
 time(0..10).
 history(0..11).

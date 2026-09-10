@@ -11,10 +11,10 @@
 :- not holds(p20,a7,11).
 :- not holds(p26,a0,11).
 :- not holds(p28,a10,11).
+:- not holds(p35,a11,11).
 :- not holds(p37,a16,11).
 :- not holds(p37,a3,11).
 :- not holds(p48,a4,11).
-:- not holds(p7,a11,11).
 :- not holds(p8,a14,11).
 :- not holds(p8,a5,11).
 time(0..10).

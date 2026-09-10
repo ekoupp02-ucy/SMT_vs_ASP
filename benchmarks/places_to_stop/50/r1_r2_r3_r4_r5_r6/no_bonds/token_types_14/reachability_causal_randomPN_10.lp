@@ -5,7 +5,7 @@
 :- not holds(p14,a10,11).
 :- not holds(p14,a4,11).
 :- not holds(p17,a0,11).
-:- not holds(p2,a12,11).
+:- not holds(p20,a12,11).
 :- not holds(p21,a6,11).
 :- not holds(p24,a13,11).
 :- not holds(p3,a11,11).

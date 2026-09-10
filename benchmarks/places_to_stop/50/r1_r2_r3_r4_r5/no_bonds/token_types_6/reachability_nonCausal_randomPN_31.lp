@@ -1,5 +1,7 @@
-% generation_policy: strict
-:- not holds(p44,a1,11).
+% generation_policy: direct_relaxed_full
+:- not holds(p11,a5,11).
+:- not holds(p43,a1,11).
+:- not holds(p46,a2,11).
 :- not holds(p48,a4,11).
 :- not holds(p5,a0,11).
 :- not holds(p7,a3,11).
